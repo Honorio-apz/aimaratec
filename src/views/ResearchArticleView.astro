@@ -13,26 +13,24 @@ const t = COPY[lang];
 const { Content } = await render(paper);
 
 const related = (await getCollection('research', ({ data }) => data.lang === lang))
-  .filter((p) => p.data.slugKey !== paper.data.slugKey)
-  .slice(0, 2);
+  .filter((p) => p.data.slugKey !== paper.data.slugKey);
 ---
 
 <BaseLayout lang={lang} title={`${paper.data.title} — AimaraTec`} description={paper.data.subtitle} type="article">
   <article>
-    <header class="border-b hairline bg-neutral-50/70 dark:bg-carbon">
-      <div class="max-w-5xl mx-auto px-6 sm:px-10 py-14 sm:py-20">
+    <header class="border-b hairline">
+      <div class="max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-24">
         <a
           href={ROUTE_MAP.research[lang]}
-          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-neutral-500 hover:text-ai dark:hover:text-ai-bright mb-8"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-neutral-500 hover:text-blue-signal mb-8"
         >
           <span aria-hidden="true">&larr;</span>
           <span>{t.papers.backToAll}</span>
         </a>
 
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-500 mb-5">
-          <span class="px-2.5 py-0.5 rounded bg-ai/10 text-ai dark:text-ai-bright font-semibold">
-            {paper.data.code}
-          </span>
+          <span class="text-blue-signal font-semibold">{paper.data.code}</span>
+          <span>·</span>
           <span>{paper.data.category}</span>
           <span>·</span>
           <span>{paper.data.date}</span>
@@ -40,7 +38,7 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
           <span>{t.papers.readingLabel}: {paper.data.readingTime}</span>
         </div>
 
-        <h1 class="font-display text-3xl sm:text-5xl font-semibold text-neutral-950 dark:text-white leading-[1.06]">
+        <h1 class="font-display text-3xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.06]">
           {paper.data.title}
         </h1>
 
@@ -49,28 +47,27 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
         </p>
 
         <div class="mt-8 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4 text-sm">
-          <div>
-            <span class="text-neutral-500">{t.papers.authorsLabel}: </span>
-            <span class="font-medium text-neutral-950 dark:text-white">{paper.data.authors}</span>
-          </div>
-          <span class="font-mono text-xs px-3 py-1 rounded-full border hairline bg-white dark:bg-void text-neutral-700 dark:text-neutral-300">
+          <span class="text-neutral-500">
+            {t.papers.authorsLabel}: <strong class="text-black dark:text-white font-medium">{paper.data.authors}</strong>
+          </span>
+          <span class="font-mono text-xs px-3 py-1 rounded-full border hairline text-neutral-600 dark:text-neutral-300">
             {paper.data.status}
           </span>
         </div>
       </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 sm:px-10 py-14 sm:py-20 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-20 grid lg:grid-cols-12 gap-12 items-start">
       <div class="lg:col-span-8 space-y-10">
-        <div class="border hairline rounded-2xl bg-neutral-50 dark:bg-carbon p-6 sm:p-7">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ai dark:text-ai-bright mb-4">
+        <div class="border hairline rounded-2xl p-6 sm:p-7 space-y-4">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-blue-signal">
             {t.papers.keyFindings}
           </h2>
           <ul class="space-y-3 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
             {
               paper.data.keyFindings.map((f) => (
                 <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-ai dark:bg-ai-bright mt-2 shrink-0" />
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-signal mt-2 shrink-0" />
                   <span>{f}</span>
                 </li>
               ))
@@ -79,21 +76,21 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
         </div>
 
         <div
-          class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-relaxed prose-a:text-ai"
+          class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-relaxed prose-a:text-blue-signal"
         >
           <Content />
         </div>
       </div>
 
       <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-        <div class="border hairline rounded-2xl bg-neutral-50 dark:bg-carbon p-6 space-y-3">
+        <div class="border hairline rounded-2xl p-6 space-y-3">
           <p class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-neutral-500">
             {t.papers.keywords}
           </p>
           <div class="flex flex-wrap gap-1.5">
             {
               paper.data.tags.map((tag) => (
-                <span class="font-mono text-[0.68rem] px-2.5 py-1 rounded border hairline bg-white dark:bg-void text-neutral-600 dark:text-neutral-300">
+                <span class="font-mono text-[0.68rem] px-2.5 py-1 rounded-full border hairline text-neutral-600 dark:text-neutral-400">
                   {tag}
                 </span>
               ))
@@ -101,7 +98,7 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
           </div>
         </div>
 
-        <div class="border hairline rounded-2xl bg-neutral-50 dark:bg-carbon p-6 space-y-3">
+        <div class="border hairline rounded-2xl p-6 space-y-3">
           <div class="flex items-center justify-between">
             <p class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-neutral-500">
               {t.papers.citeTitle}
@@ -111,22 +108,22 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
               data-copy-bib={paper.data.bibtex}
               data-label-copy={t.papers.copy}
               data-label-copied={t.papers.copied}
-              class="font-mono text-[0.68rem] font-semibold px-2.5 py-1 rounded border hairline bg-white dark:bg-void text-neutral-700 dark:text-neutral-300 hover:border-ai hover:text-ai cursor-pointer transition-colors"
+              class="font-mono text-[0.68rem] font-semibold px-2.5 py-1 rounded-full border hairline text-neutral-600 dark:text-neutral-300 hover:border-blue-signal hover:text-blue-signal cursor-pointer transition-colors"
             >
               {t.papers.copy}
             </button>
           </div>
-          <pre class="text-[0.7rem] font-mono text-neutral-600 dark:text-neutral-400 overflow-x-auto leading-relaxed bg-white dark:bg-void p-3.5 rounded-lg border hairline"><code>{paper.data.bibtex.trim()}</code></pre>
+          <pre class="text-[0.7rem] font-mono text-neutral-600 dark:text-neutral-400 overflow-x-auto leading-relaxed p-3.5 rounded-lg border hairline"><code>{paper.data.bibtex.trim()}</code></pre>
         </div>
 
-        <div class="rounded-2xl bg-neutral-950 dark:bg-carbon border hairline p-6 text-white space-y-3">
-          <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ai-bright">
+        <div class="border border-blue-signal/40 bg-blue-signal/[0.06] rounded-2xl p-6 space-y-3">
+          <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-blue-signal font-semibold">
             {t.papers.collabTitle}
           </p>
-          <p class="text-sm text-neutral-400 leading-relaxed">{t.papers.collabBody}</p>
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">{t.papers.collabBody}</p>
           <a
             href={ROUTE_MAP.contact[lang]}
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-ai-bright transition-colors"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-black dark:text-white hover:text-blue-signal transition-colors"
           >
             <span>{t.papers.collabBtn}</span>
             <span aria-hidden="true">&nearr;</span>
@@ -135,7 +132,7 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
       </aside>
     </div>
 
-    <section class="border-t hairline bg-neutral-50/70 dark:bg-carbon py-14">
+    <section class="border-t hairline py-14">
       <div class="max-w-5xl mx-auto px-6 sm:px-10">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 mb-6">
           {t.papers.relatedTitle}
@@ -150,12 +147,12 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
               return (
                 <a
                   href={href}
-                  class="group border hairline rounded-2xl bg-white dark:bg-void p-6 hover:border-ai transition-colors"
+                  class="group border hairline rounded-2xl p-6 hover:border-blue-signal transition-colors"
                 >
-                  <span class="font-mono text-xs text-ai dark:text-ai-bright font-semibold">
+                  <span class="font-mono text-xs text-blue-signal font-semibold">
                     {item.data.code} · {item.data.category}
                   </span>
-                  <h3 class="font-display text-lg font-semibold text-neutral-950 dark:text-white mt-2 group-hover:text-ai dark:group-hover:text-ai-bright transition-colors">
+                  <h3 class="font-display text-lg font-semibold text-black dark:text-white mt-2 group-hover:text-blue-signal transition-colors">
                     {item.data.title}
                   </h3>
                 </a>

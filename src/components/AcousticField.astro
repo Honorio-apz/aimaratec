@@ -1,0 +1,173 @@
+---
+interface Props {
+  stages: string[];
+  hint: string;
+}
+
+const { stages, hint } = Astro.props;
+---
+
+<div class="border hairline rounded-2xl overflow-hidden bg-white dark:bg-black" data-acoustic-wrap>
+  <canvas
+    class="block w-full h-[220px] sm:h-[280px] lg:h-[320px]"
+    data-acoustic-canvas
+    aria-label="Aymara acoustic speech signal visualization"
+  ></canvas>
+
+  <div class="px-5 sm:px-7 py-3.5 border-t hairline flex flex-wrap items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+    <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-neutral-500 dark:text-neutral-400">
+      {
+        stages.map((st, idx) => (
+          <span class="inline-flex items-center gap-2">
+            <span class:list={['w-1.5 h-1.5 rounded-full', idx === 0 ? 'bg-blue-signal' : 'bg-neutral-300 dark:bg-white/25']} />
+            <span class={idx === 0 ? 'text-black dark:text-white font-semibold' : ''}>{st}</span>
+          </span>
+        ))
+      }
+    </div>
+    <span class="hidden md:inline text-neutral-400 dark:text-neutral-600">{hint}</span>
+  </div>
+</div>
+
+<script>
+  let cleanups: Array<() => void> = [];
+
+  const mountAcoustic = () => {
+    cleanups.forEach((fn) => fn());
+    cleanups = [];
+
+    document.querySelectorAll<HTMLCanvasElement>('[data-acoustic-canvas]').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let raf = 0;
+      let w = 0;
+      let h = 0;
+      const pointer = { x: 0.5, active: false };
+      let focusX = 0.5;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const onMove = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+        pointer.active = true;
+      };
+
+      const onLeave = () => {
+        pointer.active = false;
+      };
+
+      resize();
+      window.addEventListener('resize', resize);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerleave', onLeave);
+
+      let t = 0;
+
+      const draw = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, w, h);
+
+        const targetX = pointer.active ? pointer.x : 0.5 + Math.sin(t * 0.35) * 0.18;
+        focusX += (targetX - focusX) * 0.06;
+
+        const midY = h * 0.5;
+        const padX = Math.min(48, w * 0.06);
+        const usableW = w - padX * 2;
+        const barCount = w < 520 ? 52 : 96;
+        const step = usableW / (barCount - 1);
+
+        // Center baseline
+        ctx.beginPath();
+        ctx.moveTo(padX, midY);
+        ctx.lineTo(w - padX, midY);
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Precision acoustic spectrum filaments
+        for (let i = 0; i < barCount; i++) {
+          const norm = i / (barCount - 1);
+          const x = padX + i * step;
+          const env = Math.sin(norm * Math.PI);
+          const proximity = Math.exp(-Math.pow((norm - focusX) * 5.2, 2));
+
+          const vocal =
+            Math.abs(
+              Math.sin(norm * 13 + t * 1.4) * 0.55 +
+                Math.sin(norm * 29 - t * 0.9) * 0.3 +
+                Math.cos(norm * 7 + t * 0.55) * 0.25
+            );
+
+          const amp = (8 + vocal * (h * 0.24) + proximity * (h * 0.18)) * env;
+
+          ctx.beginPath();
+          ctx.moveTo(x, midY - amp);
+          ctx.lineTo(x, midY + amp);
+
+          if (proximity > 0.38) {
+            ctx.strokeStyle = `rgba(59, 130, 246, ${0.42 + proximity * 0.58})`;
+            ctx.lineWidth = 1.65;
+          } else {
+            ctx.strokeStyle = isDark
+              ? `rgba(255, 255, 255, ${0.14 + env * 0.22})`
+              : `rgba(0, 0, 0, ${0.14 + env * 0.24})`;
+            ctx.lineWidth = 1.1;
+          }
+          ctx.stroke();
+        }
+
+        // Single continuous electric-blue vocal pitch contour
+        ctx.beginPath();
+        const pts = 180;
+        for (let i = 0; i <= pts; i++) {
+          const norm = i / pts;
+          const x = padX + norm * usableW;
+          const env = Math.sin(norm * Math.PI);
+          const proximity = Math.exp(-Math.pow((norm - focusX) * 4.5, 2));
+          const y =
+            midY +
+            Math.sin(norm * Math.PI * 4.5 + t * 1.35) * (h * 0.13 + proximity * 24) * env;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#3B82F6';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (!reduced) {
+          t += 0.016;
+          raf = requestAnimationFrame(draw);
+        }
+      };
+
+      draw();
+
+      const onTheme = () => {
+        if (reduced) draw();
+      };
+      window.addEventListener('aimaratec:theme-change', onTheme);
+
+      cleanups.push(() => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', resize);
+        window.removeEventListener('aimaratec:theme-change', onTheme);
+        canvas.removeEventListener('pointermove', onMove);
+        canvas.removeEventListener('pointerleave', onLeave);
+      });
+    });
+  };
+
+  mountAcoustic();
+  document.addEventListener('astro:after-swap', mountAcoustic);
+</script>

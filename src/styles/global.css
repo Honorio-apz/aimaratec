@@ -3,19 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-wordmark: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Clean AI Surface System */
-  --color-void: #070a10;
-  --color-carbon: #0d1119;
-  --color-graphite: #141a26;
-
-  /* Signature Frontier AI Electric Blue */
-  --color-ai: #2563eb;
-  --color-ai-deep: #1d4ed8;
-  --color-ai-bright: #60a5fa;
+  /* Strict 3-Color System: Pure Black, Pure White, Electric Blue */
+  --color-obsidian: #000000;
+  --color-surface: #0a0a0a;
+  --color-blue-ai: #2563eb;
+  --color-blue-signal: #3b82f6;
 }
 
 @layer base {
@@ -28,48 +25,36 @@
   }
 
   body {
-    @apply bg-white text-slate-950 dark:bg-void dark:text-slate-100 transition-colors duration-300;
+    @apply bg-white text-black dark:bg-black dark:text-white transition-colors duration-300;
   }
 
   ::selection {
-    @apply bg-ai text-white;
+    @apply bg-blue-ai text-white;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.03em;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-wordmark {
+    font-family: var(--font-wordmark);
+    letter-spacing: -0.02em;
+  }
 }
 
-/* Whisper-soft clean ambient horizon light (zero grid squares) */
-.bg-ai-aura {
-  background: radial-gradient(
-    ellipse 68% 48% at 50% -6%,
-    rgba(37, 99, 235, 0.085) 0%,
-    rgba(96, 165, 250, 0.03) 48%,
-    transparent 78%
-  );
-}
-
-.dark .bg-ai-aura {
-  background: radial-gradient(
-    ellipse 68% 48% at 50% -6%,
-    rgba(59, 130, 246, 0.16) 0%,
-    rgba(37, 99, 235, 0.05) 48%,
-    transparent 78%
-  );
-}
-
-/* Subtle architectural borders */
+/* Razor-clean architectural hairlines */
 .hairline {
-  @apply border-slate-200/80 dark:border-white/[0.09];
+  @apply border-neutral-200 dark:border-white/12;
 }
 
-/* Calm reveal motion */
+/* Subtle reveal animation */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-reveal].is-visible {

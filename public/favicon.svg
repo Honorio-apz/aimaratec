@@ -1,5 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#070A10"/>
-  <path d="M17 47L32 15L47 47" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="23.5" y1="36.5" x2="40.5" y2="36.5" stroke="#3B82F6" stroke-width="4.5" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <!-- Outer left -->
+  <rect x="8.5" y="25" width="2.8" height="14" fill="#FFFFFF"/>
+  <rect x="13" y="25" width="2.8" height="14" fill="#FFFFFF"/>
+  <!-- Mid left -->
+  <rect x="17.5" y="17" width="2.8" height="30" fill="#FFFFFF"/>
+  <rect x="22" y="17" width="2.8" height="30" fill="#FFFFFF"/>
+  <!-- Center top -->
+  <rect x="26.5" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <rect x="30.6" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <rect x="34.7" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <!-- Blue core -->
+  <rect x="30.5" y="27.2" width="3" height="9.6" fill="#3B82F6"/>
+  <!-- Center bottom -->
+  <rect x="26.5" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <rect x="30.6" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <rect x="34.7" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
+  <!-- Mid right -->
+  <rect x="39.2" y="17" width="2.8" height="30" fill="#FFFFFF"/>
+  <rect x="43.7" y="17" width="2.8" height="30" fill="#FFFFFF"/>
+  <!-- Outer right -->
+  <rect x="48.2" y="25" width="2.8" height="14" fill="#FFFFFF"/>
+  <rect x="52.7" y="25" width="2.8" height="14" fill="#FFFFFF"/>
 </svg>

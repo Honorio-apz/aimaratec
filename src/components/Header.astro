@@ -1,4 +1,5 @@
 ---
+import BrandMark from './BrandMark.astro';
 import { COPY, getAlternatePath, ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
 
 interface Props {
@@ -12,36 +13,24 @@ const esHref = getAlternatePath(current, 'es');
 const enHref = getAlternatePath(current, 'en');
 
 const links = [
-  { label: t.nav.mission, href: ROUTE_MAP.mission[lang] },
   { label: t.nav.research, href: ROUTE_MAP.research[lang] },
-  { label: t.nav.initiatives, href: ROUTE_MAP.initiatives[lang] },
+  { label: t.nav.mission, href: ROUTE_MAP.mission[lang] },
   { label: t.nav.contact, href: ROUTE_MAP.contact[lang] },
 ];
 ---
 
-<header class="fixed top-0 inset-x-0 z-40 h-16 border-b hairline bg-white/85 dark:bg-void/85 backdrop-blur-xl">
+<header class="fixed top-0 inset-x-0 z-40 h-[72px] border-b hairline bg-white/90 dark:bg-black/90 backdrop-blur-xl">
   <div class="max-w-6xl mx-auto h-full px-6 sm:px-10 flex items-center justify-between gap-4">
     <!-- Brand -->
-    <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-2.5 group shrink-0">
-      <span
-        class="w-7 h-7 bg-neutral-950 dark:bg-white flex items-center justify-center rounded-[5px] transition-transform duration-300 group-hover:scale-105"
-        aria-hidden="true"
-      >
-        <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
-          <path d="M17 47L32 15L47 47" class="stroke-white dark:stroke-slate-950" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="23.5" y1="36.5" x2="40.5" y2="36.5" stroke="#3B82F6" stroke-width="5.5" stroke-linecap="round" />
-        </svg>
-      </span>
-      <span class="font-display font-semibold text-base tracking-tight text-neutral-950 dark:text-white">
+    <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-3 group shrink-0">
+      <BrandMark size={36} class="transition-transform duration-300 group-hover:scale-105" />
+      <span class="font-wordmark font-normal text-[1.58rem] leading-none text-black dark:text-white">
         {SITE_META.name}
-      </span>
-      <span class="hidden sm:inline-block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 pl-1 border-l hairline">
-        {SITE_META.domain}
       </span>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav aria-label="Main navigation" class="hidden md:flex items-center gap-7">
+    <!-- Minimal Desktop Nav -->
+    <nav aria-label="Main navigation" class="hidden md:flex items-center gap-8">
       {
         links.map((item) => {
           const active =
@@ -52,15 +41,15 @@ const links = [
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'text-[0.84rem] font-medium transition-colors relative py-1',
+                'text-sm font-medium transition-colors relative py-1',
                 active
-                  ? 'text-neutral-950 dark:text-white'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white',
+                  ? 'text-black dark:text-white'
+                  : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white',
               ]}
             >
               {item.label}
               {active && (
-                <span class="absolute inset-x-0 -bottom-[21px] h-[2px] bg-ai dark:bg-ai-bright" aria-hidden="true" />
+                <span class="absolute inset-x-0 -bottom-[25px] h-[2px] bg-blue-signal" aria-hidden="true" />
               )}
             </a>
           );
@@ -68,11 +57,10 @@ const links = [
       }
     </nav>
 
-    <!-- Controls: ES/EN Switcher + Theme Toggle + CTA -->
+    <!-- Controls: ES/EN + Theme -->
     <div class="flex items-center gap-2">
-      <!-- Language Switcher -->
       <div
-        class="inline-flex items-center border hairline rounded-full p-0.5 bg-neutral-100/80 dark:bg-carbon text-[0.68rem] font-mono font-semibold"
+        class="inline-flex items-center border hairline rounded-full p-0.5 text-[0.68rem] font-mono font-semibold"
         role="group"
         aria-label="Language"
       >
@@ -83,8 +71,8 @@ const links = [
           class:list={[
             'px-2.5 py-1 rounded-full transition-colors',
             lang === 'es'
-              ? 'bg-white dark:bg-white text-neutral-950 shadow-2xs'
-              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white',
+              ? 'bg-black text-white dark:bg-white dark:text-black'
+              : 'text-neutral-500 hover:text-black dark:hover:text-white',
           ]}
         >
           ES
@@ -96,20 +84,19 @@ const links = [
           class:list={[
             'px-2.5 py-1 rounded-full transition-colors',
             lang === 'en'
-              ? 'bg-white dark:bg-white text-neutral-950 shadow-2xs'
-              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white',
+              ? 'bg-black text-white dark:bg-white dark:text-black'
+              : 'text-neutral-500 hover:text-black dark:hover:text-white',
           ]}
         >
           EN
         </a>
       </div>
 
-      <!-- Theme Switcher -->
       <button
         type="button"
         data-theme-toggle
         aria-label={t.nav.themeLabel}
-        class="w-8 h-8 rounded-full border hairline bg-white dark:bg-carbon text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-white/30 flex items-center justify-center transition-colors cursor-pointer"
+        class="w-8 h-8 rounded-full border hairline text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-blue-signal flex items-center justify-center transition-colors cursor-pointer"
       >
         <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="4"></circle>
@@ -120,23 +107,13 @@ const links = [
         </svg>
       </button>
 
-      <!-- CTA -->
-      <a
-        href={ROUTE_MAP.contact[lang]}
-        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-950 text-white hover:bg-ai dark:bg-white dark:text-slate-950 dark:hover:bg-ai dark:hover:text-white transition-colors"
-      >
-        <span>{t.nav.cta}</span>
-        <span aria-hidden="true">&nearr;</span>
-      </a>
-
-      <!-- Mobile Menu Toggle -->
       <button
         type="button"
         id="mobile-menu-btn"
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label={t.nav.menuLabel}
-        class="md:hidden w-8 h-8 rounded-full border hairline bg-white dark:bg-carbon flex items-center justify-center text-neutral-800 dark:text-neutral-200 cursor-pointer"
+        class="md:hidden w-8 h-8 rounded-full border hairline flex items-center justify-center text-black dark:text-white cursor-pointer"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -145,16 +122,15 @@ const links = [
     </div>
   </div>
 
-  <!-- Mobile Drawer -->
   <div
     id="mobile-menu-panel"
-    class="hidden md:hidden border-b hairline bg-white dark:bg-void px-5 py-5 space-y-1 shadow-xl"
+    class="hidden md:hidden border-b hairline bg-white dark:bg-black px-6 py-5 space-y-1"
   >
     {
       links.map((item) => (
         <a
           href={item.href}
-          class="block py-2.5 text-base font-display font-medium text-neutral-900 dark:text-neutral-100 border-b hairline last:border-b-0"
+          class="block py-2.5 text-base font-display font-medium text-black dark:text-white border-b hairline last:border-b-0"
         >
           {item.label}
         </a>

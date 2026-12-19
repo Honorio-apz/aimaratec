@@ -29,11 +29,18 @@ const jsonLd = {
   description,
   email: SITE_META.emails.general,
   areaServed: 'Latin America',
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Aymara Field Speech Corpus',
+    'Automatic Speech Recognition (ASR)',
+    'Context-Aware Machine Translation',
+    'Large Language Models for Low-Resource Languages',
+  ],
 };
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang} class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,22 +63,20 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts: Space Grotesk + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Sora:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Zero-FOUC Theme Boot -->
+    <!-- Default to Solid Black Dark Mode; persist user preference cleanly -->
     <script is:inline>
       const syncTheme = () => {
         const stored = localStorage.getItem('aimaratec-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const dark = stored ? stored === 'dark' : prefersDark;
+        const dark = stored ? stored === 'dark' : true;
         document.documentElement.classList.toggle('dark', dark);
       };
       syncTheme();
@@ -80,17 +85,17 @@ const jsonLd = {
 
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-neutral-950 dark:bg-void dark:text-neutral-100">
+  <body class="min-h-screen flex flex-col bg-white text-black dark:bg-black dark:text-white">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-neutral-950 focus:text-white dark:focus:bg-white dark:focus:text-neutral-950 focus:text-xs focus:font-mono focus:uppercase"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-ai focus:text-white focus:text-xs focus:font-mono focus:uppercase"
     >
       {t.nav.skip}
     </a>
 
     <Header lang={lang} />
 
-    <main id="main" class="flex-1 pt-16">
+    <main id="main" class="flex-1 pt-[72px]">
       <slot />
     </main>
 
@@ -113,7 +118,7 @@ const jsonLd = {
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
         );
         nodes.forEach((n) => obs.observe(n));
       };

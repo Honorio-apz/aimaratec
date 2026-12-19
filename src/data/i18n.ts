@@ -1,17 +1,15 @@
 export type Locale = 'es' | 'en';
 
-export const ROUTE_MAP: Record<string, { es: string; en: string }> = {
+export const ROUTE_MAP: Record<'home' | 'mission' | 'research' | 'contact', { es: string; en: string }> = {
   home: { es: '/', en: '/en' },
   mission: { es: '/mision', en: '/en/mission' },
   research: { es: '/investigacion', en: '/en/research' },
-  initiatives: { es: '/iniciativas', en: '/en/initiatives' },
   contact: { es: '/contacto', en: '/en/contact' },
 };
 
 export function getAlternatePath(pathname: string, targetLocale: Locale): string {
   const clean = pathname.replace(/\/$/, '') || '/';
 
-  // Research detail routes: /investigacion/<slug> <-> /en/research/<slug>
   if (clean.startsWith('/investigacion/')) {
     const slug = clean.slice('/investigacion/'.length);
     return targetLocale === 'en' ? `/en/research/${slug}` : `/investigacion/${slug}`;
@@ -41,27 +39,14 @@ export const SITE_META = {
   },
 };
 
-export interface Pillar {
+export interface ActiveProject {
+  index: string;
   code: string;
-  key: string;
   slug: string;
   title: string;
+  subtitle: string;
   summary: string;
-  specs: string[];
-}
-
-export interface Principle {
-  num: string;
-  title: string;
-  body: string;
-}
-
-export interface Initiative {
-  code: string;
-  tag: string;
-  title: string;
-  summary: string;
-  bullets: string[];
+  pillars: string[];
 }
 
 export const COPY: Record<
@@ -71,9 +56,7 @@ export const COPY: Record<
     nav: {
       mission: string;
       research: string;
-      initiatives: string;
       contact: string;
-      cta: string;
       skip: string;
       themeLabel: string;
       menuLabel: string;
@@ -85,21 +68,20 @@ export const COPY: Record<
       lead: string;
       primaryCta: string;
       secondaryCta: string;
-      specs: { label: string; value: string }[];
-      canvasLabel: string;
+      stages: string[];
       canvasHint: string;
     };
-    manifesto: {
+    projects: {
+      eyebrow: string;
+      title: string;
+      readNote: string;
+      items: ActiveProject[];
+    };
+    thesis: {
       eyebrow: string;
       statement: string;
       body: string;
-      linkLabel: string;
-    };
-    pillars: {
-      eyebrow: string;
-      title: string;
-      viewAll: string;
-      items: Pillar[];
+      link: string;
     };
     papers: {
       eyebrow: string;
@@ -117,49 +99,21 @@ export const COPY: Record<
       collabBody: string;
       collabBtn: string;
       relatedTitle: string;
-      allFilter: string;
       authorsLabel: string;
       readingLabel: string;
-    };
-    principles: {
-      eyebrow: string;
-      title: string;
-      items: Principle[];
-    };
-    initiatives: {
-      eyebrow: string;
-      title: string;
-      lead: string;
-      outcomesLabel: string;
-      ctaTitle: string;
-      ctaBody: string;
-      ctaBtn: string;
-      items: Initiative[];
     };
     missionPage: {
       eyebrow: string;
       title: string;
       lead: string;
-      missionLabel: string;
-      missionTitle: string;
-      missionBody: string;
-      visionLabel: string;
-      visionTitle: string;
-      visionBody: string;
-      mandateLabel: string;
-      mandateTitle: string;
-      mandateItems: { num: string; title: string; body: string }[];
+      pillars: { num: string; title: string; body: string }[];
+      cta: string;
     };
     contactPage: {
       eyebrow: string;
       title: string;
       lead: string;
-      channelsTitle: string;
-      channelsBody: string;
       channels: { label: string; email: string }[];
-      locationTitle: string;
-      locationBody: string;
-      categoryLabel: string;
       categories: string[];
       nameLabel: string;
       namePlaceholder: string;
@@ -177,542 +131,296 @@ export const COPY: Record<
     ctaBand: {
       eyebrow: string;
       title: string;
-      body: string;
-      primary: string;
+      cta: string;
     };
     footer: {
       tagline: string;
-      col1: string;
-      col2: string;
-      col3: string;
-      home: string;
-      rights: string;
     };
   }
 > = {
   es: {
     seo: {
-      title: 'AimaraTec — Laboratorio Independiente de Inteligencia Artificial',
+      title: 'AimaraTec — Raíz local. Inteligencia a escala global.',
       description:
-        'AimaraTec es un laboratorio independiente de investigación e ingeniería en inteligencia artificial desde América Latina: lenguas de bajos recursos, sistemas públicos confiables, alineamiento regional y ciencia abierta.',
+        'Laboratorio independiente de inteligencia artificial en América Latina: recolección masiva de voz aymara en campo, reconocimiento automático de voz (ASR) y traducción contextual con LLMs.',
     },
     nav: {
-      mission: 'Misión',
+      mission: 'Visión',
       research: 'Investigación',
-      initiatives: 'Iniciativas',
       contact: 'Contacto',
-      cta: 'Colaborar',
       skip: 'Saltar al contenido',
-      themeLabel: 'Cambiar modo claro/oscuro',
-      menuLabel: 'Abrir navegación',
+      themeLabel: 'Cambiar tema claro/oscuro',
+      menuLabel: 'Abrir menú',
     },
     hero: {
-      eyebrow: 'Inteligencia Artificial · América Latina → Mundo',
-      headline: 'Tecnología con contexto local, ',
-      headlineAccent: 'visión de alcance global.',
-      lead: 'Creamos inteligencia artificial de frontera desde América Latina con el mismo estándar científico que los grandes laboratorios del mundo: lenguas originarias, educación, sistemas públicos y ciencia abierta.',
-      primaryCta: 'Explorar investigación',
+      eyebrow: 'AimaraTec · Laboratorio de IA · América Latina',
+      headline: 'Raíz local. ',
+      headlineAccent: 'Inteligencia a escala global.',
+      lead: 'Construimos inteligencia artificial desde nuestro territorio: documentamos la voz viva del pueblo en campo y la proyectamos hacia los modelos de habla y lenguaje del mundo.',
+      primaryCta: 'Ver proyectos',
       secondaryCta: 'Nuestra visión',
-      specs: [
-        { label: 'Origen', value: 'Creado en América Latina' },
-        { label: 'Estándar', value: 'Visión y rigor global' },
-        { label: 'Enfoque', value: 'Lenguaje · Educación · Justicia' },
-      ],
-      canvasLabel: 'SEÑAL NEURONAL · CONTEXTO LOCAL · ARQUITECTURA GLOBAL',
-      canvasHint: 'Interactúa con el horizonte',
+      stages: ['01 · Audio en campo', '02 · ASR Aymara', '03 · Traducción & LLMs'],
+      canvasHint: 'Desplaza el cursor sobre la señal',
     },
-    manifesto: {
-      eyebrow: 'Visión',
-      statement:
-        'Crear tecnología aquí en América Latina con la misma ambición, profundidad científica y perspectiva global de los líderes mundiales.',
-      body: 'No necesitamos importar soluciones ajenas a nuestra realidad ni conformarnos con un estándar menor. AimaraTec diseña modelos de lenguaje, sistemas públicos verificables y ciencia abierta pensados desde el contexto latinoamericano para competir y aportar a escala mundial.',
-      linkLabel: 'Conocer misión y principios',
-    },
-    pillars: {
-      eyebrow: '01 / Divisiones',
-      title: 'Cuatro líneas de ingeniería e investigación',
-      viewAll: 'Catálogo completo',
+    projects: {
+      eyebrow: 'Investigación Activa',
+      title: 'Tres proyectos. Una arquitectura continua.',
+      readNote: 'Ver nota técnica',
       items: [
         {
-          code: '01 / LANGUAGE',
-          key: 'language',
-          slug: 'lenguas',
-          title: 'Modelos para Lenguas de Bajos Recursos',
+          index: '01',
+          code: 'CORPUS IN SITU',
+          slug: 'aymara-field-acoustic-corpus',
+          title: 'Recolección Masiva de Datos y Memoria Acústica en Campo',
+          subtitle: 'Captura etno-acústica en el lugar de los hechos',
           summary:
-            'Tokenización morfológica, traducción neuronal, reconocimiento automático de voz (ASR) y síntesis vocal (TTS) para aymara, quechua y lenguas latinoamericanas subrepresentadas.',
-          specs: ['NMT', 'ASR / TTS', 'Morfología aglutinante', 'Evaluación nativa'],
+            'Registro masivo de audio directamente en comunidades y entornos cotidianos del pueblo aymara. Capturamos prosodia natural, riqueza dialectal, contexto cultural y dimensión vivencial imposible de replicar en estudio.',
+          pillars: ['Grabación in situ', 'Contexto vivencial', 'Dialectología viva', 'Consentimiento ético'],
         },
         {
-          code: '02 / SYSTEMS',
-          key: 'systems',
-          slug: 'sistemas',
-          title: 'IA Confiable para Educación y Sector Público',
+          index: '02',
+          code: 'SPEECH · ASR',
+          slug: 'aymara-spontaneous-asr',
+          title: 'Reconocimiento Automático de Voz (ASR) en Aymara',
+          subtitle: 'Modelado acústico sobre habla espontánea real',
           summary:
-            'Agentes y arquitecturas de recuperación citable (RAG) que modernizan admisión universitaria, trámites ciudadanos y gestión institucional con trazabilidad completa y cero invención normativa.',
-          specs: ['RAG verificable', 'Control de abstención', 'Privacidad', 'Despliegue auditable'],
+            'Entrenamiento de modelos ASR de alta precisión a partir de nuestro corpus recolectado en campo, capaces de transcribir habla espontánea aymara en condiciones acústicas reales.',
+          pillars: ['Habla espontánea', 'Acústica real', 'Transcripción fiel', 'Interfaces por voz'],
         },
         {
-          code: '03 / ALIGNMENT',
-          key: 'alignment',
-          slug: 'alineamiento',
-          title: 'Comprensión Normativa y Equidad Regional',
+          index: '03',
+          code: 'NMT · LLMs',
+          slug: 'aymara-contextual-llm-translation',
+          title: 'Traducción Contextual y Alineamiento de LLMs para Aymara',
+          subtitle: 'Fidelidad estructural hacia las lenguas del mundo',
           summary:
-            'Modelos especializados en marcos jurídicos latinoamericanos y benchmarks culturales que auditan sesgos y acercan derechos fundamentales en lenguaje claro.',
-          specs: ['PLN jurídico', 'Derecho civil LATAM', 'Auditoría de sesgos', 'Lenguaje claro'],
-        },
-        {
-          code: '04 / DATA & COMPUTE',
-          key: 'data',
-          slug: 'datos',
-          title: 'Corpora Soberanos y Eficiencia de Entrenamiento',
-          summary:
-            'Curación ética de conjuntos de datos abiertos y modelos compactos de alto rendimiento pensados para que universidades y equipos independientes investiguen con cómputo sostenible.',
-          specs: ['Datos abiertos', 'Anonimización PII', 'Modelos compactos', 'Datasheets'],
+            'Sistemas de traducción contextual y adaptación de LLMs que conectan el aymara con lenguas globales respetando su morfología aglutinante, sufijos evidenciales y estructura pragmática.',
+          pillars: ['Alineamiento de LLMs', 'Morfología aglutinante', 'Evidencialidad', 'Aymara ↔ Mundo'],
         },
       ],
     },
+    thesis: {
+      eyebrow: 'Manifiesto',
+      statement:
+        'Nacidos en el territorio. Pensados para competir en la frontera global de la inteligencia artificial.',
+      body: 'No traducimos ciencia ajena: creamos infraestructura propia de datos, voz y lenguaje desde América Latina con el mismo rigor técnico de los laboratorios líderes del planeta.',
+      link: 'Leer visión completa',
+    },
     papers: {
-      eyebrow: '02 / Publicaciones',
-      title: 'Notas técnicas y reportes abiertos',
-      lead: 'Arquitecturas de referencia, metodologías reproducibles y protocolos de evaluación liberados por AimaraTec.',
-      viewAll: 'Todas las notas',
+      eyebrow: 'Notas Técnicas',
+      title: 'Documentación abierta',
+      lead: 'Metodologías, protocolos de campo y decisiones de arquitectura detrás de nuestros tres proyectos.',
+      viewAll: 'Ver archivo',
       readMore: 'Leer',
       backToAll: 'Volver a Investigación',
-      keyFindings: 'Hallazgos clave',
+      keyFindings: 'Puntos clave',
       keywords: 'Etiquetas',
       citeTitle: 'Citar (BibTeX)',
       copy: 'Copiar',
       copied: 'Copiado',
-      collabTitle: 'Colaboración abierta',
-      collabBody: '¿Trabajas en un problema afín o deseas evaluar modelos en conjunto?',
-      collabBtn: 'Contactar al laboratorio',
-      relatedTitle: 'Otras notas técnicas',
-      allFilter: 'Todas',
-      authorsLabel: 'Autoría',
+      collabTitle: 'Colaborar',
+      collabBody: '¿Investigas en habla de bajos recursos, ASR o alineamiento de LLMs?',
+      collabBtn: 'Escribir a AimaraTec',
+      relatedTitle: 'Otros proyectos',
+      authorsLabel: 'Equipo',
       readingLabel: 'Lectura',
     },
-    principles: {
-      eyebrow: '03 / Principios',
-      title: 'Ingeniería con criterio, sin concesiones',
-      items: [
-        {
-          num: '01',
-          title: 'Autonomía científica',
-          body: 'Priorizamos problemas técnicamente exigentes y socialmente decisivos, libres de burocracia o modas pasajeras.',
-        },
-        {
-          num: '02',
-          title: 'Verificabilidad estricta',
-          body: 'En educación, justicia y servicios públicos exigimos citas trazables, métricas honestas y abstención cuando falta evidencia.',
-        },
-        {
-          num: '03',
-          title: 'Soberanía lingüística',
-          body: 'Las comunidades hablantes son socias de diseño y destinatarias directas de la tecnología construida sobre sus lenguas.',
-        },
-        {
-          num: '04',
-          title: 'Bienes públicos abiertos',
-          body: 'Publicamos documentación, protocolos de datos y evaluaciones que multiplican la capacidad científica de toda la región.',
-        },
-      ],
-    },
-    initiatives: {
-      eyebrow: '04 / Ecosistema',
-      title: 'Talento, infraestructura abierta y cooperación global',
-      lead: 'Más allá de los modelos, construimos la red científica, los programas de formación y los acuerdos de financiamiento que sostienen investigación independiente a largo plazo.',
-      outcomesLabel: 'Objetivos concretos',
-      ctaTitle: '¿Quieres cofinanciar investigación abierta o impulsar un fellowship?',
-      ctaBody: 'Articulamos alianzas con universidades, fundaciones, organismos internacionales y equipos de ingeniería.',
-      ctaBtn: 'Iniciar conversación',
-      items: [
-        {
-          code: '01 / FELLOWSHIPS',
-          tag: 'Formación',
-          title: 'Residencia y Semillero de Investigadores',
-          summary:
-            'Programa intensivo de mentoría técnica para estudiantes y jóvenes ingenieros orientados a publicar, programar modelos reales y construir herramientas de alto impacto.',
-          bullets: [
-            'Acompañamiento directo desde la hipótesis hasta el artefacto abierto.',
-            'Clubes de lectura sobre investigación de frontera en PLN y sistemas.',
-            'Estándares de código limpio, reproducibilidad y evaluación rigurosa.',
-          ],
-        },
-        {
-          code: '02 / COMMONS',
-          tag: 'Infraestructura',
-          title: 'Benchmarks y Datos Abiertos de América Latina',
-          summary:
-            'Construcción colectiva de suites de evaluación y corpora curados con consentimiento y privacidad verificable para lenguas originarias y contextos cívicos.',
-          bullets: [
-            'Fichas transparentes de procedencia y limitaciones (Datasheets).',
-            'Evaluación abierta de aymara, quechua y variedades del español regional.',
-            'Tuberías auditables de anonimización de datos personales.',
-          ],
-        },
-        {
-          code: '03 / FORUMS',
-          tag: 'Comunidad',
-          title: 'Seminarios, Cumbres y Talleres Técnicos',
-          summary:
-            'Encuentros prácticos de ingeniería, ética y políticas de IA que conectan universidades regionales con investigadores internacionales.',
-          bullets: [
-            'Talleres prácticos abiertos sobre entrenamiento eficiente y RAG auditable.',
-            'Mesas interdisciplinarias con lingüistas, juristas y educadores.',
-            'Difusión científica accesible fuera de las grandes capitales.',
-          ],
-        },
-        {
-          code: '04 / GRANTS',
-          tag: 'Sostenibilidad',
-          title: 'Alianzas y Canalización de Fondos Científicos',
-          summary:
-            'Gestión transparente de becas, grants internacionales y cooperación técnica para financiar investigación independiente de interés público.',
-          bullets: [
-            'Consorcios de investigación aplicada con universidades y ONG.',
-            'Transferencia tecnológica sin fines de lucro a instituciones públicas.',
-            'Informes públicos de avance y artefactos liberados.',
-          ],
-        },
-      ],
-    },
     missionPage: {
-      eyebrow: 'Misión y Gobernanza',
-      title: 'Construir inteligencia artificial propia, rigurosa y útil para el mundo real.',
-      lead: 'AimaraTec es una iniciativa independiente dedicada a la investigación aplicada, la ingeniería abierta y el fortalecimiento del talento científico en América Latina.',
-      missionLabel: 'Misión',
-      missionTitle: 'Unir ciencia de frontera, ética e ingeniería para resolver problemas reales de nuestra región.',
-      missionBody:
-        'Desarrollamos sistemas inteligentes, verificables e inclusivos en procesamiento de lenguaje natural, lenguas originarias, educación, justicia y gestión pública, cerrando la brecha entre la investigación académica y las herramientas que las personas necesitan.',
-      visionLabel: 'Visión',
-      visionTitle: 'Consolidar un laboratorio independiente de estándar internacional desde América Latina.',
-      visionBody:
-        'Demostrar que desde nuestra región se puede producir ciencia computacional de primer nivel, formar investigadores autónomos y aportar bienes públicos digitales al ecosistema global de la inteligencia artificial.',
-      mandateLabel: 'Mandato',
-      mandateTitle: 'Tres ejes operativos permanentes',
-      mandateItems: [
+      eyebrow: 'Visión',
+      title: 'Raíz local. Estándar global.',
+      lead: 'AimaraTec impulsa investigación independiente en inteligencia artificial desde América Latina para que las lenguas, voces y realidades del territorio tengan lugar propio en la tecnología mundial.',
+      pillars: [
         {
           num: '01',
-          title: 'Investigación y desarrollo sin intermediarios',
-          body: 'Impulsar investigación original en inteligencia artificial, ciencia de datos y tecnologías emergentes bajo criterios de reproducibilidad y excelencia técnica.',
+          title: 'Datos desde la realidad vivencial',
+          body: 'La IA que representa a un pueblo comienza en el lugar de los hechos: escuchando y registrando con respeto su lengua viva, su acústica y su contexto cultural.',
         },
         {
           num: '02',
-          title: 'Impacto verificable en sectores críticos',
-          body: 'Aplicar modelos confiables en educación, acceso equitativo a la justicia, salud, inclusión digital y preservación de lenguas originarias.',
+          title: 'Rigor lingüístico sin concesiones',
+          body: 'El aymara posee una lógica evidencial y morfológica extraordinaria. Nuestros modelos de ASR y LLMs se diseñan para respetar esa estructura, nunca para simplificarla.',
         },
         {
           num: '03',
-          title: 'Cooperación y financiamiento abierto',
-          body: 'Captar y canalizar recursos nacionales e internacionales orientados a formación de talento, difusión científica e infraestructura pública de investigación.',
+          title: 'Perspectiva global desde LATAM',
+          body: 'Construimos en América Latina con la misma exigencia científica, reproducibilidad y ambición tecnológica que los principales centros de investigación del mundo.',
         },
       ],
+      cta: 'Establecer una alianza',
     },
     contactPage: {
-      eyebrow: 'Contacto y Alianzas',
-      title: 'Hablemos de ciencia, ingeniería y colaboración.',
-      lead: 'Recibimos propuestas de investigación conjunta, financiamiento (grants), despliegues en instituciones educativas o públicas y postulaciones de investigadores.',
-      channelsTitle: 'Canales directos',
-      channelsBody: 'También puedes escribir directamente desde tu correo institucional:',
+      eyebrow: 'Contacto',
+      title: 'Construyamos juntos.',
+      lead: 'Abiertos a alianzas científicas, cooperación internacional, financiamiento de investigación y talento técnico.',
       channels: [
-        { label: 'Contacto general', email: SITE_META.emails.general },
-        { label: 'Investigación y papers', email: SITE_META.emails.research },
-        { label: 'Alianzas y grants', email: SITE_META.emails.partnerships },
+        { label: 'Institucional', email: SITE_META.emails.general },
+        { label: 'Investigación', email: SITE_META.emails.research },
+        { label: 'Alianzas y Grants', email: SITE_META.emails.partnerships },
       ],
-      locationTitle: 'Alcance',
-      locationBody: 'Base en la Región Andina · Colaboración distribuida en América Latina y red global.',
-      categoryLabel: 'Motivo de contacto',
-      categories: ['Investigación conjunta', 'Grants y financiamiento', 'Sector público / Educación', 'Unirme como investigador'],
-      nameLabel: 'Nombre completo',
-      namePlaceholder: 'Nombre y apellido',
-      orgLabel: 'Institución u organización',
-      orgPlaceholder: 'Universidad, laboratorio, fundación o entidad',
-      emailLabel: 'Correo electrónico',
+      categories: ['Investigación', 'Financiamiento / Grants', 'Alianza Institucional', 'Talento'],
+      nameLabel: 'Nombre',
+      namePlaceholder: 'Nombre completo',
+      orgLabel: 'Organización',
+      orgPlaceholder: 'Universidad, centro o fundación',
+      emailLabel: 'Correo',
       emailPlaceholder: 'nombre@organizacion.org',
       messageLabel: 'Mensaje',
-      messagePlaceholder: 'Describe brevemente tu propuesta, línea de interés o proyecto...',
-      submitBtn: 'Preparar solicitud',
-      successTitle: 'Mensaje listo para envío.',
-      successBody: 'Haz clic abajo para abrir tu cliente de correo con el borrador estructurado o escríbenos a contacto@aimaratec.org.',
-      openMail: 'Abrir correo prellenado',
+      messagePlaceholder: 'Propuesta breve o línea de interés...',
+      submitBtn: 'Preparar correo',
+      successTitle: 'Borrador preparado.',
+      successBody: 'Abre tu cliente de correo o escribe directamente a contacto@aimaratec.org.',
+      openMail: 'Abrir correo',
     },
     ctaBand: {
       eyebrow: 'Alianzas · Ciencia Abierta',
-      title: 'Construyamos el próximo estándar de IA desde América Latina.',
-      body: 'Abiertos a alianzas con universidades, fundaciones, instituciones públicas e investigadores que quieran construir sin límites artificiales.',
-      primary: 'Contactar a AimaraTec',
+      title: 'Llevemos las lenguas de América Latina a la frontera mundial de la IA.',
+      cta: 'Contactar',
     },
     footer: {
-      tagline:
-        'Laboratorio independiente de investigación e ingeniería en inteligencia artificial responsable, lenguas de bajos recursos y tecnología de interés público.',
-      col1: 'Navegación',
-      col2: 'Divisiones',
-      col3: 'Contacto',
-      home: 'Inicio',
-      rights: 'AimaraTec · Ciencia Abierta e Ingeniería de IA.',
+      tagline: 'Raíz local. Inteligencia a escala global.',
     },
   },
 
   en: {
     seo: {
-      title: 'AimaraTec — Independent Artificial Intelligence Research Lab',
+      title: 'AimaraTec — Local roots. Global-scale intelligence.',
       description:
-        'AimaraTec is an independent AI research and engineering lab from Latin America advancing low-resource language models, trustworthy public-interest systems, cultural alignment, and open science.',
+        'Independent AI research lab in Latin America advancing in-situ Aymara field speech collection, Automatic Speech Recognition (ASR), and context-aware LLM translation.',
     },
     nav: {
-      mission: 'Mission',
+      mission: 'Vision',
       research: 'Research',
-      initiatives: 'Initiatives',
       contact: 'Contact',
-      cta: 'Collaborate',
       skip: 'Skip to content',
-      themeLabel: 'Toggle light/dark mode',
-      menuLabel: 'Open navigation',
+      themeLabel: 'Toggle dark/light theme',
+      menuLabel: 'Open menu',
     },
     hero: {
-      eyebrow: 'Artificial Intelligence · Latin America → World',
-      headline: 'Technology rooted in local context, ',
-      headlineAccent: 'built with global vision.',
-      lead: 'We build frontier artificial intelligence from Latin America held to the exact same scientific standard as the world’s leading labs—spanning Indigenous languages, education, public systems, and open science.',
-      primaryCta: 'Explore research',
+      eyebrow: 'AimaraTec · AI Research Lab · Latin America',
+      headline: 'Local roots. ',
+      headlineAccent: 'Global-scale intelligence.',
+      lead: 'We build artificial intelligence from our territory—documenting the living voice of our people in the field and projecting it into the world’s speech and language models.',
+      primaryCta: 'Explore projects',
       secondaryCta: 'Our vision',
-      specs: [
-        { label: 'Origin', value: 'Built in Latin America' },
-        { label: 'Standard', value: 'Global scientific ambition' },
-        { label: 'Focus', value: 'Language · Education · Justice' },
-      ],
-      canvasLabel: 'NEURAL SIGNAL · LOCAL CONTEXT · GLOBAL ARCHITECTURE',
-      canvasHint: 'Move pointer across horizon',
+      stages: ['01 · Field Audio', '02 · Aymara ASR', '03 · Translation & LLMs'],
+      canvasHint: 'Move pointer across signal',
     },
-    manifesto: {
-      eyebrow: 'Vision',
-      statement:
-        'Creating frontier technology right here in Latin America with the same ambition, scientific depth, and global perspective as the world’s top labs.',
-      body: 'We neither rely on imported systems disconnected from our reality nor settle for a lower bar. AimaraTec engineers language models, verifiable public systems, and open research grounded in Latin American context to contribute on the global stage.',
-      linkLabel: 'Explore mission & principles',
-    },
-    pillars: {
-      eyebrow: '01 / Divisions',
-      title: 'Four engineering and research tracks',
-      viewAll: 'Full archive',
+    projects: {
+      eyebrow: 'Active Research',
+      title: 'Three projects. One continuous architecture.',
+      readNote: 'Read technical note',
       items: [
         {
-          code: '01 / LANGUAGE',
-          key: 'language',
-          slug: 'languages',
-          title: 'Low-Resource Language & Speech Models',
+          index: '01',
+          code: 'IN-SITU CORPUS',
+          slug: 'aymara-field-acoustic-corpus',
+          title: 'Large-Scale Field Audio & Cultural Context Collection',
+          subtitle: 'Ethno-acoustic capture directly on location',
           summary:
-            'Morphological tokenization, neural machine translation, automatic speech recognition (ASR), and speech synthesis (TTS) for Aymara, Quechua, and underrepresented Latin American languages.',
-          specs: ['NMT', 'ASR / TTS', 'Agglutinative morphology', 'Native evaluation'],
+            'Massive audio collection recorded directly in Aymara communities and everyday environments—preserving natural prosody, living dialectology, and lived cultural context beyond sterile studio data.',
+          pillars: ['In-situ recording', 'Lived context', 'Living dialectology', 'Ethical consent'],
         },
         {
-          code: '02 / SYSTEMS',
-          key: 'systems',
-          slug: 'systems',
-          title: 'Trustworthy AI for Education & Public Sector',
+          index: '02',
+          code: 'SPEECH · ASR',
+          slug: 'aymara-spontaneous-asr',
+          title: 'Automatic Speech Recognition (ASR) for Aymara',
+          subtitle: 'Acoustic modeling trained on real spontaneous speech',
           summary:
-            'Auditable retrieval-grounded agents (RAG) that modernize university admissions, citizen services, and administrative workflows with strict citation traceability and zero policy hallucination.',
-          specs: ['Verifiable RAG', 'Calibrated abstention', 'Privacy', 'Auditable deployment'],
+            'High-accuracy ASR models trained directly on our field-collected Aymara audio, built to transcribe spontaneous speech under real-world acoustic conditions.',
+          pillars: ['Spontaneous speech', 'Real-world acoustics', 'Faithful transcription', 'Voice interfaces'],
         },
         {
-          code: '03 / ALIGNMENT',
-          key: 'alignment',
-          slug: 'alignment',
-          title: 'Normative Reasoning & Regional Fairness',
+          index: '03',
+          code: 'NMT · LLMs',
+          slug: 'aymara-contextual-llm-translation',
+          title: 'Context-Aware Translation & LLM Alignment for Aymara',
+          subtitle: 'Structural fidelity across global languages',
           summary:
-            'Models grounded in Latin American civil-law frameworks and cultural evaluation suites that audit demographic bias and make legal rights legible in plain language.',
-          specs: ['Legal NLP', 'LATAM civil law', 'Bias auditing', 'Plain language'],
-        },
-        {
-          code: '04 / DATA & COMPUTE',
-          key: 'data',
-          slug: 'data',
-          title: 'Sovereign Corpora & Compute Efficiency',
-          summary:
-            'Ethically curated open datasets and high-efficiency compact models enabling universities and independent teams to train and evaluate AI with sustainable compute.',
-          specs: ['Open datasets', 'PII anonymization', 'Compact models', 'Datasheets'],
+            'Context-aware translation and LLM alignment bridging Aymara with world languages while strictly preserving agglutinative morphology, evidential suffixes, and cultural pragmatics.',
+          pillars: ['LLM alignment', 'Agglutinative morphology', 'Evidentiality', 'Aymara ↔ World'],
         },
       ],
     },
+    thesis: {
+      eyebrow: 'Manifesto',
+      statement:
+        'Born on the ground. Engineered to operate at the global frontier of artificial intelligence.',
+      body: 'We do not merely consume foreign AI—we build original data, speech, and language infrastructure from Latin America held to the exact scientific rigor of the world’s top labs.',
+      link: 'Read full vision',
+    },
     papers: {
-      eyebrow: '02 / Publications',
-      title: 'Technical notes & open reports',
-      lead: 'Reference architectures, reproducible methodologies, and evaluation protocols released by AimaraTec.',
-      viewAll: 'All technical notes',
+      eyebrow: 'Technical Notes',
+      title: 'Open documentation',
+      lead: 'Field protocols, acoustic modeling strategies, and linguistic architectures behind our three active projects.',
+      viewAll: 'View archive',
       readMore: 'Read',
       backToAll: 'Back to Research',
-      keyFindings: 'Key findings',
+      keyFindings: 'Key highlights',
       keywords: 'Tags',
       citeTitle: 'Cite (BibTeX)',
       copy: 'Copy',
       copied: 'Copied',
-      collabTitle: 'Open collaboration',
-      collabBody: 'Working on a related problem or interested in joint evaluation?',
-      collabBtn: 'Contact the lab',
-      relatedTitle: 'More technical notes',
-      allFilter: 'All',
-      authorsLabel: 'Authors',
-      readingLabel: 'Read time',
-    },
-    principles: {
-      eyebrow: '03 / Principles',
-      title: 'Engineering with conviction, zero compromises',
-      items: [
-        {
-          num: '01',
-          title: 'Scientific autonomy',
-          body: 'We pursue technically demanding, socially decisive problems free from institutional inertia or hype cycles.',
-        },
-        {
-          num: '02',
-          title: 'Strict verifiability',
-          body: 'In education, justice, and public services we enforce primary citations, candid metrics, and abstention under uncertainty.',
-        },
-        {
-          num: '03',
-          title: 'Linguistic sovereignty',
-          body: 'Speaker communities are design partners and direct beneficiaries of every technology built on their languages.',
-        },
-        {
-          num: '04',
-          title: 'Open public goods',
-          body: 'We publish architectures, data protocols, and benchmarks that multiply scientific capacity across the region.',
-        },
-      ],
-    },
-    initiatives: {
-      eyebrow: '04 / Ecosystem',
-      title: 'Talent, open infrastructure, and global cooperation',
-      lead: 'Beyond weights and papers, we build the scientific network, fellowship tracks, and funding channels required to sustain independent research long term.',
-      outcomesLabel: 'Concrete outcomes',
-      ctaTitle: 'Looking to co-fund open research or launch a fellowship?',
-      ctaBody: 'We partner with universities, philanthropic foundations, multilateral agencies, and engineering teams.',
-      ctaBtn: 'Start a conversation',
-      items: [
-        {
-          code: '01 / FELLOWSHIPS',
-          tag: 'Talent',
-          title: 'Research Residency & Fellows Track',
-          summary:
-            'Intensive technical mentorship for students and early-career engineers focused on publishing, training real models, and shipping open tools.',
-          bullets: [
-            'Hands-on guidance from hypothesis to open-source artifact.',
-            'Weekly reading groups covering frontier NLP and systems papers.',
-            'Strict standards for clean code, reproducibility, and evaluation.',
-          ],
-        },
-        {
-          code: '02 / COMMONS',
-          tag: 'Infrastructure',
-          title: 'Latin American Open Benchmarks & Data Commons',
-          summary:
-            'Collaborative creation of evaluation suites and consent-verified datasets covering Indigenous languages and civic institutions.',
-          bullets: [
-            'Transparent provenance and limitation cards (Datasheets).',
-            'Open evaluation suites for Aymara, Quechua, and regional Spanish.',
-            'Auditable personal-data anonymization pipelines.',
-          ],
-        },
-        {
-          code: '03 / FORUMS',
-          tag: 'Community',
-          title: 'Seminars, Summits & Technical Workshops',
-          summary:
-            'Practical engineering, ethics, and AI policy forums connecting regional universities with international researchers.',
-          bullets: [
-            'Open workshops on compute-efficient training and verifiable RAG.',
-            'Interdisciplinary roundtables with linguists, jurists, and educators.',
-            'High-level scientific outreach beyond major capitals.',
-          ],
-        },
-        {
-          code: '04 / GRANTS',
-          tag: 'Sustainability',
-          title: 'Alliances & International Research Funding',
-          summary:
-            'Transparent stewardship of fellowships, international grants, and technical cooperation to sustain independent public-interest AI.',
-          bullets: [
-            'Joint applied research consortia with universities and nonprofits.',
-            'Non-profit technology transfer to public institutions.',
-            'Open progress reporting and released public artifacts.',
-          ],
-        },
-      ],
+      collabTitle: 'Collaborate',
+      collabBody: 'Working on low-resource speech, ASR, or multilingual LLM alignment?',
+      collabBtn: 'Write to AimaraTec',
+      relatedTitle: 'Other projects',
+      authorsLabel: 'Team',
+      readingLabel: 'Read',
     },
     missionPage: {
-      eyebrow: 'Mission & Governance',
-      title: 'Building sovereign, rigorous artificial intelligence for the real world.',
-      lead: 'AimaraTec is an independent initiative dedicated to applied research, open engineering, and strengthening scientific capacity across Latin America.',
-      missionLabel: 'Mission',
-      missionTitle: 'Uniting frontier science, ethics, and engineering to solve real regional challenges.',
-      missionBody:
-        'We build intelligent, verifiable, and inclusive systems across natural language processing, Indigenous languages, education, justice, and public services—bridging academic research and tools people actually use.',
-      visionLabel: 'Vision',
-      visionTitle: 'Establishing an independent AI lab of international stature from Latin America.',
-      visionBody:
-        'Demonstrating that world-class computational science, autonomous researchers, and open digital public goods can be built directly from our region.',
-      mandateLabel: 'Mandate',
-      mandateTitle: 'Three permanent operational pillars',
-      mandateItems: [
+      eyebrow: 'Vision',
+      title: 'Local roots. Global standard.',
+      lead: 'AimaraTec advances independent AI research from Latin America so regional languages, voices, and lived knowledge hold their rightful place in global technology.',
+      pillars: [
         {
           num: '01',
-          title: 'Unencumbered research & engineering',
-          body: 'Advancing original research in artificial intelligence, data science, and emerging architectures under strict reproducibility standards.',
+          title: 'Data grounded in lived reality',
+          body: 'AI that truly represents a people begins on location—listening respectfully and recording living speech, acoustics, and cultural context where life happens.',
         },
         {
           num: '02',
-          title: 'Verifiable impact in critical domains',
-          body: 'Deploying reliable systems across education, equitable access to justice, healthcare, digital inclusion, and Indigenous language preservation.',
+          title: 'Uncompromising linguistic fidelity',
+          body: 'Aymara carries an extraordinary evidential and morphological logic. Our ASR and LLM architectures are built to honor that structure rather than flatten it.',
         },
         {
           num: '03',
-          title: 'Open cooperation & funding stewardship',
-          body: 'Mobilizing national and international funding dedicated to researcher training, scientific dissemination, and open public infrastructure.',
+          title: 'Global perspective from Latin America',
+          body: 'We engineer in Latin America with the same scientific rigor, reproducibility, and technological ambition as leading global research institutions.',
         },
       ],
+      cta: 'Build a partnership',
     },
     contactPage: {
-      eyebrow: 'Contact & Partnerships',
-      title: 'Let us talk science, engineering, and collaboration.',
-      lead: 'We welcome joint research proposals, grant inquiries, institutional education or public-sector deployments, and researcher applications.',
-      channelsTitle: 'Direct channels',
-      channelsBody: 'You can also write directly from your institutional email:',
+      eyebrow: 'Contact',
+      title: 'Let us build together.',
+      lead: 'Open to scientific alliances, international cooperation, research grants, and technical talent.',
       channels: [
-        { label: 'General inquiries', email: SITE_META.emails.general },
-        { label: 'Research & papers', email: SITE_META.emails.research },
-        { label: 'Alliances & grants', email: SITE_META.emails.partnerships },
+        { label: 'General', email: SITE_META.emails.general },
+        { label: 'Research', email: SITE_META.emails.research },
+        { label: 'Alliances & Grants', email: SITE_META.emails.partnerships },
       ],
-      locationTitle: 'Footprint',
-      locationBody: 'Rooted in the Andean Region · Distributed collaboration across Latin America and globally.',
-      categoryLabel: 'Inquiry type',
-      categories: ['Joint research', 'Grants & funding', 'Public sector / Education', 'Join as researcher'],
-      nameLabel: 'Full name',
+      categories: ['Research', 'Grants & Funding', 'Institutional Alliance', 'Talent'],
+      nameLabel: 'Name',
       namePlaceholder: 'Full name',
-      orgLabel: 'Institution or organization',
-      orgPlaceholder: 'University, lab, foundation, or public agency',
-      emailLabel: 'Email address',
+      orgLabel: 'Organization',
+      orgPlaceholder: 'University, lab, or foundation',
+      emailLabel: 'Email',
       emailPlaceholder: 'name@organization.org',
       messageLabel: 'Message',
-      messagePlaceholder: 'Briefly describe your proposal, research track, or initiative...',
-      submitBtn: 'Prepare inquiry',
-      successTitle: 'Inquiry prepared.',
-      successBody: 'Click below to open your email client with the structured draft, or write directly to contacto@aimaratec.org.',
-      openMail: 'Open pre-filled email',
+      messagePlaceholder: 'Brief proposal or area of interest...',
+      submitBtn: 'Prepare email',
+      successTitle: 'Draft ready.',
+      successBody: 'Open your email client below or write directly to contacto@aimaratec.org.',
+      openMail: 'Open email',
     },
     ctaBand: {
-      eyebrow: 'Partnerships · Open Science',
-      title: 'Let us build the next AI standard from Latin America.',
-      body: 'Open to universities, foundations, public agencies, and builders committed to advancing independent research without artificial barriers.',
-      primary: 'Contact AimaraTec',
+      eyebrow: 'Alliances · Open Science',
+      title: 'Bringing Latin American languages to the global AI frontier.',
+      cta: 'Get in touch',
     },
     footer: {
-      tagline:
-        'Independent research and engineering lab advancing responsible artificial intelligence, low-resource languages, and public-interest technology.',
-      col1: 'Navigation',
-      col2: 'Divisions',
-      col3: 'Contact',
-      home: 'Home',
-      rights: 'AimaraTec · Open Science & AI Engineering.',
+      tagline: 'Local roots. Global-scale intelligence.',
     },
   },
 };

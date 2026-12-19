@@ -1,31 +1,21 @@
 # AimaraTec (`aimaratec.org`)
 
-Sitio web oficial de **AimaraTec**, laboratorio independiente de investigación e ingeniería en inteligencia artificial desde América Latina.
+**Raíz local. Inteligencia a escala global.**
 
-## Stack profesional
+Sitio oficial de **AimaraTec**, construido con **Astro 5**, **Tailwind CSS v4**, **TypeScript** y **Astro Content Collections** en español e inglés, con sistema estricto de 3 colores (Negro sólido `#000000`, Blanco puro `#FFFFFF` y Azul eléctrico `#2563EB` / `#3B82F6`).
 
-- **Astro 5** con generación estática, View Transitions (`ClientRouter`), i18n nativo (**ES / EN**) y `@astrojs/sitemap` multilingüe (`hreflang`).
-- **Tailwind CSS v4** (`@tailwindcss/vite` + `@tailwindcss/typography`) con diseño minimalista suizo en modo **Light / Dark** sin parpadeo (zero-FOUC).
-- **TypeScript estricto** + **Astro Content Collections** con validación Zod para notas técnicas bilingües (`src/content/research/es/` y `src/content/research/en/`).
-- **Visualización generativa interactiva** (`VectorFieldHero.astro`) y **Consola de Arquitectura** (`LabConsole.astro`).
+## Proyectos activos documentados
 
-## Rutas (ES / EN)
-
-| Español (default) | English (`/en`) |
-| --- | --- |
-| `/` | `/en` |
-| `/mision` | `/en/mission` |
-| `/investigacion` | `/en/research` |
-| `/investigacion/[slug]` | `/en/research/[slug]` |
-| `/iniciativas` | `/en/initiatives` |
-| `/contacto` | `/en/contact` |
+1. **Corpus Acústico en Campo (`AT-01`)** — Recolección masiva de audio *in situ* capturando prosodia natural, dialectología y contexto vivencial del pueblo aymara.
+2. **Reconocimiento Automático de Voz — ASR (`AT-02`)** — Modelos acústicos entrenados sobre habla espontánea aymara en entornos reales.
+3. **Traducción Contextual y Alineamiento de LLMs (`AT-03`)** — Puente entre el aymara y lenguas globales respetando morfología aglutinante, evidencialidad y pragmática cultural.
 
 ## Comandos
 
 ```bash
 npm install
-npm run dev      # Desarrollo local en http://localhost:4321
-npm run check    # Verificación estricta de tipos Astro + TS
-npm run build    # Compilación de producción en ./dist
+npm run dev      # http://localhost:4321
+npm run check    # Verificación estricta Astro + TypeScript
+npm run build    # Compilación estática en ./dist
 npm run preview  # Vista previa de producción
 ```

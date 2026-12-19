@@ -1,4 +1,5 @@
 ---
+import BrandMark from './BrandMark.astro';
 import { COPY, ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
 
 interface Props {
@@ -10,74 +11,30 @@ const t = COPY[lang];
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t hairline bg-neutral-50/70 dark:bg-carbon">
-  <div class="max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b hairline">
-      <div class="md:col-span-5 space-y-4">
-        <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-2.5">
-          <span class="w-6 h-6 bg-neutral-950 dark:bg-white flex items-center justify-center rounded-[4px]" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 64 64" fill="none">
-              <path d="M17 47L32 15L47 47" class="stroke-white dark:stroke-slate-950" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-              <line x1="23.5" y1="36.5" x2="40.5" y2="36.5" stroke="#3B82F6" stroke-width="5.5" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="font-display font-semibold text-base text-neutral-950 dark:text-white">{SITE_META.name}</span>
-        </a>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm">
-          {t.footer.tagline}
-        </p>
-        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-          {SITE_META.domain} · LATAM
-        </p>
-      </div>
-
-      <div class="md:col-span-2">
-        <h3 class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 mb-4">
-          {t.footer.col1}
-        </h3>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href={ROUTE_MAP.home[lang]} class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">{t.footer.home}</a></li>
-          <li><a href={ROUTE_MAP.mission[lang]} class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">{t.nav.mission}</a></li>
-          <li><a href={ROUTE_MAP.research[lang]} class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">{t.nav.research}</a></li>
-          <li><a href={ROUTE_MAP.initiatives[lang]} class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">{t.nav.initiatives}</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3">
-        <h3 class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 mb-4">
-          {t.footer.col2}
-        </h3>
-        <ul class="space-y-2.5 text-sm">
-          {
-            t.pillars.items.map((p) => (
-              <li>
-                <a
-                  href={`${ROUTE_MAP.research[lang]}#${p.slug}`}
-                  class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
-                >
-                  {p.title}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="md:col-span-2">
-        <h3 class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 mb-4">
-          {t.footer.col3}
-        </h3>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href={`mailto:${SITE_META.emails.general}`} class="text-slate-600 dark:text-slate-400 hover:text-ai dark:hover:text-ai-bright transition-colors">{SITE_META.emails.general}</a></li>
-          <li><a href={`mailto:${SITE_META.emails.research}`} class="text-slate-600 dark:text-slate-400 hover:text-ai dark:hover:text-ai-bright transition-colors">{SITE_META.emails.research}</a></li>
-          <li><a href={`mailto:${SITE_META.emails.partnerships}`} class="text-slate-600 dark:text-slate-400 hover:text-ai dark:hover:text-ai-bright transition-colors">{SITE_META.emails.partnerships}</a></li>
-        </ul>
-      </div>
+<footer class="border-t hairline bg-white dark:bg-black">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10 py-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+    <div class="space-y-2">
+      <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-3">
+        <BrandMark size={30} />
+        <span class="font-wordmark font-normal text-[1.35rem] leading-none text-black dark:text-white">
+          {SITE_META.name}
+        </span>
+      </a>
+      <p class="text-xs text-neutral-500 max-w-sm leading-relaxed">{t.footer.tagline}</p>
     </div>
 
-    <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
-      <p>&copy; {year} {t.footer.rights}</p>
-      <p class="font-mono uppercase tracking-[0.14em]">ES / EN · LIGHT / DARK</p>
+    <div class="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.12em] text-neutral-500">
+      <a href={ROUTE_MAP.research[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.research}</a>
+      <a href={ROUTE_MAP.mission[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.mission}</a>
+      <a href={ROUTE_MAP.contact[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.contact}</a>
+      <a href={`mailto:${SITE_META.emails.general}`} class="text-blue-signal hover:underline">{SITE_META.emails.general}</a>
+    </div>
+  </div>
+
+  <div class="border-t hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-[0.72rem] font-mono text-neutral-500">
+      <span>&copy; {year} {SITE_META.name}</span>
+      <span>AIMARATEC.ORG · LATAM → GLOBAL</span>
     </div>
   </div>
 </footer>
