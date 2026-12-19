@@ -160,10 +160,8 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 <script>
   const resolveEndpoint = (override: string): string => {
     if (override) return override;
-    // Assembled dynamically so the recipient address is never printed in visible HTML
-    const parts = ['aG9ub3Jpby5hcHo=', 'Z21haWwuY29t'];
-    const recipient = `${atob(parts[0])}@${atob(parts[1])}`;
-    return `https://formsubmit.co/ajax/${recipient}`;
+    // Masked FormSubmit token — recipient email never appears in code or network requests
+    return 'https://formsubmit.co/ajax/12dc2c2dbc634de810b3142960ff1318';
   };
 
   const bindContact = () => {
