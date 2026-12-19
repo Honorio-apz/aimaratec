@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ResearchArticleView from '../../../views/ResearchArticleView.astro';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('research', ({ data }) => data.lang === 'en');
+  return papers.map((paper) => ({
+    params: { slug: paper.data.slugKey },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props;
+---
+<ResearchArticleView lang="en" paper={paper} />

@@ -1,0 +1,185 @@
+---
+interface Props {
+  label: string;
+  hint: string;
+}
+
+const { label, hint } = Astro.props;
+---
+
+<div
+  class="relative border hairline rounded-3xl overflow-hidden bg-slate-50/70 dark:bg-carbon/80"
+  data-harmonic-wrap
+>
+  <canvas
+    class="block w-full h-[240px] sm:h-[310px] lg:h-[360px]"
+    data-harmonic-canvas
+    aria-label={label}
+  ></canvas>
+
+  <div
+    class="px-6 py-3.5 border-t hairline bg-white/80 dark:bg-void/80 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400"
+  >
+    <span class="inline-flex items-center gap-2.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-ai dark:bg-ai-bright"></span>
+      <span>{label}</span>
+    </span>
+    <span class="hidden sm:inline text-slate-400 dark:text-slate-500">{hint}</span>
+  </div>
+</div>
+
+<script>
+  let cleanups: Array<() => void> = [];
+
+  const mountHarmonicWaves = () => {
+    cleanups.forEach((fn) => fn());
+    cleanups = [];
+
+    document.querySelectorAll<HTMLCanvasElement>('[data-harmonic-canvas]').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let raf = 0;
+      let w = 0;
+      let h = 0;
+      const pointer = { x: 0.5, y: 0.5, active: false };
+      let smoothX = 0.5;
+      let smoothY = 0.5;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const onMove = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        pointer.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        pointer.active = true;
+      };
+
+      const onLeave = () => {
+        pointer.active = false;
+      };
+
+      resize();
+      window.addEventListener('resize', resize);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerleave', onLeave);
+
+      let phase = 0;
+
+      const draw = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, w, h);
+
+        const targetX = pointer.active ? pointer.x : 0.5;
+        const targetY = pointer.active ? pointer.y : 0.5;
+        smoothX += (targetX - smoothX) * 0.05;
+        smoothY += (targetY - smoothY) * 0.05;
+
+        // Soft centered luminous glow
+        const glow = ctx.createRadialGradient(
+          w * smoothX,
+          h * 0.52,
+          10,
+          w * smoothX,
+          h * 0.52,
+          w * 0.48
+        );
+        if (isDark) {
+          glow.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
+          glow.addColorStop(0.55, 'rgba(37, 99, 235, 0.05)');
+          glow.addColorStop(1, 'rgba(7, 10, 16, 0)');
+        } else {
+          glow.addColorStop(0, 'rgba(37, 99, 235, 0.09)');
+          glow.addColorStop(0.55, 'rgba(96, 165, 250, 0.03)');
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Five serene, razor-fine harmonic silk ribbons (zero grid squares, zero noise)
+        const waves = [
+          { amp: 0.18, freq: 1.7, speed: 0.85, alpha: isDark ? 0.72 : 0.65, width: 1.75, blue: true },
+          { amp: 0.13, freq: 2.3, speed: -0.62, alpha: isDark ? 0.42 : 0.36, width: 1.25, blue: true },
+          { amp: 0.10, freq: 3.0, speed: 0.48, alpha: isDark ? 0.24 : 0.22, width: 1.0, blue: false },
+          { amp: 0.22, freq: 1.25, speed: -0.35, alpha: isDark ? 0.18 : 0.15, width: 1.0, blue: true },
+          { amp: 0.07, freq: 3.6, speed: 0.72, alpha: isDark ? 0.14 : 0.12, width: 0.9, blue: false },
+        ];
+
+        const centerY = h * 0.52;
+        const influence = (smoothY - 0.5) * 44;
+
+        waves.forEach((wave, idx) => {
+          ctx.beginPath();
+          const steps = 160;
+          for (let i = 0; i <= steps; i++) {
+            const norm = i / steps;
+            const x = norm * w;
+            // Smooth envelope tapers gently at edges
+            const env = Math.sin(norm * Math.PI);
+            const focus = Math.exp(-Math.pow((norm - smoothX) * 3.2, 2));
+            const y =
+              centerY +
+              Math.sin(norm * Math.PI * 2 * wave.freq + phase * wave.speed + idx * 1.1) *
+                (h * wave.amp) *
+                env +
+              influence * focus * env * (idx === 0 ? 1 : 0.55);
+
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          const grad = ctx.createLinearGradient(0, 0, w, 0);
+          if (wave.blue) {
+            const c = isDark ? `rgba(96, 165, 250, ${wave.alpha})` : `rgba(37, 99, 235, ${wave.alpha})`;
+            grad.addColorStop(0, 'rgba(37, 99, 235, 0)');
+            grad.addColorStop(0.2, c);
+            grad.addColorStop(0.8, c);
+            grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+          } else {
+            const c = isDark ? `rgba(226, 232, 240, ${wave.alpha})` : `rgba(15, 23, 42, ${wave.alpha})`;
+            grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+            grad.addColorStop(0.22, c);
+            grad.addColorStop(0.78, c);
+            grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+          }
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = wave.width;
+          ctx.stroke();
+        });
+
+        if (!reduced) {
+          phase += 0.014;
+          raf = requestAnimationFrame(draw);
+        }
+      };
+
+      draw();
+
+      const onTheme = () => {
+        if (reduced) draw();
+      };
+      window.addEventListener('aimaratec:theme-change', onTheme);
+
+      cleanups.push(() => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', resize);
+        window.removeEventListener('aimaratec:theme-change', onTheme);
+        canvas.removeEventListener('pointermove', onMove);
+        canvas.removeEventListener('pointerleave', onLeave);
+      });
+    });
+  };
+
+  mountHarmonicWaves();
+  document.addEventListener('astro:after-swap', mountHarmonicWaves);
+</script>

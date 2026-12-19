@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, ROUTE_MAP, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+const ini = t.initiatives;
+---
+
+<BaseLayout lang={lang} title={`${t.nav.initiatives} — AimaraTec`} description={ini.lead}>
+  <section class="border-b hairline bg-neutral-50/70 dark:bg-carbon">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-16 sm:py-24">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ai dark:text-ai-bright mb-4">
+        {ini.eyebrow}
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl font-semibold text-neutral-950 dark:text-white leading-[1.03] max-w-4xl">
+        {ini.title}
+      </h1>
+      <p class="mt-6 text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
+        {ini.lead}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {
+          ini.items.map((item) => (
+            <article class="rounded-2xl border hairline bg-white dark:bg-void p-8 sm:p-10 flex flex-col justify-between gap-7 hover:border-ai/40 dark:hover:border-ai-bright/40 transition-colors">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="font-semibold text-ai dark:text-ai-bright">{item.code}</span>
+                  <span class="uppercase tracking-wider text-neutral-400">{item.tag}</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-neutral-950 dark:text-white leading-snug">
+                  {item.title}
+                </h2>
+                <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
+
+              <div class="pt-5 border-t hairline space-y-2.5">
+                <p class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-neutral-400">
+                  {ini.outcomesLabel}
+                </p>
+                <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+                  {item.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-ai dark:bg-ai-bright mt-2 shrink-0" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 border hairline rounded-2xl bg-neutral-50 dark:bg-carbon p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-neutral-950 dark:text-white">
+            {ini.ctaTitle}
+          </h2>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400">{ini.ctaBody}</p>
+        </div>
+        <a
+          href={ROUTE_MAP.contact[lang]}
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-neutral-950 text-white hover:bg-ai dark:bg-white dark:text-neutral-950 dark:hover:bg-ai-bright dark:hover:text-white transition-colors shrink-0"
+        >
+          <span>{ini.ctaBtn}</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

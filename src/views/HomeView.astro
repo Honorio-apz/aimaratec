@@ -1,0 +1,287 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VectorFieldHero from '../components/VectorFieldHero.astro';
+import LabConsole from '../components/LabConsole.astro';
+import { COPY, ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+
+const papers = (await getCollection('research', ({ data }) => data.lang === lang))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout lang={lang}>
+  <!-- ======================================================================
+       Hero — Clean, Airy, Disruptive Minimalism (Zero Grid Squares)
+       ====================================================================== -->
+  <section class="relative overflow-hidden bg-ai-aura border-b hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-20 sm:pb-28">
+      <div class="max-w-4xl space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border hairline bg-white/80 dark:bg-carbon/80 backdrop-blur-sm font-mono text-[0.7rem] uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-ai dark:bg-ai-bright"></span>
+          <span>{t.hero.eyebrow}</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.5rem] font-semibold leading-[1.03] text-slate-950 dark:text-white text-balance">
+          {t.hero.headline}<span class="text-ai dark:text-ai-bright">{t.hero.headlineAccent}</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          {t.hero.lead}
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+          <a
+            href={ROUTE_MAP.research[lang]}
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold bg-slate-950 text-white hover:bg-ai dark:bg-white dark:text-slate-950 dark:hover:bg-ai dark:hover:text-white transition-colors"
+          >
+            <span>{t.hero.primaryCta}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href={ROUTE_MAP.mission[lang]}
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border hairline bg-white/80 dark:bg-carbon/80 text-slate-900 dark:text-slate-100 hover:border-ai dark:hover:border-ai-bright hover:text-ai dark:hover:text-ai-bright transition-colors"
+          >
+            <span>{t.hero.secondaryCta}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Spacious Spec Strip -->
+      <dl class="mt-14 pt-8 border-t hairline grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl">
+        {
+          t.hero.specs.map((spec) => (
+            <div class="space-y-1">
+              <dt class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+                {spec.label}
+              </dt>
+              <dd class="text-sm font-medium text-slate-900 dark:text-slate-100">
+                {spec.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <!-- Serene Harmonic Wave Horizon -->
+      <div class="mt-16">
+        <VectorFieldHero label={t.hero.canvasLabel} hint={t.hero.canvasHint} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Vision Statement — Generous Whitespace & Order
+       ====================================================================== -->
+  <section class="py-24 sm:py-32 border-b hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start" data-reveal>
+      <div class="lg:col-span-3">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ai dark:text-ai-bright">
+          {t.manifesto.eyebrow}
+        </p>
+      </div>
+      <div class="lg:col-span-9 space-y-6">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.15] text-slate-950 dark:text-white">
+          {t.manifesto.statement}
+        </h2>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          {t.manifesto.body}
+        </p>
+        <div class="pt-3">
+          <a
+            href={ROUTE_MAP.mission[lang]}
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-slate-950 dark:text-white hover:text-ai dark:hover:text-ai-bright transition-colors"
+          >
+            <span>{t.manifesto.linkLabel}</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Four Research & Engineering Tracks — Uncluttered Spacious Cards
+       ====================================================================== -->
+  <section class="py-24 sm:py-32 bg-slate-50/60 dark:bg-carbon/50 border-b hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16" data-reveal>
+        <div class="space-y-3">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ai dark:text-ai-bright">
+            {t.pillars.eyebrow}
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold text-slate-950 dark:text-white leading-[1.08]">
+            {t.pillars.title}
+          </h2>
+        </div>
+        <a
+          href={ROUTE_MAP.research[lang]}
+          class="group inline-flex items-center gap-2 text-sm font-semibold text-slate-950 dark:text-white hover:text-ai dark:hover:text-ai-bright transition-colors shrink-0"
+        >
+          <span>{t.pillars.viewAll}</span>
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8" data-reveal>
+        {
+          t.pillars.items.map((item) => (
+            <article class="rounded-2xl border hairline bg-white dark:bg-void p-8 sm:p-10 flex flex-col justify-between gap-7 hover:border-ai/40 dark:hover:border-ai-bright/40 transition-colors">
+              <div class="space-y-4">
+                <span class="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ai dark:text-ai-bright">
+                  {item.code}
+                </span>
+                <h3 class="font-display text-2xl font-semibold text-slate-950 dark:text-white leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                {item.specs.map((s) => (
+                  <span class="font-mono text-[0.68rem] px-3 py-1 rounded-full border hairline bg-slate-50 dark:bg-carbon text-slate-600 dark:text-slate-400">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-16" data-reveal>
+        <LabConsole lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Technical Notes & Open Reports
+       ====================================================================== -->
+  <section class="py-24 sm:py-32 border-b hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ai dark:text-ai-bright">
+            {t.papers.eyebrow}
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold text-slate-950 dark:text-white leading-[1.08]">
+            {t.papers.title}
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400">{t.papers.lead}</p>
+        </div>
+        <a
+          href={ROUTE_MAP.research[lang]}
+          class="group inline-flex items-center gap-2 text-sm font-semibold text-slate-950 dark:text-white hover:text-ai dark:hover:text-ai-bright transition-colors shrink-0"
+        >
+          <span>{t.papers.viewAll}</span>
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="divide-y hairline border-t hairline" data-reveal>
+        {
+          papers.map((paper) => {
+            const href =
+              lang === 'es'
+                ? `/investigacion/${paper.data.slugKey}`
+                : `/en/research/${paper.data.slugKey}`;
+            return (
+              <a
+                href={href}
+                class="group py-8 grid lg:grid-cols-12 gap-4 items-center hover:bg-slate-50/70 dark:hover:bg-carbon/60 px-4 -mx-4 rounded-xl transition-colors"
+              >
+                <div class="lg:col-span-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span class="text-ai dark:text-ai-bright font-semibold">{paper.data.code}</span>
+                  <span class="mx-1.5">·</span>
+                  <span>{paper.data.date}</span>
+                </div>
+                <div class="lg:col-span-7">
+                  <h3 class="font-display text-xl sm:text-2xl font-medium text-slate-950 dark:text-white group-hover:text-ai dark:group-hover:text-ai-bright transition-colors leading-snug">
+                    {paper.data.title}
+                  </h3>
+                </div>
+                <div class="lg:col-span-2 font-mono text-[0.7rem] uppercase tracking-wider text-slate-500">
+                  {paper.data.category}
+                </div>
+                <div class="lg:col-span-1 lg:text-right font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  {t.papers.readMore} &rarr;
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Operating Principles — Clean Dark Architectural Band
+       ====================================================================== -->
+  <section class="py-24 sm:py-32 bg-void text-white border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="max-w-2xl mb-16 space-y-3" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ai-bright">
+          {t.principles.eyebrow}
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-white leading-[1.08]">
+          {t.principles.title}
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10" data-reveal>
+        {
+          t.principles.items.map((item) => (
+            <div class="border-t border-white/15 pt-6 space-y-3.5">
+              <span class="font-mono text-xs text-ai-bright tracking-widest">{item.num}</span>
+              <h3 class="font-display text-xl font-semibold text-white">{item.title}</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Executive CTA Band
+       ====================================================================== -->
+  <section class="py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-12" data-reveal>
+      <div class="max-w-2xl space-y-4">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ai dark:text-ai-bright">
+          {t.ctaBand.eyebrow}
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-slate-950 dark:text-white leading-[1.06]">
+          {t.ctaBand.title}
+        </h2>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+          {t.ctaBand.body}
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0">
+        <a
+          href={ROUTE_MAP.contact[lang]}
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-slate-950 text-white hover:bg-ai dark:bg-white dark:text-slate-950 dark:hover:bg-ai dark:hover:text-white transition-colors"
+        >
+          <span>{t.ctaBand.primary}</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a
+          href={`mailto:${SITE_META.emails.general}`}
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full font-mono text-xs border hairline text-slate-600 dark:text-slate-400 hover:border-ai hover:text-ai dark:hover:border-ai-bright dark:hover:text-ai-bright transition-colors"
+        >
+          {SITE_META.emails.general}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

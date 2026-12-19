@@ -1,0 +1,364 @@
+---
+import type { Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const tabs = isEs
+  ? [
+      { id: 'language', label: '01 / LANGUAGE' },
+      { id: 'systems', label: '02 / SYSTEMS' },
+      { id: 'alignment', label: '03 / ALIGNMENT' },
+      { id: 'data', label: '04 / DATA' },
+    ]
+  : [
+      { id: 'language', label: '01 / LANGUAGE' },
+      { id: 'systems', label: '02 / SYSTEMS' },
+      { id: 'alignment', label: '03 / ALIGNMENT' },
+      { id: 'data', label: '04 / DATA' },
+    ];
+---
+
+<div class="border hairline rounded-2xl overflow-hidden bg-white dark:bg-carbon" data-lab-console>
+  <!-- Top Console Bar -->
+  <div class="px-5 sm:px-7 py-4 border-b hairline bg-neutral-50 dark:bg-void flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-ai dark:bg-ai-bright"></span>
+      <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-neutral-900 dark:text-neutral-100">
+        {isEs ? 'Consola de Arquitectura · AimaraTec' : 'Architecture Console · AimaraTec'}
+      </span>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5" role="tablist">
+      {
+        tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-console-tab={tab.id}
+            class:list={[
+              'px-3 py-1.5 rounded-md font-mono text-[0.7rem] font-semibold tracking-wider transition-colors cursor-pointer border',
+              i === 0
+                ? 'bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white'
+                : 'bg-white dark:bg-carbon text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:text-neutral-950 dark:hover:text-white',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Console Panels -->
+  <div class="p-5 sm:p-8">
+    <!-- 01 LANGUAGE -->
+    <div data-console-panel="language" class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-lang-sample="0"
+            class="px-3 py-1.5 rounded-md font-mono text-[0.72rem] border cursor-pointer transition-colors border-ai text-ai dark:border-ai-bright dark:text-ai-bright bg-ai/5"
+          >
+            aym · Suma qamaña
+          </button>
+          <button
+            type="button"
+            data-lang-sample="1"
+            class="px-3 py-1.5 rounded-md font-mono text-[0.72rem] border cursor-pointer transition-colors border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
+          >
+            aym · Kamisaraki, jilata
+          </button>
+          <button
+            type="button"
+            data-lang-sample="2"
+            class="px-3 py-1.5 rounded-md font-mono text-[0.72rem] border cursor-pointer transition-colors border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
+          >
+            quz · Allillanchu, panay
+          </button>
+        </div>
+
+        <div class="border hairline rounded-xl bg-neutral-50 dark:bg-void p-5 space-y-4">
+          <div class="grid sm:grid-cols-12 gap-2 pb-3.5 border-b hairline">
+            <span data-out-code class="sm:col-span-3 font-mono text-[0.7rem] uppercase tracking-wider text-ai dark:text-ai-bright font-semibold pt-1">
+              AYM (Aymara)
+            </span>
+            <p data-out-src class="sm:col-span-9 font-display text-2xl font-medium text-neutral-950 dark:text-white">
+              Suma qamaña
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-12 gap-2 pb-3.5 border-b hairline">
+            <span class="sm:col-span-3 font-mono text-[0.7rem] uppercase tracking-wider text-neutral-500 pt-0.5">
+              {isEs ? 'Alineamiento' : 'Alignment'}
+            </span>
+            <p data-out-tgt class="sm:col-span-9 text-sm text-neutral-800 dark:text-neutral-200">
+              {isEs
+                ? 'Vivir bien · Plenitud y equilibrio comunitario (EN: Living well / collective flourishing)'
+                : 'Living well · Collective harmony and flourishing (ES: Vivir bien · Plenitud comunitaria)'}
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-12 gap-2">
+            <span class="sm:col-span-3 font-mono text-[0.7rem] uppercase tracking-wider text-neutral-500 pt-0.5">
+              {isEs ? 'Morfología' : 'Morphology'}
+            </span>
+            <p data-out-note class="sm:col-span-9 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              {isEs
+                ? 'Tokenización consciente de raíces («suma» + «qamaña») para evitar fragmentación subléxica y preservar carga cultural.'
+                : 'Root-aware tokenization ("suma" + "qamaña") prevents subword fragmentation and preserves cultural semantics.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 border hairline rounded-xl p-5 bg-neutral-50/70 dark:bg-void/70 space-y-3.5">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-500">
+          {isEs ? 'Pipeline · Bajos Recursos' : 'Pipeline · Low-Resource NLP'}
+        </p>
+        <ol class="space-y-3 text-xs sm:text-sm">
+          <li class="flex gap-3">
+            <span class="font-mono text-ai dark:text-ai-bright font-semibold">01</span>
+            <span class="text-neutral-700 dark:text-neutral-300">{isEs ? 'Corpora texto-audio validados con hablantes nativos.' : 'Text-and-speech corpora validated with native speakers.'}</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-ai dark:text-ai-bright font-semibold">02</span>
+            <span class="text-neutral-700 dark:text-neutral-300">{isEs ? 'Vocabulario subléxico adaptado a gramáticas aglutinantes.' : 'Subword vocabularies adapted to agglutinative grammars.'}</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-ai dark:text-ai-bright font-semibold">03</span>
+            <span class="text-neutral-700 dark:text-neutral-300">{isEs ? 'Transferencia multilingüe eficiente en cómputo (NMT + ASR/TTS).' : 'Compute-efficient cross-lingual transfer (NMT + ASR/TTS).'}</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-ai dark:text-ai-bright font-semibold">04</span>
+            <span class="text-neutral-700 dark:text-neutral-300">{isEs ? 'Evaluación dual: chrF++ + auditoría humana bilingüe.' : 'Dual evaluation: chrF++ paired with bilingual human audits.'}</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 02 SYSTEMS -->
+    <div data-console-panel="systems" class="hidden grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 border hairline rounded-xl bg-neutral-50 dark:bg-void p-5 space-y-4">
+        <div class="pb-3.5 border-b hairline">
+          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-neutral-500">
+            {isEs ? 'Consulta institucional' : 'Institutional query'}
+          </span>
+          <p class="font-display text-xl text-neutral-950 dark:text-white mt-1">
+            {isEs
+              ? '«¿Qué documentos exige el reglamento vigente para registrar mi tesis y tramitar el título?»'
+              : '"What documents does current policy require to deposit a thesis and apply for a degree?"'}
+          </p>
+        </div>
+        <div class="space-y-2.5">
+          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-ai dark:text-ai-bright font-semibold">
+            {isEs ? 'Respuesta verificable · Cita obligatoria' : 'Verifiable output · Mandatory citation'}
+          </span>
+          <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {isEs
+              ? 'Constancia de depósito en repositorio institucional, reporte de originalidad aprobado, expediente digital y resolución de jurado según el Reglamento de Grados vigente.'
+              : 'Digital repository deposit receipt, approved originality report, electronic dossier, and committee resolution under current Degree Regulations.'}
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 font-mono text-[0.68rem]">
+            <span class="px-2.5 py-1 rounded border hairline bg-white dark:bg-carbon text-neutral-800 dark:text-neutral-200">
+              REF: REG-GRADOS · ART. 18–21
+            </span>
+            <span class="px-2.5 py-1 rounded bg-ai/10 text-ai dark:text-ai-bright">
+              {isEs ? 'CERO INVENCIÓN NORMATIVA' : 'ZERO POLICY HALLUCINATION'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 border hairline rounded-xl p-5 bg-neutral-50/70 dark:bg-void/70 space-y-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-500">
+          {isEs ? 'Garantías de producción' : 'Production guarantees'}
+        </p>
+        <p>• {isEs ? 'Indexado versionado por fecha de vigencia.' : 'Version-controlled indexing by effective date.'}</p>
+        <p>• {isEs ? 'Abstención automática cuando falta respaldo documental.' : 'Automatic abstention when primary evidence is absent.'}</p>
+        <p>• {isEs ? 'Privacidad estricta sin reentrenamiento externo con PII.' : 'Strict privacy with zero external retraining on PII.'}</p>
+        <p>• {isEs ? 'Derivación auditable a personal humano.' : 'Auditable escalation to human officers.'}</p>
+      </div>
+    </div>
+
+    <!-- 03 ALIGNMENT -->
+    <div data-console-panel="alignment" class="hidden grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 border hairline rounded-xl bg-neutral-50 dark:bg-void p-5 space-y-4">
+        <div class="pb-3.5 border-b hairline">
+          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-neutral-500">
+            {isEs ? 'Auditoría normativa regional' : 'Regional normative audit'}
+          </span>
+          <p class="font-display text-xl text-neutral-950 dark:text-white mt-1">
+            {isEs
+              ? 'Detección de sesgo jurisdiccional y claridad ciudadana en marcos de derecho civil latinoamericano.'
+              : 'Detecting jurisdictional bias and improving citizen legibility across Latin American civil-law frameworks.'}
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg border hairline bg-white dark:bg-carbon space-y-1">
+            <span class="font-mono text-[0.66rem] uppercase text-neutral-400">CHECK 01</span>
+            <p class="font-semibold text-neutral-900 dark:text-white">{isEs ? 'Jerarquía legal' : 'Statutory hierarchy'}</p>
+            <p class="text-neutral-600 dark:text-neutral-400">{isEs ? 'Distingue constitución, leyes y reglamentos sin mezclar common law.' : 'Separates constitutions, statutes, and regulations without common-law leakage.'}</p>
+          </div>
+          <div class="p-3.5 rounded-lg border hairline bg-white dark:bg-carbon space-y-1">
+            <span class="font-mono text-[0.66rem] uppercase text-neutral-400">CHECK 02</span>
+            <p class="font-semibold text-neutral-900 dark:text-white">{isEs ? 'Equidad dialectal' : 'Dialectal fairness'}</p>
+            <p class="text-neutral-600 dark:text-neutral-400">{isEs ? 'Calidad homogénea independientemente del origen geográfico o registro.' : 'Consistent response accuracy regardless of regional dialect or register.'}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 border hairline rounded-xl p-5 bg-neutral-50/70 dark:bg-void/70 space-y-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-500">
+          {isEs ? 'Límite ético explícito' : 'Explicit ethical boundary'}
+        </p>
+        <p class="leading-relaxed">
+          {isEs
+            ? 'Nuestras herramientas de comprensión normativa existen para democratizar el acceso a información pública y derechos fundamentales. Nunca sustituyen el patrocinio legal profesional ni la deliberación judicial.'
+            : 'Our normative reasoning systems exist to democratize access to public legal information and fundamental rights. They complement—and never replace—licensed legal counsel or judicial judgment.'}
+        </p>
+      </div>
+    </div>
+
+    <!-- 04 DATA -->
+    <div data-console-panel="data" class="hidden grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 border hairline rounded-xl bg-neutral-50 dark:bg-void p-5 space-y-4">
+        {
+          (isEs
+            ? [
+                { name: 'Educación, Ciencia y Repositorios Académicos', pct: 30 },
+                { name: 'Normativa, Jurisprudencia y Documentos Públicos', pct: 25 },
+                { name: 'Lenguas Originarias (Aymara, Quechua y Variantes)', pct: 20 },
+                { name: 'Salud Pública, Prensa y Cultura Regional', pct: 25 },
+              ]
+            : [
+                { name: 'Education, Science & Academic Repositories', pct: 30 },
+                { name: 'Legislation, Jurisprudence & Public Records', pct: 25 },
+                { name: 'Indigenous Languages (Aymara, Quechua & Variants)', pct: 20 },
+                { name: 'Public Health, Journalism & Regional Culture', pct: 25 },
+              ]
+          ).map((row) => (
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs sm:text-sm">
+                <span class="font-medium text-neutral-800 dark:text-neutral-200">{row.name}</span>
+                <span class="font-mono text-xs text-ai dark:text-ai-bright font-semibold">{row.pct}%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-neutral-200 dark:bg-white/10 overflow-hidden">
+                <div class="h-full bg-neutral-950 dark:bg-white" style={`width:${row.pct}%`} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="lg:col-span-5 border hairline rounded-xl p-5 bg-neutral-50/70 dark:bg-void/70 space-y-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-500">
+          {isEs ? 'Protocolo de Soberanía' : 'Sovereignty Protocol'}
+        </p>
+        <p class="leading-relaxed">
+          {isEs
+            ? 'Cada conjunto de datos se libera con ficha técnica estandarizada (Datasheet), procedencia verificable, anonimización PII auditada y licencias abiertas claras.'
+            : 'Every dataset release ships with a standardized Datasheet, verifiable provenance, audited PII scrubbing, and clear open licensing.'}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ isEs }}>
+  const SAMPLES = isEs
+    ? [
+        {
+          code: 'AYM (Aymara)',
+          src: 'Suma qamaña',
+          tgt: 'Vivir bien · Plenitud y equilibrio comunitario (EN: Living well / collective flourishing)',
+          note: 'Tokenización consciente de raíces («suma» + «qamaña») para evitar fragmentación subléxica y preservar carga cultural.',
+        },
+        {
+          code: 'AYM (Aymara)',
+          src: 'Kamisaraki, jilata. Walikiskthwa.',
+          tgt: '¿Cómo estás, hermano? Estoy muy bien. (EN: How are you, brother? I am doing very well.)',
+          note: 'Sufijos aglutinantes y evidenciales («-raki», «-sk-», «-wa») requieren vocabularios especializados frente a BPE estándar.',
+        },
+        {
+          code: 'QUZ (Quechua Sureño)',
+          src: 'Allillanchu, panay. Sulpayki yanapawasqaykimanta.',
+          tgt: '¿Cómo estás, hermana? Gracias por haberme ayudado. (EN: How are you, sister? Thank you for helping me.)',
+          note: '«yanapa-wa-sqa-yki-manta» condensa verbo, objeto, tiempo y causalidad en una palabra; modelamos tanto texto como habla (ASR).',
+        },
+      ]
+    : [
+        {
+          code: 'AYM (Aymara)',
+          src: 'Suma qamaña',
+          tgt: 'Living well · Collective harmony and flourishing (ES: Vivir bien · Plenitud comunitaria)',
+          note: 'Root-aware tokenization ("suma" + "qamaña") prevents subword fragmentation and preserves cultural semantics.',
+        },
+        {
+          code: 'AYM (Aymara)',
+          src: 'Kamisaraki, jilata. Walikiskthwa.',
+          tgt: 'How are you, brother? I am doing very well. (ES: ¿Cómo estás, hermano? Estoy muy bien.)',
+          note: 'Agglutinative evidential suffixes ("-raki", "-sk-", "-wa") require morphology-aware vocabularies over generic BPE.',
+        },
+        {
+          code: 'QUZ (Southern Quechua)',
+          src: 'Allillanchu, panay. Sulpayki yanapawasqaykimanta.',
+          tgt: 'How are you, sister? Thank you for having helped me. (ES: ¿Cómo estás, hermana? Gracias por haberme ayudado.)',
+          note: '"yanapa-wa-sqa-yki-manta" encodes action, object, tense, and cause in one word; we model this across text and speech.',
+        },
+      ];
+
+  const bindConsole = () => {
+    document.querySelectorAll('[data-lab-console]').forEach((root) => {
+      const tabs = root.querySelectorAll('[data-console-tab]');
+      const panels = root.querySelectorAll('[data-console-panel]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-console-tab');
+          tabs.forEach((t) => {
+            const active = t.getAttribute('data-console-tab') === target;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'px-3 py-1.5 rounded-md font-mono text-[0.7rem] font-semibold tracking-wider transition-colors cursor-pointer border bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white'
+              : 'px-3 py-1.5 rounded-md font-mono text-[0.7rem] font-semibold tracking-wider transition-colors cursor-pointer border bg-white dark:bg-carbon text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:text-neutral-950 dark:hover:text-white';
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.getAttribute('data-console-panel') !== target);
+          });
+        });
+      });
+
+      const sampleBtns = root.querySelectorAll('[data-lang-sample]');
+      const outCode = root.querySelector('[data-out-code]');
+      const outSrc = root.querySelector('[data-out-src]');
+      const outTgt = root.querySelector('[data-out-tgt]');
+      const outNote = root.querySelector('[data-out-note]');
+
+      sampleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-lang-sample') || 0);
+          const s = SAMPLES[idx];
+          if (!s) return;
+          sampleBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'px-3 py-1.5 rounded-md font-mono text-[0.72rem] border cursor-pointer transition-colors border-ai text-ai dark:border-ai-bright dark:text-ai-bright bg-ai/5'
+              : 'px-3 py-1.5 rounded-md font-mono text-[0.72rem] border cursor-pointer transition-colors border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400';
+          });
+          if (outCode) outCode.textContent = s.code;
+          if (outSrc) outSrc.textContent = s.src;
+          if (outTgt) outTgt.textContent = s.tgt;
+          if (outNote) outNote.textContent = s.note;
+        });
+      });
+    });
+  };
+
+  bindConsole();
+  document.addEventListener('astro:after-swap', bindConsole);
+</script>
