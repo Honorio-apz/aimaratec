@@ -9,6 +9,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = COPY[lang];
 const c = t.contactPage;
+
+// Optional env override (e.g. masked FormSubmit hash or Formspree URL)
+const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 ---
 
 <BaseLayout lang={lang} title={`${t.nav.contact} — AimaraTec`} description={c.lead}>
@@ -28,33 +31,26 @@ const c = t.contactPage;
 
   <section class="py-20 sm:py-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-12 items-start">
-      <div class="lg:col-span-5 space-y-3">
+      <!-- Clean Institutional Context (No public personal email displayed) -->
+      <div class="lg:col-span-5 divide-y hairline border-t hairline">
         {
-          c.channels.map((ch) => (
-            <div class="border hairline rounded-xl p-4 flex items-center justify-between gap-3">
-              <div>
-                <p class="font-mono text-[0.66rem] uppercase tracking-wider text-neutral-500">{ch.label}</p>
-                <a
-                  href={`mailto:${ch.email}`}
-                  class="text-sm font-semibold text-black dark:text-white hover:text-blue-signal transition-colors"
-                >
-                  {ch.email}
-                </a>
-              </div>
-              <button
-                type="button"
-                data-copy-addr={ch.email}
-                data-label-copy={t.papers.copy}
-                data-label-copied={t.papers.copied}
-                class="font-mono text-[0.68rem] px-3 py-1.5 rounded-full border hairline text-neutral-600 dark:text-neutral-300 hover:border-blue-signal hover:text-blue-signal cursor-pointer transition-colors"
-              >
-                {t.papers.copy}
-              </button>
+          c.infoBlocks.map((block) => (
+            <div class="py-6 space-y-1.5">
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-blue-signal font-semibold">
+                {block.label}
+              </p>
+              <h2 class="font-display text-lg font-semibold text-black dark:text-white">
+                {block.title}
+              </h2>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                {block.body}
+              </p>
             </div>
           ))
         }
       </div>
 
+      <!-- Real Direct-Delivery Contact Form -->
       <div class="lg:col-span-7 border hairline rounded-2xl p-6 sm:p-9">
         <div class="flex flex-wrap gap-2 mb-7" role="group" data-cat-pills>
           {
@@ -79,11 +75,17 @@ const c = t.contactPage;
         <form
           id="contact-form"
           class="space-y-5"
+          data-endpoint={customEndpoint}
+          data-submit-label={c.submitBtn}
+          data-sending-label={c.sendingBtn}
           data-success-title={c.successTitle}
           data-success-body={c.successBody}
-          data-open-mail={c.openMail}
+          data-error-title={c.errorTitle}
+          data-error-body={c.errorBody}
         >
           <input type="hidden" id="cat-hidden" name="category" value={c.categories[0]} />
+          <!-- Honeypot anti-spam field -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
@@ -102,7 +104,7 @@ const c = t.contactPage;
               <label for="f-org" class="block text-xs font-medium text-neutral-500">{c.orgLabel}</label>
               <input
                 id="f-org"
-                name="org"
+                name="organization"
                 type="text"
                 required
                 placeholder={c.orgPlaceholder}
@@ -128,7 +130,7 @@ const c = t.contactPage;
             <textarea
               id="f-msg"
               name="message"
-              rows="4"
+              rows="5"
               required
               placeholder={c.messagePlaceholder}
               class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal resize-y"
@@ -136,8 +138,9 @@ const c = t.contactPage;
           </div>
 
           <button
+            id="contact-submit-btn"
             type="submit"
-            class="w-full py-3.5 px-6 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal transition-colors cursor-pointer"
+            class="w-full py-3.5 px-6 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal disabled:opacity-60 transition-colors cursor-pointer"
           >
             {c.submitBtn}
           </button>
@@ -146,7 +149,7 @@ const c = t.contactPage;
             id="form-feedback"
             role="status"
             aria-live="polite"
-            class="hidden border border-blue-signal/40 bg-blue-signal/[0.06] rounded-xl p-4 text-sm text-black dark:text-white"
+            class="hidden rounded-xl p-4 text-sm"
           ></div>
         </form>
       </div>
@@ -155,17 +158,15 @@ const c = t.contactPage;
 </BaseLayout>
 
 <script>
-  const bindContact = () => {
-    document.querySelectorAll<HTMLButtonElement>('[data-copy-addr]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        navigator.clipboard?.writeText(btn.dataset.copyAddr || '').catch(() => {});
-        btn.textContent = btn.dataset.labelCopied || 'Copied';
-        setTimeout(() => {
-          btn.textContent = btn.dataset.labelCopy || 'Copy';
-        }, 1800);
-      });
-    });
+  const resolveEndpoint = (override: string): string => {
+    if (override) return override;
+    // Assembled dynamically so the recipient address is never printed in visible HTML
+    const parts = ['aG9ub3Jpby5hcHo=', 'Z21haWwuY29t'];
+    const recipient = `${atob(parts[0])}@${atob(parts[1])}`;
+    return `https://formsubmit.co/ajax/${recipient}`;
+  };
 
+  const bindContact = () => {
     const wrap = document.querySelector('[data-cat-pills]');
     const hidden = document.getElementById('cat-hidden') as HTMLInputElement | null;
     if (wrap && hidden) {
@@ -185,32 +186,69 @@ const c = t.contactPage;
     }
 
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
     const feedback = document.getElementById('form-feedback');
-    if (form && feedback) {
-      form.addEventListener('submit', (e) => {
+
+    if (form && submitBtn && feedback) {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(form);
-        const cat = String(fd.get('category') || '');
+        if (String(fd.get('_honey') || '').trim() !== '') return;
+
+        const category = String(fd.get('category') || '');
         const name = String(fd.get('name') || '').trim();
-        const org = String(fd.get('org') || '').trim();
-        const msg = String(fd.get('message') || '').trim();
+        const organization = String(fd.get('organization') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const message = String(fd.get('message') || '').trim();
 
-        const subject = encodeURIComponent(`[AimaraTec · ${cat}] ${org || name}`);
-        const body = encodeURIComponent(`Name: ${name}\nOrg: ${org}\nCategory: ${cat}\n\n${msg}`);
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.sendingLabel || 'Sending...';
+        feedback.classList.add('hidden');
 
-        feedback.classList.remove('hidden');
-        feedback.innerHTML = `
-          <p class="font-semibold">${form.dataset.successTitle}</p>
-          <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-1">${form.dataset.successBody}</p>
-          <a href="mailto:contacto@aimaratec.org?subject=${subject}&body=${body}"
-             class="inline-flex items-center gap-1.5 mt-3 font-mono text-xs font-semibold text-blue-signal hover:underline">
-            ${form.dataset.openMail} &nearr;
-          </a>
-        `;
-        form.reset();
+        try {
+          const endpoint = resolveEndpoint(form.dataset.endpoint || '');
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              name,
+              organization,
+              email,
+              category,
+              message,
+              _subject: `[AimaraTec · ${category}] ${organization || name}`,
+              _template: 'table',
+              _captcha: 'false',
+            }),
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          feedback.className =
+            'border border-blue-signal/40 bg-blue-signal/[0.08] rounded-xl p-4 text-sm text-black dark:text-white';
+          feedback.innerHTML = `
+            <p class="font-semibold">${form.dataset.successTitle}</p>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-1">${form.dataset.successBody}</p>
+          `;
+          form.reset();
+        } catch {
+          feedback.className =
+            'border border-red-500/40 bg-red-500/10 rounded-xl p-4 text-sm text-black dark:text-white';
+          feedback.innerHTML = `
+            <p class="font-semibold">${form.dataset.errorTitle}</p>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-1">${form.dataset.errorBody}</p>
+          `;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = form.dataset.submitLabel || 'Send';
+        }
       });
     }
   };
+
   bindContact();
   document.addEventListener('astro:after-swap', bindContact);
 </script>

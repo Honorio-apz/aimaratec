@@ -32,11 +32,6 @@ export const SITE_META = {
   name: 'AimaraTec',
   domain: 'aimaratec.org',
   url: 'https://aimaratec.org',
-  emails: {
-    general: 'contacto@aimaratec.org',
-    research: 'research@aimaratec.org',
-    partnerships: 'alliances@aimaratec.org',
-  },
 };
 
 export interface ActiveProject {
@@ -113,7 +108,7 @@ export const COPY: Record<
       eyebrow: string;
       title: string;
       lead: string;
-      channels: { label: string; email: string }[];
+      infoBlocks: { label: string; title: string; body: string }[];
       categories: string[];
       nameLabel: string;
       namePlaceholder: string;
@@ -124,9 +119,11 @@ export const COPY: Record<
       messageLabel: string;
       messagePlaceholder: string;
       submitBtn: string;
+      sendingBtn: string;
       successTitle: string;
       successBody: string;
-      openMail: string;
+      errorTitle: string;
+      errorBody: string;
     };
     ctaBand: {
       eyebrow: string;
@@ -251,25 +248,39 @@ export const COPY: Record<
     contactPage: {
       eyebrow: 'Contacto',
       title: 'Construyamos juntos.',
-      lead: 'Abiertos a alianzas científicas, cooperación internacional, financiamiento de investigación y talento técnico.',
-      channels: [
-        { label: 'Institucional', email: SITE_META.emails.general },
-        { label: 'Investigación', email: SITE_META.emails.research },
-        { label: 'Alianzas y Grants', email: SITE_META.emails.partnerships },
+      lead: 'Envíanos tu propuesta de investigación, alianza institucional, financiamiento o interés en sumarte al equipo.',
+      infoBlocks: [
+        {
+          label: '01 · Colaboración',
+          title: 'Investigación y alianzas',
+          body: 'Universidades, laboratorios de IA, lingüistas y centros interesados en voz aymara, ASR y LLMs.',
+        },
+        {
+          label: '02 · Financiamiento',
+          title: 'Grants y cooperación',
+          body: 'Organizaciones y fundaciones orientadas a ciencia abierta y preservación tecnológica de lenguas originarias.',
+        },
+        {
+          label: '03 · Alcance',
+          title: 'América Latina · Red Global',
+          body: 'Cada mensaje enviado mediante el formulario llega directamente a la dirección de AimaraTec.',
+        },
       ],
       categories: ['Investigación', 'Financiamiento / Grants', 'Alianza Institucional', 'Talento'],
       nameLabel: 'Nombre',
       namePlaceholder: 'Nombre completo',
       orgLabel: 'Organización',
       orgPlaceholder: 'Universidad, centro o fundación',
-      emailLabel: 'Correo',
+      emailLabel: 'Tu correo',
       emailPlaceholder: 'nombre@organizacion.org',
       messageLabel: 'Mensaje',
       messagePlaceholder: 'Propuesta breve o línea de interés...',
-      submitBtn: 'Preparar correo',
-      successTitle: 'Borrador preparado.',
-      successBody: 'Abre tu cliente de correo o escribe directamente a contacto@aimaratec.org.',
-      openMail: 'Abrir correo',
+      submitBtn: 'Enviar mensaje',
+      sendingBtn: 'Enviando...',
+      successTitle: 'Mensaje enviado correctamente.',
+      successBody: 'Gracias por escribir a AimaraTec. Revisaremos tu mensaje y responderemos a tu correo a la brevedad.',
+      errorTitle: 'No se pudo enviar el mensaje.',
+      errorBody: 'Verifica tu conexión e inténtalo nuevamente en unos segundos.',
     },
     ctaBand: {
       eyebrow: 'Alianzas · Ciencia Abierta',
@@ -394,25 +405,39 @@ export const COPY: Record<
     contactPage: {
       eyebrow: 'Contact',
       title: 'Let us build together.',
-      lead: 'Open to scientific alliances, international cooperation, research grants, and technical talent.',
-      channels: [
-        { label: 'General', email: SITE_META.emails.general },
-        { label: 'Research', email: SITE_META.emails.research },
-        { label: 'Alliances & Grants', email: SITE_META.emails.partnerships },
+      lead: 'Send us your research proposal, institutional alliance, grant inquiry, or interest in collaborating.',
+      infoBlocks: [
+        {
+          label: '01 · Research',
+          title: 'Scientific collaboration',
+          body: 'Universities, AI labs, linguists, and researchers working on Aymara speech, ASR, and LLMs.',
+        },
+        {
+          label: '02 · Funding',
+          title: 'Grants & cooperation',
+          body: 'Foundations and multilateral partners supporting open science and low-resource language technology.',
+        },
+        {
+          label: '03 · Reach',
+          title: 'Latin America · Global Network',
+          body: 'Every submission through this form is delivered directly to the AimaraTec leadership inbox.',
+        },
       ],
       categories: ['Research', 'Grants & Funding', 'Institutional Alliance', 'Talent'],
       nameLabel: 'Name',
       namePlaceholder: 'Full name',
       orgLabel: 'Organization',
       orgPlaceholder: 'University, lab, or foundation',
-      emailLabel: 'Email',
+      emailLabel: 'Your email',
       emailPlaceholder: 'name@organization.org',
       messageLabel: 'Message',
       messagePlaceholder: 'Brief proposal or area of interest...',
-      submitBtn: 'Prepare email',
-      successTitle: 'Draft ready.',
-      successBody: 'Open your email client below or write directly to contacto@aimaratec.org.',
-      openMail: 'Open email',
+      submitBtn: 'Send message',
+      sendingBtn: 'Sending...',
+      successTitle: 'Message sent successfully.',
+      successBody: 'Thank you for contacting AimaraTec. We will review your note and reply to your email shortly.',
+      errorTitle: 'Could not send message.',
+      errorBody: 'Please check your connection and try again in a moment.',
     },
     ctaBand: {
       eyebrow: 'Alliances · Open Science',

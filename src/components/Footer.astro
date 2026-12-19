@@ -26,8 +26,7 @@ const year = new Date().getFullYear();
     <div class="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.12em] text-neutral-500">
       <a href={ROUTE_MAP.research[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.research}</a>
       <a href={ROUTE_MAP.mission[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.mission}</a>
-      <a href={ROUTE_MAP.contact[lang]} class="hover:text-black dark:hover:text-white transition-colors">{t.nav.contact}</a>
-      <a href={`mailto:${SITE_META.emails.general}`} class="text-blue-signal hover:underline">{SITE_META.emails.general}</a>
+      <a href={ROUTE_MAP.contact[lang]} class="text-blue-signal hover:underline">{t.nav.contact} &nearr;</a>
     </div>
   </div>
 
