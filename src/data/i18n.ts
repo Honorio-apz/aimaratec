@@ -145,7 +145,7 @@ export const COPY: Record<
       menuLabel: 'Abrir menú',
     },
     hero: {
-      eyebrow: 'AimaraTec · Laboratorio de IA · América Latina',
+      eyebrow: 'AI Research Lab',
       headline: 'Raíz local. ',
       headlineAccent: 'Inteligencia a escala global.',
       lead: 'Construimos inteligencia artificial desde nuestro territorio: documentamos la voz viva del pueblo en campo y la proyectamos hacia los modelos de habla y lenguaje del mundo.',
@@ -281,7 +281,7 @@ export const COPY: Record<
       menuLabel: 'Open menu',
     },
     hero: {
-      eyebrow: 'AimaraTec · AI Research Lab · Latin America',
+      eyebrow: 'AI Research Lab',
       headline: 'Local roots. ',
       headlineAccent: 'Global-scale intelligence.',
       lead: 'We build artificial intelligence from our territory—documenting the living voice of our people in the field and projecting it into the world’s speech and language models.',
