@@ -86,10 +86,6 @@ export const COPY: Record<
       readMore: string;
       backToAll: string;
       keyFindings: string;
-      keywords: string;
-      citeTitle: string;
-      copy: string;
-      copied: string;
       collabTitle: string;
       collabBody: string;
       collabBtn: string;
@@ -108,7 +104,6 @@ export const COPY: Record<
       eyebrow: string;
       title: string;
       lead: string;
-      infoBlocks: { label: string; title: string; body: string }[];
       categories: string[];
       nameLabel: string;
       namePlaceholder: string;
@@ -211,10 +206,6 @@ export const COPY: Record<
       readMore: 'Leer',
       backToAll: 'Volver a Investigación',
       keyFindings: 'Puntos clave',
-      keywords: 'Etiquetas',
-      citeTitle: 'Citar (BibTeX)',
-      copy: 'Copiar',
-      copied: 'Copiado',
       collabTitle: 'Colaborar',
       collabBody: '¿Investigas en habla de bajos recursos, ASR o alineamiento de LLMs?',
       collabBtn: 'Escribir a AimaraTec',
@@ -248,24 +239,7 @@ export const COPY: Record<
     contactPage: {
       eyebrow: 'Contacto',
       title: 'Construyamos juntos.',
-      lead: 'Envíanos tu propuesta de investigación, alianza institucional, financiamiento o interés en sumarte al equipo.',
-      infoBlocks: [
-        {
-          label: '01 · Colaboración',
-          title: 'Investigación y alianzas',
-          body: 'Universidades, laboratorios de IA, lingüistas y centros interesados en voz aymara, ASR y LLMs.',
-        },
-        {
-          label: '02 · Financiamiento',
-          title: 'Grants y cooperación',
-          body: 'Organizaciones y fundaciones orientadas a ciencia abierta y preservación tecnológica de lenguas originarias.',
-        },
-        {
-          label: '03 · Alcance',
-          title: 'América Latina · Red Global',
-          body: 'Cada mensaje enviado mediante el formulario llega directamente a la dirección de AimaraTec.',
-        },
-      ],
+      lead: 'Propuestas de investigación, alianzas, financiamiento o talento.',
       categories: ['Investigación', 'Financiamiento / Grants', 'Alianza Institucional', 'Talento'],
       nameLabel: 'Nombre',
       namePlaceholder: 'Nombre completo',
@@ -368,10 +342,6 @@ export const COPY: Record<
       readMore: 'Read',
       backToAll: 'Back to Research',
       keyFindings: 'Key highlights',
-      keywords: 'Tags',
-      citeTitle: 'Cite (BibTeX)',
-      copy: 'Copy',
-      copied: 'Copied',
       collabTitle: 'Collaborate',
       collabBody: 'Working on low-resource speech, ASR, or multilingual LLM alignment?',
       collabBtn: 'Write to AimaraTec',
@@ -405,24 +375,7 @@ export const COPY: Record<
     contactPage: {
       eyebrow: 'Contact',
       title: 'Let us build together.',
-      lead: 'Send us your research proposal, institutional alliance, grant inquiry, or interest in collaborating.',
-      infoBlocks: [
-        {
-          label: '01 · Research',
-          title: 'Scientific collaboration',
-          body: 'Universities, AI labs, linguists, and researchers working on Aymara speech, ASR, and LLMs.',
-        },
-        {
-          label: '02 · Funding',
-          title: 'Grants & cooperation',
-          body: 'Foundations and multilateral partners supporting open science and low-resource language technology.',
-        },
-        {
-          label: '03 · Reach',
-          title: 'Latin America · Global Network',
-          body: 'Every submission through this form is delivered directly to the AimaraTec leadership inbox.',
-        },
-      ],
+      lead: 'Research proposals, partnerships, grants, or talent.',
       categories: ['Research', 'Grants & Funding', 'Institutional Alliance', 'Talent'],
       nameLabel: 'Name',
       namePlaceholder: 'Full name',

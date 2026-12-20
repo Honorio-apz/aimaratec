@@ -10,49 +10,29 @@ const { lang } = Astro.props;
 const t = COPY[lang];
 const c = t.contactPage;
 
-// Optional env override (e.g. masked FormSubmit hash or Formspree URL)
+// Optional env override (e.g. custom FormSubmit hash or Formspree URL)
 const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 ---
 
 <BaseLayout lang={lang} title={`${t.nav.contact} — AimaraTec`} description={c.lead}>
-  <section class="border-b hairline">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-20 sm:py-28">
-      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-signal mb-5">
-        {c.eyebrow}
-      </p>
-      <h1 class="font-display text-4xl sm:text-6xl font-semibold text-black dark:text-white leading-[1.03] max-w-3xl">
-        {c.title}
-      </h1>
-      <p class="mt-6 text-lg text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
-        {c.lead}
-      </p>
-    </div>
-  </section>
-
-  <section class="py-20 sm:py-24">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-12 items-start">
-      <!-- Clean Institutional Context (No public personal email displayed) -->
-      <div class="lg:col-span-5 divide-y hairline border-t hairline">
-        {
-          c.infoBlocks.map((block) => (
-            <div class="py-6 space-y-1.5">
-              <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-blue-signal font-semibold">
-                {block.label}
-              </p>
-              <h2 class="font-display text-lg font-semibold text-black dark:text-white">
-                {block.title}
-              </h2>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                {block.body}
-              </p>
-            </div>
-          ))
-        }
+  <section class="py-16 sm:py-24">
+    <div class="max-w-2xl mx-auto px-6 sm:px-8 space-y-10">
+      <!-- Compact Header -->
+      <div class="space-y-4">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-signal">
+          {c.eyebrow}
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.05]">
+          {c.title}
+        </h1>
+        <p class="text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          {c.lead}
+        </p>
       </div>
 
-      <!-- Real Direct-Delivery Contact Form -->
-      <div class="lg:col-span-7 border hairline rounded-2xl p-6 sm:p-9">
-        <div class="flex flex-wrap gap-2 mb-7" role="group" data-cat-pills>
+      <!-- Focused Contact Form -->
+      <div class="border hairline rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap gap-2 mb-6" role="group" data-cat-pills>
           {
             c.categories.map((cat, idx) => (
               <button
@@ -74,7 +54,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 
         <form
           id="contact-form"
-          class="space-y-5"
+          class="space-y-4"
           data-endpoint={customEndpoint}
           data-submit-label={c.submitBtn}
           data-sending-label={c.sendingBtn}
@@ -84,7 +64,6 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
           data-error-body={c.errorBody}
         >
           <input type="hidden" id="cat-hidden" name="category" value={c.categories[0]} />
-          <!-- Honeypot anti-spam field -->
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -130,7 +109,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
             <textarea
               id="f-msg"
               name="message"
-              rows="5"
+              rows="4"
               required
               placeholder={c.messagePlaceholder}
               class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal resize-y"
@@ -140,7 +119,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
           <button
             id="contact-submit-btn"
             type="submit"
-            class="w-full py-3.5 px-6 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal disabled:opacity-60 transition-colors cursor-pointer"
+            class="w-full py-3 px-6 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal disabled:opacity-60 transition-colors cursor-pointer"
           >
             {c.submitBtn}
           </button>
@@ -160,7 +139,6 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 <script>
   const resolveEndpoint = (override: string): string => {
     if (override) return override;
-    // Masked FormSubmit token — recipient email never appears in code or network requests
     return 'https://formsubmit.co/ajax/12dc2c2dbc634de810b3142960ff1318';
   };
 
