@@ -20,6 +20,7 @@ const description = Astro.props.description ?? t.seo.description;
 const canonicalURL = new URL(Astro.url.pathname, SITE_META.url);
 const esAltURL = new URL(getAlternatePath(Astro.url.pathname, 'es'), SITE_META.url);
 const enAltURL = new URL(getAlternatePath(Astro.url.pathname, 'en'), SITE_META.url);
+const ogImageURL = new URL('/brand/aimaratec-social-card.jpg', SITE_META.url);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -57,10 +58,12 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImageURL.href} />
     <meta property="og:locale" content={lang === 'es' ? 'es_LA' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

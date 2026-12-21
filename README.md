@@ -1,6 +1,6 @@
 # AimaraTec (`aimaratec.org`)
 
-**Raíz local. Inteligencia a escala global.**
+**De lenguas vivas a inteligencia artificial.**
 
 Sitio oficial de **AimaraTec**, construido con **Astro 5**, **Tailwind CSS v4**, **TypeScript** y **Astro Content Collections** en español e inglés, con sistema estricto de 3 colores (Negro sólido `#000000`, Blanco puro `#FFFFFF` y Azul eléctrico `#2563EB` / `#3B82F6`).
 

@@ -132,7 +132,7 @@ export const COPY: Record<
 > = {
   es: {
     seo: {
-      title: 'AimaraTec — Raíz local. Inteligencia a escala global.',
+      title: 'AimaraTec — De lenguas vivas a inteligencia artificial.',
       description:
         'Laboratorio independiente de inteligencia artificial en América Latina: recolección masiva de voz aymara en campo, reconocimiento automático de voz (ASR) y traducción contextual con LLMs.',
     },
@@ -146,8 +146,8 @@ export const COPY: Record<
     },
     hero: {
       eyebrow: 'AI Research Lab',
-      headline: 'Raíz local. ',
-      headlineAccent: 'Inteligencia a escala global.',
+      headline: 'De lenguas vivas a ',
+      headlineAccent: 'inteligencia artificial.',
       lead: 'Construimos inteligencia artificial desde nuestro territorio: documentamos la voz viva del pueblo en campo y la proyectamos hacia los modelos de habla y lenguaje del mundo.',
       primaryCta: 'Ver proyectos',
       secondaryCta: 'Nuestra visión',
@@ -262,13 +262,13 @@ export const COPY: Record<
       cta: 'Contactar',
     },
     footer: {
-      tagline: 'Raíz local. Inteligencia a escala global.',
+      tagline: 'De lenguas vivas a inteligencia artificial.',
     },
   },
 
   en: {
     seo: {
-      title: 'AimaraTec — Local roots. Global-scale intelligence.',
+      title: 'AimaraTec — From living languages to artificial intelligence.',
       description:
         'Independent AI research lab in Latin America advancing in-situ Aymara field speech collection, Automatic Speech Recognition (ASR), and context-aware LLM translation.',
     },
@@ -282,8 +282,8 @@ export const COPY: Record<
     },
     hero: {
       eyebrow: 'AI Research Lab',
-      headline: 'Local roots. ',
-      headlineAccent: 'Global-scale intelligence.',
+      headline: 'From living languages to ',
+      headlineAccent: 'artificial intelligence.',
       lead: 'We build artificial intelligence from our territory—documenting the living voice of our people in the field and projecting it into the world’s speech and language models.',
       primaryCta: 'Explore projects',
       secondaryCta: 'Our vision',
@@ -398,7 +398,7 @@ export const COPY: Record<
       cta: 'Get in touch',
     },
     footer: {
-      tagline: 'Local roots. Global-scale intelligence.',
+      tagline: 'From living languages to artificial intelligence.',
     },
   },
 };

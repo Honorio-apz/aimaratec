@@ -10,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = COPY[lang];
+const accentCore = t.hero.headlineAccent.replace(/\.$/, '');
 ---
 
 <BaseLayout lang={lang}>
@@ -18,30 +19,34 @@ const t = COPY[lang];
        ====================================================================== -->
   <section class="border-b hairline">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-20 sm:pb-28">
-      <div class="max-w-4xl space-y-7">
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-blue-signal font-semibold">
-          {t.hero.eyebrow}
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center space-y-7">
+        <p class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border hairline font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-signal" aria-hidden="true"></span>
+          <span>{t.hero.eyebrow}</span>
         </p>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.85rem] font-semibold leading-[1.01] text-black dark:text-white text-balance">
-          {t.hero.headline}<span class="text-blue-signal">{t.hero.headlineAccent}</span>
+        <h1 class="font-wordmark text-[clamp(1.85rem,5vw,4.2rem)] font-medium tracking-[-0.03em] leading-[1.08]">
+          <span class="block text-neutral-500 dark:text-neutral-400">{t.hero.headline.trim()}</span>
+          <span class="block text-black dark:text-white">
+            {accentCore}<span class="text-blue-signal">.</span>
+          </span>
         </h1>
 
-        <p class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+        <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
           {t.hero.lead}
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="#proyectos"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-black text-white hover:bg-blue-ai dark:bg-white dark:text-black dark:hover:bg-blue-signal dark:hover:text-white transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-black text-white hover:bg-blue-ai dark:bg-white dark:text-black dark:hover:bg-blue-signal dark:hover:text-white transition-colors"
           >
             <span>{t.hero.primaryCta}</span>
             <span aria-hidden="true">&darr;</span>
           </a>
           <a
             href={ROUTE_MAP.mission[lang]}
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border hairline text-black dark:text-white hover:border-blue-signal hover:text-blue-signal transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium border hairline text-black dark:text-white hover:border-blue-signal hover:text-blue-signal transition-colors"
           >
             <span>{t.hero.secondaryCta}</span>
           </a>
