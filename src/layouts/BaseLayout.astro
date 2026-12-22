@@ -40,7 +40,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} class="dark scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,11 +74,11 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Default to Solid Black Dark Mode; persist user preference cleanly -->
+    <!-- Default to Pure White Light Mode; persist user preference cleanly -->
     <script is:inline>
       const syncTheme = () => {
         const stored = localStorage.getItem('aimaratec-theme');
-        const dark = stored ? stored === 'dark' : true;
+        const dark = stored === 'dark';
         document.documentElement.classList.toggle('dark', dark);
       };
       syncTheme();
