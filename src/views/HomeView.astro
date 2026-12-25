@@ -10,154 +10,157 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = COPY[lang];
-const accentCore = t.hero.headlineAccent.replace(/\.$/, '');
 ---
 
 <BaseLayout lang={lang}>
   <!-- ======================================================================
-       Hero — Solid Black, Pure White, Electric Blue. Zero Clutter.
+       Hero — Frameless Gallery Minimalism (Pixel Wave above Tight Headline)
        ====================================================================== -->
-  <section class="border-b hairline">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-20 sm:pb-28">
-      <div class="max-w-4xl mx-auto text-center flex flex-col items-center space-y-7">
-        <p class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border hairline font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-signal" aria-hidden="true"></span>
-          <span>{t.hero.eyebrow}</span>
+  <section class="min-h-[calc(100dvh-72px)] flex flex-col justify-center py-8 sm:py-12">
+    <div class="max-w-5xl mx-auto w-full px-6 sm:px-10 text-center flex flex-col items-center gap-5 sm:gap-7">
+      <!-- Frameless Floating Pixel-Dithered Wave -->
+      <AcousticField />
+
+      <div class="space-y-4 sm:space-y-5 max-w-4xl flex flex-col items-center">
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted dark:text-light-muted">
+          {t.hero.eyebrow}
         </p>
 
-        <h1 class="font-wordmark text-[clamp(1.85rem,5vw,4.2rem)] font-medium tracking-[-0.03em] leading-[1.08]">
-          <span class="block text-neutral-500 dark:text-neutral-400">{t.hero.headline.trim()}</span>
-          <span class="block text-black dark:text-white">
-            {accentCore}<span class="text-blue-signal">.</span>
-          </span>
+        <h1 class="font-display text-[clamp(2rem,5.6vw,4.65rem)] font-medium leading-[0.98] text-ink dark:text-light-ink">
+          <span class="block text-ink-muted dark:text-light-muted">{t.hero.headline.trim()}</span>
+          <span class="block">{t.hero.headlineAccent}</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+        <p class="text-[0.98rem] sm:text-lg text-ink-muted dark:text-light-muted leading-relaxed max-w-xl tracking-[-0.015em]">
           {t.hero.lead}
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#proyectos"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-black text-white hover:bg-blue-ai dark:bg-white dark:text-black dark:hover:bg-blue-signal dark:hover:text-white transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity"
           >
             <span>{t.hero.primaryCta}</span>
             <span aria-hidden="true">&darr;</span>
           </a>
           <a
             href={ROUTE_MAP.mission[lang]}
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium border hairline text-black dark:text-white hover:border-blue-signal hover:text-blue-signal transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium surface-muted text-ink dark:text-light-ink hover:opacity-80 transition-opacity"
           >
             <span>{t.hero.secondaryCta}</span>
           </a>
         </div>
       </div>
-
-      <!-- Original Acoustic Signal Centerpiece -->
-      <div class="mt-16 sm:mt-20">
-        <AcousticField stages={t.hero.stages} hint={t.hero.canvasHint} />
-      </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Active Projects — Punctual, High-Authority 01 / 02 / 03 Pipeline
+       Active Projects — Clean Tonal Gallery Cards (Zero Harsh Borders)
        ====================================================================== -->
-  <section id="proyectos" class="scroll-mt-20 py-24 sm:py-32 border-b hairline">
+  <section id="proyectos" class="scroll-mt-20 py-16 sm:py-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10">
-      <div class="max-w-3xl mb-16 space-y-3" data-reveal>
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-signal">
+      <div class="max-w-2xl mb-12 space-y-2.5" data-reveal>
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
           {t.projects.eyebrow}
         </p>
-        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.06]">
+        <h2 class="font-display text-3xl sm:text-5xl font-medium text-ink dark:text-light-ink leading-[1.06]">
           {t.projects.title}
         </h2>
       </div>
 
-      <div class="divide-y hairline border-t hairline" data-reveal>
+      <div class="grid lg:grid-cols-3 gap-5 sm:gap-6" data-reveal>
         {
           t.projects.items.map((proj) => {
             const noteHref =
               lang === 'es' ? `/investigacion/${proj.slug}` : `/en/research/${proj.slug}`;
             return (
-              <article class="py-10 sm:py-12 grid lg:grid-cols-12 gap-6 lg:gap-10 items-start group">
-                <div class="lg:col-span-3 flex lg:flex-col items-baseline gap-4 lg:gap-1.5">
-                  <span class="font-display text-3xl sm:text-4xl font-semibold text-blue-signal">
-                    {proj.index}
-                  </span>
-                  <span class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-neutral-500">
-                    {proj.code}
-                  </span>
-                </div>
+              <a
+                href={noteHref}
+                class="group surface-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-7 transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
+              >
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between font-mono text-[0.7rem] text-ink-muted dark:text-light-muted">
+                    <span class="font-medium text-ink dark:text-light-ink">{proj.index}</span>
+                    <span class="uppercase tracking-wider">{proj.code}</span>
+                  </div>
 
-                <div class="lg:col-span-6 space-y-3">
-                  <h3 class="font-display text-2xl sm:text-3xl font-semibold text-black dark:text-white leading-snug">
-                    <a href={noteHref} class="hover:text-blue-signal transition-colors">
-                      {proj.title}
-                    </a>
+                  <h3 class="font-tight text-2xl font-medium text-ink dark:text-light-ink leading-[1.15]">
+                    {proj.title}
                   </h3>
-                  <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">
-                    {proj.subtitle}
-                  </p>
-                  <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed pt-1">
+
+                  <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed">
                     {proj.summary}
                   </p>
-                  <div class="flex flex-wrap gap-2 pt-2">
-                    {proj.pillars.map((tag) => (
-                      <span class="font-mono text-[0.68rem] px-3 py-1 rounded-full border hairline text-neutral-600 dark:text-neutral-400">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div class="lg:col-span-3 lg:text-right pt-1">
-                  <a
-                    href={noteHref}
-                    class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-black dark:text-white hover:text-blue-signal transition-colors"
-                  >
-                    <span>{t.projects.readNote}</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
+                <div class="pt-4 border-t hairline flex items-center justify-between text-xs font-mono text-ink dark:text-light-ink">
+                  <span>{t.projects.readNote}</span>
+                  <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
                 </div>
-              </article>
+              </a>
             );
           })
         }
       </div>
 
-      <!-- Focused Interactive Linguistic Alignment Specimen -->
-      <div class="mt-16" data-reveal>
+      <!-- Focused Interactive Linguistic Specimen -->
+      <div class="mt-8 sm:mt-10" data-reveal>
         <LinguisticBridge lang={lang} />
+      </div>
+
+      <!-- Quiet Open Science & Governance Strip -->
+      <div class="mt-10 sm:mt-14 pt-8 border-t hairline" data-reveal>
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-6">
+          {t.standards.eyebrow}
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+          {
+            t.standards.items.map((item) => (
+              <div class="space-y-1.5">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">{item.num}</span>
+                  <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
+                    {item.title}
+                  </h3>
+                </div>
+                <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed pl-6">
+                  {item.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Manifesto + Direct Partnership Band
+       Manifesto Band — Inverted Tonal Statement
        ====================================================================== -->
-  <section class="py-24 sm:py-32">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-12 items-end" data-reveal>
-      <div class="lg:col-span-8 space-y-5">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-signal">
-          {t.thesis.eyebrow}
-        </p>
-        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.06]">
-          {t.thesis.statement}
-        </h2>
-        <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
-          {t.thesis.body}
-        </p>
-      </div>
+  <section class="py-10 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10" data-reveal>
+      <div class="rounded-2xl bg-ink text-paper dark:bg-carbon dark:border dark:border-light-ink/10 p-8 sm:p-14 grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] opacity-60">
+            {t.thesis.eyebrow}
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-medium leading-[1.06]">
+            {t.thesis.statement}
+          </h2>
+          <p class="text-sm sm:text-base opacity-75 leading-relaxed max-w-2xl">
+            {t.thesis.body}
+          </p>
+        </div>
 
-      <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-        <a
-          href={ROUTE_MAP.contact[lang]}
-          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal transition-colors"
-        >
-          <span>{t.ctaBand.cta}</span>
-          <span aria-hidden="true">&nearr;</span>
-        </a>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a
+            href={ROUTE_MAP.contact[lang]}
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-paper text-ink hover:opacity-85 transition-opacity"
+          >
+            <span>{t.ctaBand.cta}</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>

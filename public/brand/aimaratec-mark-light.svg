@@ -1,18 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#FFFFFF"/>
-  <rect x="6.5" y="24.5" width="2.8" height="15" fill="#000000"/>
-  <rect x="11.3" y="24.5" width="2.8" height="15" fill="#000000"/>
-  <rect x="16.1" y="16" width="2.8" height="32" fill="#000000"/>
-  <rect x="20.9" y="16" width="2.8" height="32" fill="#000000"/>
-  <rect x="25.7" y="7.5" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="30.6" y="7.5" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="35.5" y="7.5" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="30.5" y="27" width="3" height="10" fill="#2563EB"/>
-  <rect x="25.7" y="40" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="30.6" y="40" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="35.5" y="40" width="2.8" height="16.5" fill="#000000"/>
-  <rect x="40.3" y="16" width="2.8" height="32" fill="#000000"/>
-  <rect x="45.1" y="16" width="2.8" height="32" fill="#000000"/>
-  <rect x="49.9" y="24.5" width="2.8" height="15" fill="#000000"/>
-  <rect x="54.7" y="24.5" width="2.8" height="15" fill="#000000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#F6F6F6"/>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M23 11H41V17H47V23H53V41H47V47H41V53H23V47H17V41H11V23H17V17H23V11ZM29 29V35H35V29H29Z"
+    fill="#171717"
+  />
 </svg>

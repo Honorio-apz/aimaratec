@@ -1,44 +1,24 @@
 ---
-interface Props {
-  stages: string[];
-  hint: string;
-}
-
-const { stages, hint } = Astro.props;
+// Frameless Pixelated Living Voice Spectrogram
+// Quantized monochrome speech waveform with subtle woven textile cadence.
 ---
 
-<div class="border hairline rounded-2xl overflow-hidden bg-white dark:bg-black" data-acoustic-wrap>
-  <div class="relative w-full h-[220px] sm:h-[280px] lg:h-[320px]">
-    <canvas
-      class="block w-full h-full"
-      data-acoustic-canvas
-      aria-label="Aymara acoustic speech signal visualization"
-    ></canvas>
-  </div>
-
-  <div class="px-5 sm:px-7 py-3.5 border-t hairline flex flex-wrap items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em]">
-    <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-neutral-500 dark:text-neutral-400">
-      {
-        stages.map((st, idx) => (
-          <span class="inline-flex items-center gap-2">
-            <span class:list={['w-1.5 h-1.5 rounded-full', idx === 0 ? 'bg-blue-signal' : 'bg-neutral-300 dark:bg-white/25']} />
-            <span class={idx === 0 ? 'text-black dark:text-white font-semibold' : ''}>{st}</span>
-          </span>
-        ))
-      }
-    </div>
-    <span class="hidden md:inline text-neutral-400 dark:text-neutral-600">{hint}</span>
-  </div>
+<div class="relative w-full max-w-[820px] mx-auto h-[145px] sm:h-[180px] lg:h-[200px]" data-pixel-loom-wrap>
+  <canvas
+    class="block w-full h-full"
+    data-pixel-loom-canvas
+    aria-label="Pixelated grayscale acoustic voice spectrogram"
+  ></canvas>
 </div>
 
 <script>
   let cleanups: Array<() => void> = [];
 
-  const mountAcoustic = () => {
+  const mountAndeanAudio = () => {
     cleanups.forEach((fn) => fn());
     cleanups = [];
 
-    document.querySelectorAll<HTMLCanvasElement>('[data-acoustic-canvas]').forEach((canvas) => {
+    document.querySelectorAll<HTMLCanvasElement>('[data-pixel-loom-canvas]').forEach((canvas) => {
       const ctx = canvas.getContext('2d');
       const container = canvas.parentElement;
       if (!ctx || !container) return;
@@ -48,16 +28,15 @@ const { stages, hint } = Astro.props;
       let h = 0;
       let dpr = 1;
       let disposed = false;
+      let t = 0;
       const pointer = { x: 0.5, active: false };
       let focusX = 0.5;
-      let t = 0;
-
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const syncSize = (): boolean => {
         const rect = container.getBoundingClientRect();
-        const nextW = Math.round(rect.width || container.clientWidth || window.innerWidth - 48);
-        const nextH = Math.round(rect.height || container.clientHeight || 220);
+        const nextW = Math.round(rect.width || container.clientWidth || Math.min(820, window.innerWidth - 48));
+        const nextH = Math.round(rect.height || container.clientHeight || 190);
         const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
 
         if (nextW < 2 || nextH < 2) return false;
@@ -76,86 +55,91 @@ const { stages, hint } = Astro.props;
         if (!syncSize()) return;
 
         const isDark = document.documentElement.classList.contains('dark');
+        const ink = isDark ? '246, 246, 246' : '23, 23, 23';
+
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
 
-        const targetX = pointer.active ? pointer.x : 0.5 + Math.sin(t * 0.45) * 0.22;
-        focusX += (targetX - focusX) * 0.08;
+        const targetX = pointer.active ? pointer.x : 0.5 + Math.sin(t * 0.38) * 0.24;
+        focusX += (targetX - focusX) * 0.06;
 
-        const midY = h * 0.5;
-        const padX = Math.min(44, Math.max(16, w * 0.05));
-        const usableW = Math.max(10, w - padX * 2);
-        const barCount = w < 520 ? 44 : 92;
-        const step = usableW / Math.max(1, barCount - 1);
+        const cell = w < 480 ? 5 : 6;
+        const px = w < 480 ? 3.2 : 3.8;
+        const cols = Math.floor(w / cell);
+        const rows = Math.floor(h / cell);
+        const midRow = (rows - 1) / 2;
+        const maxHalfRows = Math.max(5, rows * 0.48);
 
-        // Center baseline
-        ctx.beginPath();
-        ctx.moveTo(padX, midY);
-        ctx.lineTo(w - padX, midY);
-        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        // Natural spoken phrase cadence (expressive bursts with gentle breathing pauses)
+        const phraseBreath = 0.78 + 0.22 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.58 + Math.sin(t * 0.23) * 1.1), 0.75);
 
-        // Precision acoustic spectrum filaments
-        for (let i = 0; i < barCount; i++) {
-          const norm = i / (barCount - 1);
-          const x = padX + i * step;
-          const env = Math.sin(norm * Math.PI);
-          const proximity = Math.exp(-Math.pow((norm - focusX) * 4.8, 2));
+        for (let c = 0; c < cols; c++) {
+          const normX = c / Math.max(1, cols - 1);
+          const edgeFade = Math.sin(normX * Math.PI);
+          if (edgeFade < 0.04) continue;
 
-          const vocal = Math.abs(
-            Math.sin(norm * 13 + t * 1.5) * 0.55 +
-              Math.sin(norm * 29 - t * 0.95) * 0.3 +
-              Math.cos(norm * 7 + t * 0.6) * 0.25
+          // Syllabic speech bursts travelling naturally from left to right (tall expressive peaks)
+          const syllabicGate = 0.5 + 0.5 * Math.sin(normX * 14.5 - t * 1.45 + Math.cos(normX * 5.2 + t * 0.4) * 0.9);
+          const speech =
+            (0.42 + 0.58 * Math.pow(syllabicGate, 0.75)) *
+            (0.76 +
+              0.24 * Math.sin(normX * 21.0 - t * 2.1) +
+              0.16 * Math.cos(normX * 39.0 + t * 1.35) +
+              0.12 * Math.sin(normX * 8.5 - t * 0.75)) *
+            phraseBreath;
+
+          // Harmonic speech envelope: monumental central peak + expressive flanking peaks
+          const distCenter = Math.abs(normX - 0.5);
+          const centerPeak = Math.max(0, 1 - distCenter * 2.35);
+          const sidePeaks =
+            Math.max(0, 1 - Math.abs(normX - 0.23) * 4.6) * 0.68 +
+            Math.max(0, 1 - Math.abs(normX - 0.77) * 4.6) * 0.64;
+
+          const pointerBoost = Math.exp(-Math.pow((normX - focusX) * 5.5, 2)) * 0.34;
+
+          // Fill vertical space generously (peaks reach ~92% of canvas height, zero dead margin)
+          const rawAmp = Math.min(
+            1,
+            (0.24 + centerPeak * 0.88 + sidePeaks * 0.58 + pointerBoost) * speech * Math.pow(edgeFade, 0.75)
           );
+          const colHalfRows = Math.max(1, Math.round(rawAmp * maxHalfRows));
 
-          const amp = (8 + vocal * (h * 0.24) + proximity * (h * 0.19)) * env;
+          for (let r = 0; r < rows; r++) {
+            const dyRow = Math.abs(r - midRow);
+            if (dyRow > colHalfRows) continue;
 
-          ctx.beginPath();
-          ctx.moveTo(x, midY - amp);
-          ctx.lineTo(x, midY + amp);
+            // Subtle woven textile grid pattern (checkerboard breath + dither)
+            const weave = (c + r) % 2 === 0 ? 1 : 0.65;
+            const verticalFade = Math.max(0.18, 1 - dyRow / (colHalfRows + 1.5));
 
-          if (proximity > 0.35) {
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.48 + proximity * 0.52})`;
-            ctx.lineWidth = 1.7;
-          } else {
-            ctx.strokeStyle = isDark
-              ? `rgba(255, 255, 255, ${0.18 + env * 0.24})`
-              : `rgba(0, 0, 0, ${0.16 + env * 0.26})`;
-            ctx.lineWidth = 1.15;
+            const hash = Math.sin(c * 14.31 + r * 63.17) * 43758.5453;
+            const dither = hash - Math.floor(hash);
+            if (dyRow > colHalfRows * 0.72 && dither < 0.35) continue;
+
+            let alpha = (0.24 + verticalFade * 0.54 + pointerBoost * 0.35) * weave;
+
+            // Center axis breathing line (acoustic horizon)
+            if (dyRow < 0.6) {
+              alpha = Math.min(0.92, alpha + 0.25);
+            }
+
+            alpha = Math.min(0.94, Math.max(0.12, alpha * Math.min(1, edgeFade * 2.2)));
+            ctx.fillStyle = `rgba(${ink}, ${alpha.toFixed(2)})`;
+            ctx.fillRect(Math.round(c * cell), Math.round(r * cell), px, px);
           }
-          ctx.stroke();
         }
-
-        // Single continuous electric-blue vocal pitch contour
-        ctx.beginPath();
-        const pts = w < 520 ? 110 : 180;
-        for (let i = 0; i <= pts; i++) {
-          const norm = i / pts;
-          const x = padX + norm * usableW;
-          const env = Math.sin(norm * Math.PI);
-          const proximity = Math.exp(-Math.pow((norm - focusX) * 4.2, 2));
-          const y =
-            midY +
-            Math.sin(norm * Math.PI * 4.5 + t * 1.4) * (h * 0.13 + proximity * 22) * env;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = '#3B82F6';
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
       };
 
       const tick = () => {
         if (disposed) return;
         renderFrame();
         if (!reduced) {
-          t += 0.018;
+          t += 0.022;
           raf = requestAnimationFrame(tick);
         }
       };
 
-      const updatePointer = (clientX: number) => {
+      const setPtr = (clientX: number) => {
         const rect = container.getBoundingClientRect();
         if (rect.width <= 0) return;
         pointer.x = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
@@ -163,20 +147,18 @@ const { stages, hint } = Astro.props;
         if (reduced) renderFrame();
       };
 
-      const onPointerMove = (e: PointerEvent) => updatePointer(e.clientX);
-      const onTouchMove = (e: TouchEvent) => {
-        if (e.touches[0]) updatePointer(e.touches[0].clientX);
+      const onMove = (e: PointerEvent) => setPtr(e.clientX);
+      const onTouch = (e: TouchEvent) => {
+        if (e.touches[0]) setPtr(e.touches[0].clientX);
       };
       const onLeave = () => {
         pointer.active = false;
       };
-
       const onResize = () => {
         if (syncSize() && reduced) renderFrame();
       };
-
       const onTheme = () => renderFrame();
-      const onVisibility = () => {
+      const onVis = () => {
         if (!document.hidden && !disposed) {
           cancelAnimationFrame(raf);
           tick();
@@ -194,41 +176,40 @@ const { stages, hint } = Astro.props;
       window.addEventListener('resize', onResize, { passive: true });
       window.addEventListener('orientationchange', onResize, { passive: true });
       window.addEventListener('aimaratec:theme-change', onTheme);
-      document.addEventListener('visibilitychange', onVisibility);
-      canvas.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.addEventListener('visibilitychange', onVis);
+      canvas.addEventListener('pointermove', onMove, { passive: true });
       canvas.addEventListener('pointerleave', onLeave, { passive: true });
-      canvas.addEventListener('touchstart', onTouchMove, { passive: true });
-      canvas.addEventListener('touchmove', onTouchMove, { passive: true });
+      canvas.addEventListener('touchstart', onTouch, { passive: true });
+      canvas.addEventListener('touchmove', onTouch, { passive: true });
       canvas.addEventListener('touchend', onLeave, { passive: true });
 
-      // Start immediately and also re-kick on next frame in case mobile layout is still settling
       tick();
-      const settleTimer = window.setTimeout(() => {
+      const settle = window.setTimeout(() => {
         if (!disposed) renderFrame();
       }, 150);
 
       cleanups.push(() => {
         disposed = true;
         cancelAnimationFrame(raf);
-        window.clearTimeout(settleTimer);
+        window.clearTimeout(settle);
         ro?.disconnect();
         window.removeEventListener('resize', onResize);
         window.removeEventListener('orientationchange', onResize);
         window.removeEventListener('aimaratec:theme-change', onTheme);
-        document.removeEventListener('visibilitychange', onVisibility);
-        canvas.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('visibilitychange', onVis);
+        canvas.removeEventListener('pointermove', onMove);
         canvas.removeEventListener('pointerleave', onLeave);
-        canvas.removeEventListener('touchstart', onTouchMove);
-        canvas.removeEventListener('touchmove', onTouchMove);
+        canvas.removeEventListener('touchstart', onTouch);
+        canvas.removeEventListener('touchmove', onTouch);
         canvas.removeEventListener('touchend', onLeave);
       });
     });
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountAcoustic, { once: true });
+    document.addEventListener('DOMContentLoaded', mountAndeanAudio, { once: true });
   } else {
-    mountAcoustic();
+    mountAndeanAudio();
   }
-  document.addEventListener('astro:page-load', mountAcoustic);
+  document.addEventListener('astro:page-load', mountAndeanAudio);
 </script>

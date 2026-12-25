@@ -78,6 +78,10 @@ export const COPY: Record<
       body: string;
       link: string;
     };
+    standards: {
+      eyebrow: string;
+      items: { num: string; title: string; detail: string }[];
+    };
     papers: {
       eyebrow: string;
       title: string;
@@ -197,6 +201,26 @@ export const COPY: Record<
         'Nacidos en el territorio. Pensados para competir en la frontera global de la inteligencia artificial.',
       body: 'No traducimos ciencia ajena: creamos infraestructura propia de datos, voz y lenguaje desde América Latina con el mismo rigor técnico de los laboratorios líderes del planeta.',
       link: 'Leer visión completa',
+    },
+    standards: {
+      eyebrow: 'Ciencia Abierta y Gobernanza',
+      items: [
+        {
+          num: '01',
+          title: 'Soberanía y consentimiento comunitario',
+          detail: 'Cada grabación en campo nace con consentimiento informado, atribución justa y respeto cultural.',
+        },
+        {
+          num: '02',
+          title: 'Evaluaciones culturales abiertas',
+          detail: 'Benchmarks y protocolos diseñados con hablantes nativos para medir fidelidad contextual en LLMs.',
+        },
+        {
+          num: '03',
+          title: 'Reproducibilidad científica',
+          detail: 'Documentación bilingüe, metodología auditable y estándares abiertos para la comunidad global de IA.',
+        },
+      ],
     },
     papers: {
       eyebrow: 'Notas Técnicas',
@@ -333,6 +357,26 @@ export const COPY: Record<
         'Born on the ground. Engineered to operate at the global frontier of artificial intelligence.',
       body: 'We do not merely consume foreign AI—we build original data, speech, and language infrastructure from Latin America held to the exact scientific rigor of the world’s top labs.',
       link: 'Read full vision',
+    },
+    standards: {
+      eyebrow: 'Open Science & Governance',
+      items: [
+        {
+          num: '01',
+          title: 'Community consent & data sovereignty',
+          detail: 'Every field recording is grounded in informed consent, fair attribution, and cultural stewardship.',
+        },
+        {
+          num: '02',
+          title: 'Open cultural AI evaluations',
+          detail: 'Benchmarks and validation protocols co-designed with native speakers to test contextual LLM fidelity.',
+        },
+        {
+          num: '03',
+          title: 'Scientific reproducibility',
+          detail: 'Bilingual documentation, auditable methodology, and open standards built for the global AI community.',
+        },
+      ],
     },
     papers: {
       eyebrow: 'Technical Notes',

@@ -1,0 +1,31 @@
+---
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'md', class: className = '' } = Astro.props;
+
+const textClasses =
+  size === 'sm'
+    ? 'text-[1.25rem] tracking-[-0.06em] gap-[5px]'
+    : size === 'lg'
+      ? 'text-[2rem] tracking-[-0.065em] gap-[8px]'
+      : 'text-[1.6rem] tracking-[-0.06em] gap-[6px]';
+
+const iconSize = size === 'sm' ? 16 : size === 'lg' ? 24 : 20;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center font-display font-semibold leading-none text-ink dark:text-light-ink select-none',
+    textClasses,
+    className,
+  ]}
+>
+  <span>aimara</span>
+  <BrandMark size={iconSize} class="shrink-0 transition-transform duration-300 group-hover:rotate-90" />
+  <span>tec</span>
+</span>

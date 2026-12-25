@@ -68,13 +68,13 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Sora:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Default to Pure White Light Mode; persist user preference cleanly -->
+    <!-- Default to Gallery Light Mode; persist user toggle cleanly -->
     <script is:inline>
       const syncTheme = () => {
         const stored = localStorage.getItem('aimaratec-theme');
@@ -87,10 +87,10 @@ const jsonLd = {
 
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-black dark:bg-black dark:text-white">
+  <body class="min-h-screen flex flex-col bg-paper text-ink dark:bg-void dark:text-light-ink">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-ai focus:text-white focus:text-xs focus:font-mono focus:uppercase"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:text-xs focus:font-mono focus:uppercase"
     >
       {t.nav.skip}
     </a>

@@ -1,5 +1,5 @@
 ---
-import BrandMark from './BrandMark.astro';
+import BrandLockup from './BrandLockup.astro';
 import { COPY, ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
 
 interface Props {
@@ -11,36 +11,33 @@ const t = COPY[lang];
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t hairline bg-white dark:bg-black">
+<footer class="surface-card mt-16">
   <div
-    class="max-w-6xl mx-auto px-6 sm:px-10 py-12 md:py-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+    class="max-w-6xl mx-auto px-6 sm:px-10 py-14 md:py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
   >
     <!-- Brand -->
-    <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-2.5 shrink-0">
-      <BrandMark size={26} />
-      <span class="font-wordmark font-normal text-[1.22rem] leading-none text-black dark:text-white">
-        {SITE_META.name}
-      </span>
+    <a href={ROUTE_MAP.home[lang]} class="group inline-flex items-center shrink-0" aria-label="AimaraTec">
+      <BrandLockup size="sm" />
     </a>
 
-    <!-- Vertical centered stack on mobile, crisp inline row on desktop -->
+    <!-- Clean vertical stack on mobile, balanced inline row on desktop -->
     <nav
       aria-label="Footer navigation"
-      class="flex flex-col md:flex-row items-center gap-3.5 md:gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-400"
+      class="flex flex-col md:flex-row items-center gap-3.5 md:gap-8 text-[0.84rem] font-medium text-ink-muted dark:text-light-muted"
     >
-      <a href={ROUTE_MAP.research[lang]} class="py-0.5 hover:text-black dark:hover:text-white transition-colors">
+      <a href={ROUTE_MAP.research[lang]} class="py-0.5 hover:text-ink dark:hover:text-light-ink transition-colors">
         {t.nav.research}
       </a>
-      <a href={ROUTE_MAP.mission[lang]} class="py-0.5 hover:text-black dark:hover:text-white transition-colors">
+      <a href={ROUTE_MAP.mission[lang]} class="py-0.5 hover:text-ink dark:hover:text-light-ink transition-colors">
         {t.nav.mission}
       </a>
-      <a href={ROUTE_MAP.contact[lang]} class="py-0.5 text-blue-signal hover:underline underline-offset-4">
+      <a href={ROUTE_MAP.contact[lang]} class="py-0.5 text-ink dark:text-light-ink hover:underline underline-offset-4">
         {t.nav.contact}
       </a>
     </nav>
 
     <!-- Quiet signature -->
-    <p class="text-xs text-neutral-500 shrink-0">
+    <p class="font-mono text-[0.7rem] text-ink-muted dark:text-light-muted shrink-0">
       &copy; {year} &middot; {SITE_META.domain}
     </p>
   </div>

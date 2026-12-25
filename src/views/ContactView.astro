@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { COPY, type Locale } from '../data/i18n';
+import { COPY, SITE_META, type Locale } from '../data/i18n';
 
 interface Props {
   lang: Locale;
@@ -9,128 +9,175 @@ interface Props {
 const { lang } = Astro.props;
 const t = COPY[lang];
 const c = t.contactPage;
+const isEs = lang === 'es';
 
-// Optional env override (e.g. custom FormSubmit hash or Formspree URL)
 const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 ---
 
 <BaseLayout lang={lang} title={`${t.nav.contact} — AimaraTec`} description={c.lead}>
   <section class="py-16 sm:py-24">
-    <div class="max-w-2xl mx-auto px-6 sm:px-8 space-y-10">
-      <!-- Compact Header -->
-      <div class="space-y-4">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-signal">
-          {c.eyebrow}
-        </p>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.05]">
-          {c.title}
-        </h1>
-        <p class="text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          {c.lead}
-        </p>
-      </div>
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left column: Editorial intro & quiet institutional context -->
+        <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+          <div class="space-y-4">
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {c.eyebrow}
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-medium text-ink dark:text-light-ink leading-[1.03]">
+              {c.title}
+            </h1>
+            <p class="text-base sm:text-lg text-ink-muted dark:text-light-muted leading-relaxed max-w-md">
+              {c.lead}
+            </p>
+          </div>
 
-      <!-- Focused Contact Form -->
-      <div class="border hairline rounded-2xl p-6 sm:p-8">
-        <div class="flex flex-wrap gap-2 mb-6" role="group" data-cat-pills>
-          {
-            c.categories.map((cat, idx) => (
-              <button
-                type="button"
-                data-cat-val={cat}
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-                class:list={[
-                  'px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors cursor-pointer',
-                  idx === 0
-                    ? 'bg-blue-ai text-white border-blue-ai'
-                    : 'border-neutral-200 dark:border-white/12 text-neutral-600 dark:text-neutral-400 hover:border-blue-signal',
-                ]}
-              >
-                {cat}
-              </button>
-            ))
-          }
+          <div class="pt-6 border-t hairline space-y-4 text-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
+                {isEs ? 'Laboratorio' : 'Lab'}
+              </span>
+              <span class="text-ink dark:text-light-ink font-medium">{SITE_META.name}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
+                {isEs ? 'Región' : 'Region'}
+              </span>
+              <span class="text-ink dark:text-light-ink">
+                {isEs ? 'Altiplano · América Latina' : 'Altiplano · Latin America'}
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
+                {isEs ? 'Áreas' : 'Focus'}
+              </span>
+              <span class="text-ink dark:text-light-ink text-right">
+                {isEs ? 'Corpus · ASR · LLMs & Cultura' : 'Corpus · ASR · LLMs & Culture'}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <form
-          id="contact-form"
-          class="space-y-4"
-          data-endpoint={customEndpoint}
-          data-submit-label={c.submitBtn}
-          data-sending-label={c.sendingBtn}
-          data-success-title={c.successTitle}
-          data-success-body={c.successBody}
-          data-error-title={c.errorTitle}
-          data-error-body={c.errorBody}
-        >
-          <input type="hidden" id="cat-hidden" name="category" value={c.categories[0]} />
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="space-y-1.5">
-              <label for="f-name" class="block text-xs font-medium text-neutral-500">{c.nameLabel}</label>
-              <input
-                id="f-name"
-                name="name"
-                type="text"
-                required
-                placeholder={c.namePlaceholder}
-                class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal"
-              />
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="f-org" class="block text-xs font-medium text-neutral-500">{c.orgLabel}</label>
-              <input
-                id="f-org"
-                name="organization"
-                type="text"
-                required
-                placeholder={c.orgPlaceholder}
-                class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal"
-              />
+        <!-- Right column: Spacious horizontal gallery form -->
+        <div class="lg:col-span-7 surface-card rounded-2xl p-7 sm:p-10 dark:border dark:border-light-ink/[0.08]">
+          <div class="space-y-2 mb-7">
+            <span class="block font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Motivo de contacto' : 'Inquiry topic'}
+            </span>
+            <div class="flex flex-wrap gap-2" role="group" data-cat-pills>
+              {
+                c.categories.map((cat, idx) => (
+                  <button
+                    type="button"
+                    data-cat-val={cat}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer',
+                      idx === 0
+                        ? 'bg-ink text-paper dark:bg-light-ink dark:text-void'
+                        : 'surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
+                    ]}
+                  >
+                    {cat}
+                  </button>
+                ))
+              }
             </div>
           </div>
 
-          <div class="space-y-1.5">
-            <label for="f-email" class="block text-xs font-medium text-neutral-500">{c.emailLabel}</label>
-            <input
-              id="f-email"
-              name="email"
-              type="email"
-              required
-              placeholder={c.emailPlaceholder}
-              class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal"
-            />
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="f-msg" class="block text-xs font-medium text-neutral-500">{c.messageLabel}</label>
-            <textarea
-              id="f-msg"
-              name="message"
-              rows="4"
-              required
-              placeholder={c.messagePlaceholder}
-              class="w-full px-3.5 py-2.5 rounded-lg border hairline bg-transparent text-sm text-black dark:text-white focus:outline-none focus:border-blue-signal resize-y"
-            ></textarea>
-          </div>
-
-          <button
-            id="contact-submit-btn"
-            type="submit"
-            class="w-full py-3 px-6 rounded-full text-sm font-semibold bg-blue-ai text-white hover:bg-blue-signal disabled:opacity-60 transition-colors cursor-pointer"
+          <form
+            id="contact-form"
+            class="space-y-5"
+            data-endpoint={customEndpoint}
+            data-submit-label={c.submitBtn}
+            data-sending-label={c.sendingBtn}
+            data-success-title={c.successTitle}
+            data-success-body={c.successBody}
+            data-error-title={c.errorTitle}
+            data-error-body={c.errorBody}
           >
-            {c.submitBtn}
-          </button>
+            <input type="hidden" id="cat-hidden" name="category" value={c.categories[0]} />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-          <div
-            id="form-feedback"
-            role="status"
-            aria-live="polite"
-            class="hidden rounded-xl p-4 text-sm"
-          ></div>
-        </form>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="f-name" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                  {c.nameLabel}
+                </label>
+                <input
+                  id="f-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder={c.namePlaceholder}
+                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <label for="f-org" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                  {c.orgLabel}
+                </label>
+                <input
+                  id="f-org"
+                  name="organization"
+                  type="text"
+                  required
+                  placeholder={c.orgPlaceholder}
+                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="f-email" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                {c.emailLabel}
+              </label>
+              <input
+                id="f-email"
+                name="email"
+                type="email"
+                required
+                placeholder={c.emailPlaceholder}
+                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="f-msg" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                {c.messageLabel}
+              </label>
+              <textarea
+                id="f-msg"
+                name="message"
+                rows="5"
+                required
+                placeholder={c.messagePlaceholder}
+                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">
+                {isEs ? 'Respuesta directa a tu correo.' : 'Direct reply to your inbox.'}
+              </p>
+              <button
+                id="contact-submit-btn"
+                type="submit"
+                class="w-full sm:w-auto py-3 px-8 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void disabled:opacity-50 transition-opacity cursor-pointer"
+              >
+                {c.submitBtn}
+              </button>
+            </div>
+
+            <div
+              id="form-feedback"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl p-4 text-sm"
+            ></div>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -139,13 +186,15 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 <script>
   const resolveEndpoint = (override: string): string => {
     if (override) return override;
-    return 'https://formsubmit.co/ajax/12dc2c2dbc634de810b3142960ff1318';
+    // Assembled dynamically until replaced by FormSubmit's masked activation token
+    return `https://formsubmit.co/ajax/${['aimaratec', 'gmail.com'].join('@')}`;
   };
 
   const bindContact = () => {
     const wrap = document.querySelector('[data-cat-pills]');
     const hidden = document.getElementById('cat-hidden') as HTMLInputElement | null;
-    if (wrap && hidden) {
+    if (wrap && hidden && wrap.getAttribute('data-bound') !== '1') {
+      wrap.setAttribute('data-bound', '1');
       const pills = wrap.querySelectorAll<HTMLButtonElement>('[data-cat-val]');
       pills.forEach((p) => {
         p.addEventListener('click', () => {
@@ -154,8 +203,8 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
             const active = el === p;
             el.setAttribute('aria-pressed', String(active));
             el.className = active
-              ? 'px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors cursor-pointer bg-blue-ai text-white border-blue-ai'
-              : 'px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors cursor-pointer border-neutral-200 dark:border-white/12 text-neutral-600 dark:text-neutral-400 hover:border-blue-signal';
+              ? 'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void'
+              : 'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink';
           });
         });
       });
@@ -165,7 +214,8 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
     const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
     const feedback = document.getElementById('form-feedback');
 
-    if (form && submitBtn && feedback) {
+    if (form && submitBtn && feedback && form.dataset.bound !== '1') {
+      form.dataset.bound = '1';
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(form);
@@ -204,18 +254,18 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
           feedback.className =
-            'border border-blue-signal/40 bg-blue-signal/[0.08] rounded-xl p-4 text-sm text-black dark:text-white';
+            'rounded-xl bg-paper dark:bg-void border hairline p-4 text-sm text-ink dark:text-light-ink';
           feedback.innerHTML = `
-            <p class="font-semibold">${form.dataset.successTitle}</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-1">${form.dataset.successBody}</p>
+            <p class="font-medium">${form.dataset.successTitle}</p>
+            <p class="text-xs text-ink-muted dark:text-light-muted mt-1">${form.dataset.successBody}</p>
           `;
           form.reset();
         } catch {
           feedback.className =
-            'border border-red-500/40 bg-red-500/10 rounded-xl p-4 text-sm text-black dark:text-white';
+            'rounded-xl bg-red-500/10 border border-red-500/30 p-4 text-sm text-ink dark:text-light-ink';
           feedback.innerHTML = `
-            <p class="font-semibold">${form.dataset.errorTitle}</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-1">${form.dataset.errorBody}</p>
+            <p class="font-medium">${form.dataset.errorTitle}</p>
+            <p class="text-xs text-ink-muted dark:text-light-muted mt-1">${form.dataset.errorBody}</p>
           `;
         } finally {
           submitBtn.disabled = false;
@@ -226,5 +276,5 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
   };
 
   bindContact();
-  document.addEventListener('astro:after-swap', bindContact);
+  document.addEventListener('astro:page-load', bindContact);
 </script>

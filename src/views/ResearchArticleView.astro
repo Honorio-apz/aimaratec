@@ -18,56 +18,55 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
 
 <BaseLayout lang={lang} title={`${paper.data.title} — AimaraTec`} description={paper.data.subtitle} type="article">
   <article>
-    <header class="border-b hairline">
-      <div class="max-w-3xl mx-auto px-6 sm:px-8 py-16 sm:py-22">
+    <header class="pt-14 sm:pt-20 pb-10 sm:pb-14">
+      <div class="max-w-3xl mx-auto px-6 sm:px-8">
         <a
           href={ROUTE_MAP.research[lang]}
-          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-neutral-500 hover:text-blue-signal mb-8"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink mb-8 transition-colors"
         >
           <span aria-hidden="true">&larr;</span>
           <span>{t.papers.backToAll}</span>
         </a>
 
-        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-500 mb-5">
-          <span class="text-blue-signal font-semibold">{paper.data.code}</span>
-          <span>·</span>
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted dark:text-light-muted mb-5">
+          <span class="text-ink dark:text-light-ink font-medium">{paper.data.code}</span>
+          <span>&middot;</span>
           <span>{paper.data.category}</span>
-          <span>·</span>
+          <span>&middot;</span>
           <span>{paper.data.date}</span>
-          <span>·</span>
+          <span>&middot;</span>
           <span>{t.papers.readingLabel}: {paper.data.readingTime}</span>
         </div>
 
-        <h1 class="font-display text-3xl sm:text-5xl font-semibold text-black dark:text-white leading-[1.08]">
+        <h1 class="font-display text-3xl sm:text-5xl font-medium text-ink dark:text-light-ink leading-[1.06]">
           {paper.data.title}
         </h1>
 
-        <p class="mt-5 text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        <p class="mt-5 text-lg text-ink-muted dark:text-light-muted leading-relaxed">
           {paper.data.subtitle}
         </p>
 
         <div class="mt-8 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4 text-sm">
-          <span class="text-neutral-500">
-            {t.papers.authorsLabel}: <strong class="text-black dark:text-white font-medium">{paper.data.authors}</strong>
+          <span class="text-ink-muted dark:text-light-muted">
+            {t.papers.authorsLabel}: <strong class="text-ink dark:text-light-ink font-medium">{paper.data.authors}</strong>
           </span>
-          <span class="font-mono text-xs px-3 py-1 rounded-full border hairline text-neutral-600 dark:text-neutral-300">
+          <span class="font-mono text-xs px-3 py-1 rounded-md surface-muted text-ink dark:text-light-ink">
             {paper.data.status}
           </span>
         </div>
       </div>
     </header>
 
-    <!-- Clean Single-Column Editorial Body -->
-    <div class="max-w-3xl mx-auto px-6 sm:px-8 py-14 sm:py-20 space-y-12">
-      <div class="border hairline rounded-2xl p-6 sm:p-7 space-y-4">
-        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-blue-signal">
+    <div class="max-w-3xl mx-auto px-6 sm:px-8 pb-16 sm:pb-20 space-y-12">
+      <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
           {t.papers.keyFindings}
         </h2>
-        <ul class="space-y-3 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <ul class="space-y-3 text-sm text-ink dark:text-light-ink leading-relaxed">
           {
             paper.data.keyFindings.map((f) => (
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-signal mt-2 shrink-0" />
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 bg-ink dark:bg-light-ink mt-2 shrink-0" />
                 <span>{f}</span>
               </li>
             ))
@@ -76,22 +75,21 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
       </div>
 
       <div
-        class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-relaxed prose-a:text-blue-signal"
+        class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-medium prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-relaxed"
       >
         <Content />
       </div>
 
-      <!-- Compact Collaboration Strip -->
-      <div class="border border-blue-signal/35 bg-blue-signal/[0.05] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="rounded-2xl bg-ink text-paper dark:bg-carbon p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-blue-signal font-semibold">
+          <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] opacity-65">
             {t.papers.collabTitle}
           </p>
-          <p class="text-sm text-neutral-600 dark:text-neutral-300">{t.papers.collabBody}</p>
+          <p class="text-sm opacity-85">{t.papers.collabBody}</p>
         </div>
         <a
           href={ROUTE_MAP.contact[lang]}
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-blue-ai text-white hover:bg-blue-signal transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-medium bg-paper text-ink hover:opacity-85 transition-opacity shrink-0"
         >
           <span>{t.papers.collabBtn}</span>
           <span aria-hidden="true">&nearr;</span>
@@ -99,12 +97,12 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
       </div>
     </div>
 
-    <section class="border-t hairline py-14">
+    <section class="pb-14">
       <div class="max-w-3xl mx-auto px-6 sm:px-8">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 mb-6">
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-5">
           {t.papers.relatedTitle}
         </p>
-        <div class="grid sm:grid-cols-2 gap-6">
+        <div class="grid sm:grid-cols-2 gap-5">
           {
             related.map((item) => {
               const href =
@@ -114,12 +112,12 @@ const related = (await getCollection('research', ({ data }) => data.lang === lan
               return (
                 <a
                   href={href}
-                  class="group border hairline rounded-2xl p-6 hover:border-blue-signal transition-colors"
+                  class="group surface-card rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <span class="font-mono text-xs text-blue-signal font-semibold">
-                    {item.data.code} · {item.data.category}
+                  <span class="font-mono text-xs text-ink-muted dark:text-light-muted">
+                    {item.data.code} &middot; {item.data.category}
                   </span>
-                  <h3 class="font-display text-lg font-semibold text-black dark:text-white mt-2 group-hover:text-blue-signal transition-colors">
+                  <h3 class="font-tight text-lg font-medium text-ink dark:text-light-ink mt-2">
                     {item.data.title}
                   </h3>
                 </a>

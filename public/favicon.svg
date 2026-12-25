@@ -1,25 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#000000"/>
-  <!-- Outer left -->
-  <rect x="8.5" y="25" width="2.8" height="14" fill="#FFFFFF"/>
-  <rect x="13" y="25" width="2.8" height="14" fill="#FFFFFF"/>
-  <!-- Mid left -->
-  <rect x="17.5" y="17" width="2.8" height="30" fill="#FFFFFF"/>
-  <rect x="22" y="17" width="2.8" height="30" fill="#FFFFFF"/>
-  <!-- Center top -->
-  <rect x="26.5" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <rect x="30.6" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <rect x="34.7" y="9" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <!-- Blue core -->
-  <rect x="30.5" y="27.2" width="3" height="9.6" fill="#3B82F6"/>
-  <!-- Center bottom -->
-  <rect x="26.5" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <rect x="30.6" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <rect x="34.7" y="39.5" width="2.8" height="15.5" fill="#FFFFFF"/>
-  <!-- Mid right -->
-  <rect x="39.2" y="17" width="2.8" height="30" fill="#FFFFFF"/>
-  <rect x="43.7" y="17" width="2.8" height="30" fill="#FFFFFF"/>
-  <!-- Outer right -->
-  <rect x="48.2" y="25" width="2.8" height="14" fill="#FFFFFF"/>
-  <rect x="52.7" y="25" width="2.8" height="14" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
+  <rect width="32" height="32" rx="6" fill="#171717"/>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M11.5 5.5H20.5V8.5H23.5V11.5H26.5V20.5H23.5V23.5H20.5V26.5H11.5V23.5H8.5V20.5H5.5V11.5H8.5V8.5H11.5V5.5ZM14.5 14.5V17.5H17.5V14.5H14.5Z"
+    fill="#F6F6F6"
+  />
 </svg>

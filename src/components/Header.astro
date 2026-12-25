@@ -1,6 +1,6 @@
 ---
-import BrandMark from './BrandMark.astro';
-import { COPY, getAlternatePath, ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
+import BrandLockup from './BrandLockup.astro';
+import { COPY, getAlternatePath, ROUTE_MAP, type Locale } from '../data/i18n';
 
 interface Props {
   lang: Locale;
@@ -19,14 +19,11 @@ const links = [
 ];
 ---
 
-<header class="fixed top-0 inset-x-0 z-40 h-[72px] border-b hairline bg-white/90 dark:bg-black/90 backdrop-blur-xl">
+<header class="fixed top-0 inset-x-0 z-40 h-[72px] bg-paper/85 dark:bg-void/85 backdrop-blur-xl">
   <div class="max-w-6xl mx-auto h-full px-6 sm:px-10 flex items-center justify-between gap-4">
-    <!-- Brand -->
-    <a href={ROUTE_MAP.home[lang]} class="inline-flex items-center gap-3 group shrink-0">
-      <BrandMark size={36} class="transition-transform duration-300 group-hover:scale-105" />
-      <span class="font-wordmark font-normal text-[1.58rem] leading-none text-black dark:text-white">
-        {SITE_META.name}
-      </span>
+    <!-- Signature Brand Lockup: aimara [Chakana] tec -->
+    <a href={ROUTE_MAP.home[lang]} class="group inline-flex items-center shrink-0" aria-label="AimaraTec">
+      <BrandLockup size="md" />
     </a>
 
     <!-- Minimal Desktop Nav -->
@@ -41,16 +38,13 @@ const links = [
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'text-sm font-medium transition-colors relative py-1',
+                'text-[0.84rem] font-medium transition-colors',
                 active
-                  ? 'text-black dark:text-white'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white',
+                  ? 'text-ink dark:text-light-ink'
+                  : 'text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
               ]}
             >
               {item.label}
-              {active && (
-                <span class="absolute inset-x-0 -bottom-[25px] h-[2px] bg-blue-signal" aria-hidden="true" />
-              )}
             </a>
           );
         })
@@ -60,7 +54,7 @@ const links = [
     <!-- Controls: ES/EN + Theme -->
     <div class="flex items-center gap-2">
       <div
-        class="inline-flex items-center border hairline rounded-full p-0.5 text-[0.68rem] font-mono font-semibold"
+        class="inline-flex items-center rounded-lg p-[3px] surface-muted text-[0.68rem] font-mono font-medium"
         role="group"
         aria-label="Language"
       >
@@ -69,10 +63,10 @@ const links = [
           hreflang="es"
           aria-current={lang === 'es' ? 'true' : undefined}
           class:list={[
-            'px-2.5 py-1 rounded-full transition-colors',
+            'px-2.5 py-1 rounded-[5px] transition-colors',
             lang === 'es'
-              ? 'bg-black text-white dark:bg-white dark:text-black'
-              : 'text-neutral-500 hover:text-black dark:hover:text-white',
+              ? 'bg-white dark:bg-void text-ink dark:text-light-ink shadow-2xs'
+              : 'text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
           ]}
         >
           ES
@@ -82,10 +76,10 @@ const links = [
           hreflang="en"
           aria-current={lang === 'en' ? 'true' : undefined}
           class:list={[
-            'px-2.5 py-1 rounded-full transition-colors',
+            'px-2.5 py-1 rounded-[5px] transition-colors',
             lang === 'en'
-              ? 'bg-black text-white dark:bg-white dark:text-black'
-              : 'text-neutral-500 hover:text-black dark:hover:text-white',
+              ? 'bg-white dark:bg-void text-ink dark:text-light-ink shadow-2xs'
+              : 'text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
           ]}
         >
           EN
@@ -96,7 +90,7 @@ const links = [
         type="button"
         data-theme-toggle
         aria-label={t.nav.themeLabel}
-        class="w-8 h-8 rounded-full border hairline text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-blue-signal flex items-center justify-center transition-colors cursor-pointer"
+        class="w-8 h-8 rounded-lg surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink flex items-center justify-center transition-colors cursor-pointer"
       >
         <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="4"></circle>
@@ -113,24 +107,28 @@ const links = [
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label={t.nav.menuLabel}
-        class="md:hidden w-8 h-8 rounded-full border hairline flex items-center justify-center text-black dark:text-white cursor-pointer"
+        class="md:hidden w-8 h-8 rounded-lg surface-muted flex items-center justify-center text-ink dark:text-light-ink cursor-pointer"
       >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg data-icon-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg data-icon-close class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6l-12 12"></path>
         </svg>
       </button>
     </div>
   </div>
 
+  <!-- Mobile Dropdown -->
   <div
     id="mobile-menu-panel"
-    class="hidden md:hidden border-b hairline bg-white dark:bg-black px-6 py-5 space-y-1"
+    class="hidden md:hidden bg-paper dark:bg-void border-b hairline px-6 py-5 space-y-1"
   >
     {
       links.map((item) => (
         <a
           href={item.href}
-          class="block py-2.5 text-base font-display font-medium text-black dark:text-white border-b hairline last:border-b-0"
+          class="block py-3 text-base font-medium text-ink dark:text-light-ink border-b hairline last:border-b-0"
         >
           {item.label}
         </a>
@@ -140,24 +138,80 @@ const links = [
 </header>
 
 <script>
+  let headerCleanup: (() => void) | null = null;
+
   const bindHeaderControls = () => {
+    headerCleanup?.();
+    headerCleanup = null;
+
+    const ac = new AbortController();
+    const { signal } = ac;
+
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('aimaratec-theme', isDark ? 'dark' : 'light');
-        window.dispatchEvent(new CustomEvent('aimaratec:theme-change', { detail: { dark: isDark } }));
-      });
+      btn.addEventListener(
+        'click',
+        () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('aimaratec-theme', isDark ? 'dark' : 'light');
+          window.dispatchEvent(new CustomEvent('aimaratec:theme-change', { detail: { dark: isDark } }));
+        },
+        { signal }
+      );
     });
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const menuPanel = document.getElementById('mobile-menu-panel');
+    const iconOpen = menuBtn?.querySelector('[data-icon-open]');
+    const iconClose = menuBtn?.querySelector('[data-icon-close]');
+
+    const setMenuOpen = (open: boolean) => {
+      if (!menuBtn || !menuPanel) return;
+      menuPanel.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+    };
+
     if (menuBtn && menuPanel) {
-      menuBtn.addEventListener('click', () => {
-        const open = menuPanel.classList.toggle('hidden') === false;
-        menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.addEventListener(
+        'click',
+        (e) => {
+          e.stopPropagation();
+          setMenuOpen(menuPanel.classList.contains('hidden'));
+        },
+        { signal }
+      );
+
+      menuPanel.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false), { signal });
       });
+
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') setMenuOpen(false);
+        },
+        { signal }
+      );
+
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (
+            !menuPanel.classList.contains('hidden') &&
+            !menuPanel.contains(e.target as Node) &&
+            !menuBtn.contains(e.target as Node)
+          ) {
+            setMenuOpen(false);
+          }
+        },
+        { signal }
+      );
     }
+
+    headerCleanup = () => ac.abort();
   };
+
   bindHeaderControls();
-  document.addEventListener('astro:after-swap', bindHeaderControls);
+  document.addEventListener('astro:page-load', bindHeaderControls);
 </script>
