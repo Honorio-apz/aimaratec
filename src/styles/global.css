@@ -20,6 +20,24 @@
   --color-light-muted: #9a9a9a;
 }
 
+@theme inline {
+  --color-accent: var(--accent-hex);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  /* Active Aymara Accent — Wila (Cochineal Carmine / Rojo andino) */
+  --accent-hex: #b82d24;
+  --accent-rgb: 184, 45, 36;
+  --accent-ink: #ffffff;
+}
+
+.dark {
+  --accent-hex: #dc4c42;
+  --accent-rgb: 220, 76, 66;
+  --accent-ink: #ffffff;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -34,7 +52,7 @@
   }
 
   ::selection {
-    @apply bg-ink text-paper dark:bg-light-ink dark:text-void;
+    @apply bg-accent text-accent-ink;
   }
 }
 

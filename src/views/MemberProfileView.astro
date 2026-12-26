@@ -75,7 +75,7 @@ const personJsonLd = {
             </div>
 
             <div class="space-y-2.5 min-w-0">
-              <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">
                 {member.role[lang]}
               </p>
               <h1 class="font-display text-3xl sm:text-4xl font-medium text-ink dark:text-light-ink leading-[1.04]">
@@ -137,8 +137,8 @@ const personJsonLd = {
                         class:list={[
                           'w-1.5 h-1.5 transition-opacity',
                           idx === 0
-                            ? 'bg-ink dark:bg-light-ink opacity-100'
-                            : 'bg-ink dark:bg-light-ink opacity-25',
+                            ? 'bg-accent opacity-100'
+                            : 'bg-accent opacity-25',
                         ]}
                         aria-hidden="true"
                       />
@@ -154,7 +154,7 @@ const personJsonLd = {
           <div class="pt-2">
             <a
               href={ROUTE_MAP.contact[lang]}
-              class="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity"
+              class="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity"
             >
               <span>{isEs ? 'Contactar' : 'Contact'}</span>
               <span aria-hidden="true">&nearr;</span>
@@ -185,7 +185,7 @@ const personJsonLd = {
                 member.education[lang].map((ed) => (
                   <div class="relative space-y-1">
                     <span
-                      class="absolute -left-[29px] sm:-left-[33px] top-[7px] w-2 h-2 bg-ink dark:bg-light-ink"
+                      class="absolute -left-[29px] sm:-left-[33px] top-[7px] w-2 h-2 bg-accent"
                       aria-hidden="true"
                     />
                     <p class="font-mono text-[0.72rem] text-ink-muted dark:text-light-muted">
@@ -327,7 +327,7 @@ const personJsonLd = {
                     >
                       <div class="space-y-1">
                         <div class="flex items-center gap-2.5">
-                          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-ink-muted dark:text-light-muted">
+                          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-accent">
                             {item.code}
                           </span>
                           <span class="font-tight text-base font-medium text-ink dark:text-light-ink group-hover:underline underline-offset-4">

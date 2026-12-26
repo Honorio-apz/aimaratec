@@ -21,7 +21,7 @@ const t = COPY[lang];
       <AcousticField />
 
       <div class="space-y-4 sm:space-y-5 max-w-4xl flex flex-col items-center">
-        <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted dark:text-light-muted">
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t.hero.eyebrow}
         </p>
 
@@ -37,7 +37,7 @@ const t = COPY[lang];
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#proyectos"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity"
           >
             <span>{t.hero.primaryCta}</span>
             <span aria-hidden="true">&darr;</span>
@@ -79,7 +79,7 @@ const t = COPY[lang];
               >
                 <div class="space-y-4">
                   <div class="flex items-center justify-between font-mono text-[0.7rem] text-ink-muted dark:text-light-muted">
-                    <span class="font-medium text-ink dark:text-light-ink">{proj.index}</span>
+                    <span class="font-medium text-accent">{proj.index}</span>
                     <span class="uppercase tracking-wider">{proj.code}</span>
                   </div>
 
@@ -127,7 +127,7 @@ const t = COPY[lang];
             t.standards.items.map((item) => (
               <div class="space-y-1.5">
                 <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">
+                  <span class="font-mono text-[0.68rem] text-accent">
                     {item.num}
                   </span>
                   <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
@@ -166,7 +166,7 @@ const t = COPY[lang];
         <div class="lg:col-span-4 flex lg:justify-end">
           <a
             href={ROUTE_MAP.contact[lang]}
-            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-paper text-ink hover:opacity-85 transition-opacity"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity"
           >
             <span>{t.ctaBand.cta}</span>
             <span aria-hidden="true">&nearr;</span>

@@ -1,13 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges">
   <style>
-    path { fill: #171717; }
+    .ink { fill: #171717; }
+    .wila { fill: #b82d24; }
     @media (prefers-color-scheme: dark) {
-      path { fill: #f6f6f6; }
+      .ink { fill: #f6f6f6; }
+      .wila { fill: #dc4c42; }
     }
   </style>
-  <path
-    fill-rule="evenodd"
-    clip-rule="evenodd"
-    d="M6 0H15V3H18V6H21V15H18V18H15V21H6V18H3V15H0V6H3V3H6V0ZM9 9V12H12V9H9Z"
-  />
+  <rect class="ink" x="0" y="11" width="5" height="13" />
+  <rect class="ink" x="7" y="5" width="5" height="25" />
+  <rect class="ink" x="14" y="0" width="7" height="12" />
+  <rect class="wila" x="14" y="14" width="7" height="7" />
+  <rect class="ink" x="14" y="23" width="7" height="12" />
+  <rect class="ink" x="23" y="5" width="5" height="25" />
+  <rect class="ink" x="30" y="11" width="5" height="13" />
 </svg>

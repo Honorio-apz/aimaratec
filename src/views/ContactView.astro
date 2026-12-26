@@ -25,7 +25,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
         <!-- Left column: Editorial intro & quiet institutional context -->
         <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
           <div class="space-y-4">
-            <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent">
               {c.eyebrow}
             </p>
             <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-medium text-ink dark:text-light-ink leading-[1.03]">
@@ -83,7 +83,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
                   class:list={[
                     "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer",
                     idx === 0
-                      ? "bg-ink text-paper dark:bg-light-ink dark:text-void"
+                      ? "bg-accent text-accent-ink"
                       : "surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink",
                   ]}
                 >
@@ -133,7 +133,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
                   type="text"
                   required
                   placeholder={c.namePlaceholder}
-                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-accent transition-colors"
                 />
               </div>
 
@@ -150,7 +150,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
                   type="text"
                   required
                   placeholder={c.orgPlaceholder}
-                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+                  class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-accent transition-colors"
                 />
               </div>
             </div>
@@ -168,7 +168,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
                 type="email"
                 required
                 placeholder={c.emailPlaceholder}
-                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors"
+                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-accent transition-colors"
               />
             </div>
 
@@ -185,7 +185,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
                 rows="5"
                 required
                 placeholder={c.messagePlaceholder}
-                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-ink dark:focus:border-light-ink transition-colors resize-y"
+                class="w-full px-4 py-3 rounded-lg bg-paper dark:bg-void border hairline text-sm text-ink dark:text-light-ink focus:outline-none focus:border-accent transition-colors resize-y"
               ></textarea>
             </div>
 
@@ -198,7 +198,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
               <button
                 id="contact-submit-btn"
                 type="submit"
-                class="w-full sm:w-auto py-3 px-8 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void disabled:opacity-50 transition-opacity cursor-pointer"
+                class="w-full sm:w-auto py-3 px-8 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
               >
                 {c.submitBtn}
               </button>
@@ -239,7 +239,7 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
             const active = el === p;
             el.setAttribute("aria-pressed", String(active));
             el.className = active
-              ? "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void"
+              ? "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer bg-accent text-accent-ink"
               : "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink";
           });
         });

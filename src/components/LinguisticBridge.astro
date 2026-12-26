@@ -85,7 +85,7 @@ const first = items[0];
           class:list={[
             "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer",
             idx === 0
-              ? "bg-ink text-paper dark:bg-light-ink dark:text-void font-medium"
+              ? "bg-accent text-accent-ink font-medium"
               : "surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink",
           ]}
         >
@@ -141,8 +141,8 @@ const first = items[0];
         </p>
       </div>
 
-      <div class="p-5 rounded-xl bg-ink text-paper dark:bg-light-ink dark:text-void space-y-2">
-        <span class="font-mono text-[0.66rem] uppercase tracking-wider opacity-65">
+      <div class="p-5 rounded-xl bg-ink text-paper dark:bg-void dark:text-light-ink border-l-[3px] border-accent space-y-2">
+        <span class="font-mono text-[0.66rem] uppercase tracking-wider opacity-75">
           {isEs ? "AimaraTec (Contextual)" : "AimaraTec (Context-Aware)"}
         </span>
         <p data-b-context class="text-sm font-medium leading-relaxed">
@@ -184,7 +184,7 @@ const first = items[0];
           btns.forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void font-medium"
+              ? "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer bg-accent text-accent-ink font-medium"
               : "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink";
           });
 

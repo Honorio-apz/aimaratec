@@ -21,7 +21,7 @@ const members = TEAM_SLUGS.map((slug) => TEAM_PROFILES[slug]);
 >
   <section class="pt-16 sm:pt-24 pb-12 sm:pb-16">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-5">
-      <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+      <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent">
         {team.eyebrow}
       </p>
       <h1 class="font-display text-4xl sm:text-6xl font-medium text-ink dark:text-light-ink leading-[1.03] max-w-4xl">
@@ -84,7 +84,7 @@ const members = TEAM_SLUGS.map((slug) => TEAM_PROFILES[slug]);
 
         <a
           href={ROUTE_MAP.contact[lang]}
-          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity shrink-0"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity shrink-0"
         >
           <span>
             {isEs ? "Colaborar con el equipo" : "Collaborate with us"}

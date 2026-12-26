@@ -23,11 +23,11 @@ const related = (
   description={paper.data.subtitle}
   type="article"
 >
-  <!-- Solid Cobalt reading progress bar -->
+  <!-- Wila reading progress thread -->
   <div
     id="reading-progress"
     aria-hidden="true"
-    class="fixed top-[72px] left-0 z-30 h-[2px] w-0 bg-ink dark:bg-light-ink transition-[width] duration-75"
+    class="fixed top-[72px] left-0 z-30 h-[2px] w-0 bg-accent transition-[width] duration-75"
   ></div>
 
   <article>
@@ -42,7 +42,7 @@ const related = (
         </a>
 
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted dark:text-light-muted mb-5">
-          <span class="text-ink dark:text-light-ink font-medium">
+          <span class="text-accent font-medium">
             {paper.data.code}
           </span>
           <span>&middot;</span>
@@ -85,7 +85,7 @@ const related = (
         <ul class="space-y-3 text-sm text-ink dark:text-light-ink leading-relaxed">
           {paper.data.keyFindings.map((f) => (
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 bg-ink dark:bg-light-ink mt-2 shrink-0" />
+              <span class="w-1.5 h-1.5 bg-accent mt-2 shrink-0" />
               <span>{f}</span>
             </li>
           ))}
@@ -105,7 +105,7 @@ const related = (
         </div>
         <a
           href={ROUTE_MAP.contact[lang]}
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-medium bg-paper text-ink hover:opacity-85 transition-opacity shrink-0"
+          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity shrink-0"
         >
           <span>{t.papers.collabBtn}</span>
           <span aria-hidden="true">&nearr;</span>
