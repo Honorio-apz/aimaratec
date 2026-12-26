@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LinguisticBridge from '../components/LinguisticBridge.astro';
 import { COPY, type Locale } from '../data/i18n';
 
 interface Props {
@@ -31,7 +30,7 @@ const papers = (await getCollection('research', ({ data }) => data.lang === lang
   </section>
 
   <section class="pb-16 sm:pb-24">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
       <div class="space-y-4">
         {
           papers.map((paper) => {
@@ -42,7 +41,7 @@ const papers = (await getCollection('research', ({ data }) => data.lang === lang
             return (
               <a
                 href={href}
-                class="group surface-card rounded-2xl p-7 sm:p-9 grid lg:grid-cols-12 gap-5 items-center transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.995]"
+                class="group surface-card rounded-2xl p-7 sm:p-9 grid lg:grid-cols-12 gap-5 items-center dark:border dark:border-light-ink/[0.08] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.995]"
               >
                 <div class="lg:col-span-3 space-y-1 font-mono text-xs text-ink-muted dark:text-light-muted">
                   <p class="font-medium text-ink dark:text-light-ink">
@@ -71,8 +70,6 @@ const papers = (await getCollection('research', ({ data }) => data.lang === lang
           })
         }
       </div>
-
-      <LinguisticBridge lang={lang} />
     </div>
   </section>
 </BaseLayout>

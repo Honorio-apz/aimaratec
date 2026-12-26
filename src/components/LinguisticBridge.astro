@@ -1,72 +1,64 @@
 ---
-import type { Locale } from '../data/i18n';
+import type { Locale } from "../data/i18n";
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const isEs = lang === 'es';
+const isEs = lang === "es";
 
 const items = isEs
   ? [
       {
-        src: 'Suma qamaña',
-        dimension: 'Cosmovisión y ética',
-        morph: 'suma (armónico) + qama-ña (habitar / convivir)',
-        literal: '«Vivir bien / buena casa» (pierde dimensión comunitaria).',
-        context: 'Vida en plenitud y equilibrio comunitario — preservando el sentido ético y cultural del altiplano.',
+        src: "Suma qamaña",
+        dimension: "Cosmovisión y ética",
+        morph: "suma (armónico) + qama-ña (habitar / convivir)",
+        literal: "«Vivir bien / buena casa» (pierde dimensión comunitaria).",
+        context:
+          "Vida en plenitud y equilibrio comunitario — preservando el sentido ético y cultural del altiplano.",
       },
       {
-        src: 'Kamisaraki, jilata',
-        dimension: 'Pragmática oral',
-        morph: 'kamisa-raki (cómo + cortesía) · jila-ta (hermano)',
-        literal: '«¿Cómo hermano?» (ignora el sufijo afectivo -raki).',
-        context: '«¿Cómo te encuentras, hermano?» — conserva el registro de cercanía y respeto en el diálogo oral.',
+        src: "Kamisaraki, jilata",
+        dimension: "Pragmática oral",
+        morph: "kamisa-raki (cómo + cortesía) · jila-ta (hermano)",
+        literal: "«¿Cómo hermano?» (ignora el sufijo afectivo -raki).",
+        context:
+          "«¿Cómo te encuentras, hermano?» — conserva el registro de cercanía y respeto en el diálogo oral.",
       },
       {
-        src: 'Janiwa armktati',
-        dimension: 'Evidencialidad',
-        morph: 'jani-wa (negación evidencial) · arm-k-ta-ti (olvidar)',
-        literal: '«No olvidar» (pierde certeza testimonial del sufijo -wa).',
-        context: '«Con certeza, no lo he olvidado» — respeta el marcador evidencial obligatorio de la gramática aymara.',
-      },
-      {
-        src: 'Ayni',
-        dimension: 'Norma cultural',
-        morph: 'ayni (reciprocidad simétrica · principio comunitario)',
-        literal: '«Préstamo / favor» (lo reduce a una transacción individual).',
-        context: 'Sistema de reciprocidad comunitaria («hoy por ti, mañana por mí») — clave para evaluaciones culturales de IA.',
+        src: "Janiwa armktati",
+        dimension: "Evidencialidad",
+        morph: "jani-wa (negación evidencial) · arm-k-ta-ti (olvidar)",
+        literal: "«No olvidar» (pierde certeza testimonial del sufijo -wa).",
+        context:
+          "«Con certeza, no lo he olvidado» — respeta el marcador evidencial obligatorio de la gramática aymara.",
       },
     ]
   : [
       {
-        src: 'Suma qamaña',
-        dimension: 'Worldview & ethics',
-        morph: 'suma (harmonious) + qama-ña (to dwell / coexist)',
+        src: "Suma qamaña",
+        dimension: "Worldview & ethics",
+        morph: "suma (harmonious) + qama-ña (to dwell / coexist)",
         literal: '"Good living / nice home" (loses relational meaning).',
-        context: 'Life in fullness and collective harmony—preserving the ethical and cultural grounding of the Altiplano.',
+        context:
+          "Life in fullness and collective harmony—preserving the ethical and cultural grounding of the Altiplano.",
       },
       {
-        src: 'Kamisaraki, jilata',
-        dimension: 'Spoken pragmatics',
-        morph: 'kamisa-raki (how + politeness) · jila-ta (brother)',
+        src: "Kamisaraki, jilata",
+        dimension: "Spoken pragmatics",
+        morph: "kamisa-raki (how + politeness) · jila-ta (brother)",
         literal: '"How brother?" (drops pragmatic suffix -raki).',
-        context: '"How are you doing, brother?"—retains social warmth and respectful register in spoken dialogue.',
+        context:
+          '"How are you doing, brother?"—retains social warmth and respectful register in spoken dialogue.',
       },
       {
-        src: 'Janiwa armktati',
-        dimension: 'Evidentiality',
-        morph: 'jani-wa (evidential negation) · arm-k-ta-ti (forget)',
+        src: "Janiwa armktati",
+        dimension: "Evidentiality",
+        morph: "jani-wa (evidential negation) · arm-k-ta-ti (forget)",
         literal: '"Do not forget" (erases first-hand certainty -wa).',
-        context: '"I have certainly not forgotten"—preserves the mandatory evidentiality marker of Aymara grammar.',
-      },
-      {
-        src: 'Ayni',
-        dimension: 'Cultural norm',
-        morph: 'ayni (symmetric reciprocity · communal principle)',
-        literal: '"Loan / favor" (flattens it into a private transaction).',
-        context: 'Communal reciprocity system ("today for you, tomorrow for me")—essential for culturally grounded AI evaluations.',
+        context:
+          '"I have certainly not forgotten"—preserves the mandatory evidentiality marker of Aymara grammar.',
       },
     ];
 
@@ -80,26 +72,26 @@ const first = items[0];
 >
   <div class="px-6 sm:px-8 py-5 border-b hairline flex flex-wrap items-center justify-between gap-4">
     <span class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-      {isEs ? 'Evaluación Cultural y Lingüística · Aymara → Mundo' : 'Cultural & Linguistic Evaluation · Aymara → World'}
+      {isEs
+        ? "Evaluación Cultural y Lingüística · Aymara → Mundo"
+        : "Cultural & Linguistic Evaluation · Aymara → World"}
     </span>
 
     <div class="flex flex-wrap gap-1.5" role="group">
-      {
-        items.map((item, idx) => (
-          <button
-            type="button"
-            data-b-idx={String(idx)}
-            class:list={[
-              'px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer',
-              idx === 0
-                ? 'bg-ink text-paper dark:bg-light-ink dark:text-void font-medium'
-                : 'surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
-            ]}
-          >
-            {item.src}
-          </button>
-        ))
-      }
+      {items.map((item, idx) => (
+        <button
+          type="button"
+          data-b-idx={String(idx)}
+          class:list={[
+            "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer",
+            idx === 0
+              ? "bg-ink text-paper dark:bg-light-ink dark:text-void font-medium"
+              : "surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink",
+          ]}
+        >
+          {item.src}
+        </button>
+      ))}
     </div>
   </div>
 
@@ -107,17 +99,31 @@ const first = items[0];
     <div class="lg:col-span-5 space-y-2.5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-          AYM · {isEs ? 'Habla viva' : 'Living speech'}
+          AYM · {isEs ? "Habla viva" : "Living speech"}
         </span>
-        <span class="text-ink-muted/40 dark:text-light-muted/40" aria-hidden="true">/</span>
-        <span data-b-dim class="font-mono text-[0.68rem] text-ink dark:text-light-ink">
+        <span
+          class="text-ink-muted/40 dark:text-light-muted/40"
+          aria-hidden="true"
+        >
+          /
+        </span>
+        <span
+          data-b-dim
+          class="font-mono text-[0.68rem] text-ink dark:text-light-ink"
+        >
           {first.dimension}
         </span>
       </div>
-      <p data-b-src class="font-display text-3xl sm:text-4xl font-medium text-ink dark:text-light-ink leading-tight">
+      <p
+        data-b-src
+        class="font-display text-3xl sm:text-4xl font-medium text-ink dark:text-light-ink leading-tight"
+      >
         {first.src}
       </p>
-      <p data-b-morph class="font-mono text-xs text-ink-muted dark:text-light-muted pt-0.5 leading-relaxed">
+      <p
+        data-b-morph
+        class="font-mono text-xs text-ink-muted dark:text-light-muted pt-0.5 leading-relaxed"
+      >
         {first.morph}
       </p>
     </div>
@@ -125,16 +131,19 @@ const first = items[0];
     <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
       <div class="p-5 rounded-xl bg-paper dark:bg-void space-y-2">
         <span class="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted dark:text-light-muted">
-          {isEs ? 'LLM Genérico (Literal)' : 'Generic LLM (Literal)'}
+          {isEs ? "LLM Genérico (Literal)" : "Generic LLM (Literal)"}
         </span>
-        <p data-b-literal class="text-sm text-ink-muted dark:text-light-muted line-through decoration-ink-muted/60 leading-relaxed">
+        <p
+          data-b-literal
+          class="text-sm text-ink-muted dark:text-light-muted line-through decoration-ink-muted/60 leading-relaxed"
+        >
           {first.literal}
         </p>
       </div>
 
       <div class="p-5 rounded-xl bg-ink text-paper dark:bg-light-ink dark:text-void space-y-2">
         <span class="font-mono text-[0.66rem] uppercase tracking-wider opacity-65">
-          {isEs ? 'AimaraTec (Contextual)' : 'AimaraTec (Context-Aware)'}
+          {isEs ? "AimaraTec (Contextual)" : "AimaraTec (Context-Aware)"}
         </span>
         <p data-b-context class="text-sm font-medium leading-relaxed">
           {first.context}
@@ -146,9 +155,9 @@ const first = items[0];
 
 <script>
   const bindBridge = () => {
-    document.querySelectorAll<HTMLElement>('[data-bridge]').forEach((root) => {
-      if (root.dataset.bridgeBound === '1') return;
-      root.dataset.bridgeBound = '1';
+    document.querySelectorAll<HTMLElement>("[data-bridge]").forEach((root) => {
+      if (root.dataset.bridgeBound === "1") return;
+      root.dataset.bridgeBound = "1";
 
       const raw = root.dataset.bridgeItems;
       if (!raw) return;
@@ -160,23 +169,23 @@ const first = items[0];
         context: string;
       }>;
 
-      const btns = root.querySelectorAll<HTMLButtonElement>('[data-b-idx]');
-      const src = root.querySelector('[data-b-src]');
-      const dim = root.querySelector('[data-b-dim]');
-      const morph = root.querySelector('[data-b-morph]');
-      const lit = root.querySelector('[data-b-literal]');
-      const ctx = root.querySelector('[data-b-context]');
+      const btns = root.querySelectorAll<HTMLButtonElement>("[data-b-idx]");
+      const src = root.querySelector("[data-b-src]");
+      const dim = root.querySelector("[data-b-dim]");
+      const morph = root.querySelector("[data-b-morph]");
+      const lit = root.querySelector("[data-b-literal]");
+      const ctx = root.querySelector("[data-b-context]");
 
       btns.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener("click", () => {
           const item = items[Number(btn.dataset.bIdx || 0)];
           if (!item) return;
 
           btns.forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void font-medium'
-              : 'px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink';
+              ? "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void font-medium"
+              : "px-3 py-1 rounded-md font-mono text-[0.7rem] transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink";
           });
 
           if (src) src.textContent = item.src;
@@ -190,5 +199,5 @@ const first = items[0];
   };
 
   bindBridge();
-  document.addEventListener('astro:page-load', bindBridge);
+  document.addEventListener("astro:page-load", bindBridge);
 </script>

@@ -1,0 +1,12 @@
+---
+import MemberProfileView from '../views/MemberProfileView.astro';
+import { TEAM_SLUGS, type MemberSlug } from '../data/team';
+
+export function getStaticPaths() {
+  return TEAM_SLUGS.map((member) => ({ params: { member } }));
+}
+
+const { member } = Astro.params as { member: MemberSlug };
+---
+
+<MemberProfileView lang="es" slug={member} />

@@ -14,11 +14,10 @@ const t = COPY[lang];
 
 <BaseLayout lang={lang}>
   <!-- ======================================================================
-       Hero — Frameless Gallery Minimalism (Pixel Wave above Tight Headline)
+       Hero — Clean Gallery Minimalism (Pure Monochrome)
        ====================================================================== -->
   <section class="min-h-[calc(100dvh-72px)] flex flex-col justify-center py-8 sm:py-12">
     <div class="max-w-5xl mx-auto w-full px-6 sm:px-10 text-center flex flex-col items-center gap-5 sm:gap-7">
-      <!-- Frameless Floating Pixel-Dithered Wave -->
       <AcousticField />
 
       <div class="space-y-4 sm:space-y-5 max-w-4xl flex flex-col items-center">
@@ -55,7 +54,7 @@ const t = COPY[lang];
   </section>
 
   <!-- ======================================================================
-       Active Projects — Clean Tonal Gallery Cards (Zero Harsh Borders)
+       Active Projects — Clean Tonal Gallery Cards
        ====================================================================== -->
   <section id="proyectos" class="scroll-mt-20 py-16 sm:py-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10">
@@ -76,7 +75,7 @@ const t = COPY[lang];
             return (
               <a
                 href={noteHref}
-                class="group surface-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-7 transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
+                class="group surface-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-7 dark:border dark:border-light-ink/[0.08] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
               >
                 <div class="space-y-4">
                   <div class="flex items-center justify-between font-mono text-[0.7rem] text-ink-muted dark:text-light-muted">
@@ -102,23 +101,35 @@ const t = COPY[lang];
           })
         }
       </div>
+    </div>
+  </section>
 
-      <!-- Focused Interactive Linguistic Specimen -->
-      <div class="mt-8 sm:mt-10" data-reveal>
-        <LinguisticBridge lang={lang} />
-      </div>
+  <!-- ======================================================================
+       Cultural & Linguistic Evaluation — Interactive Aymara -> World Demo
+       ====================================================================== -->
+  <section class="py-8 sm:py-12">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10" data-reveal>
+      <LinguisticBridge lang={lang} />
+    </div>
+  </section>
 
-      <!-- Quiet Open Science & Governance Strip -->
-      <div class="mt-10 sm:mt-14 pt-8 border-t hairline" data-reveal>
-        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-6">
+  <!-- ======================================================================
+       Open Science & Governance — Lightweight Editorial Strip
+       ====================================================================== -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10" data-reveal>
+      <div class="pt-8 border-t hairline">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-7">
           {t.standards.eyebrow}
         </p>
-        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="grid md:grid-cols-3 gap-7 sm:gap-9">
           {
             t.standards.items.map((item) => (
               <div class="space-y-1.5">
                 <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">{item.num}</span>
+                  <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">
+                    {item.num}
+                  </span>
                   <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
                     {item.title}
                   </h3>
@@ -135,7 +146,7 @@ const t = COPY[lang];
   </section>
 
   <!-- ======================================================================
-       Manifesto Band — Inverted Tonal Statement
+       Manifesto Band — Clean Solid Inverted Tonal Statement
        ====================================================================== -->
   <section class="py-10 sm:py-16">
     <div class="max-w-6xl mx-auto px-6 sm:px-10" data-reveal>

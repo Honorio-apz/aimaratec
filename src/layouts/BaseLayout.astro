@@ -18,8 +18,10 @@ const title = Astro.props.title ?? t.seo.title;
 const description = Astro.props.description ?? t.seo.description;
 
 const canonicalURL = new URL(Astro.url.pathname, SITE_META.url);
-const esAltURL = new URL(getAlternatePath(Astro.url.pathname, 'es'), SITE_META.url);
-const enAltURL = new URL(getAlternatePath(Astro.url.pathname, 'en'), SITE_META.url);
+const esAltPath = getAlternatePath(Astro.url.pathname, 'es');
+const enAltPath = getAlternatePath(Astro.url.pathname, 'en');
+const esAltURL = new URL(esAltPath, SITE_META.url);
+const enAltURL = new URL(enAltPath, SITE_META.url);
 const ogImageURL = new URL('/brand/aimaratec-social-card.jpg', SITE_META.url);
 
 const jsonLd = {
@@ -40,7 +42,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang} class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,15 +76,64 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Default to Gallery Light Mode; persist user toggle cleanly -->
+    <!-- Default to Dark Mode; persist user toggle cleanly -->
     <script is:inline>
       const syncTheme = () => {
-        const stored = localStorage.getItem('aimaratec-theme');
-        const dark = stored === 'dark';
-        document.documentElement.classList.toggle('dark', dark);
+        try {
+          const stored = localStorage.getItem('aimaratec-theme');
+          const dark = stored !== 'light';
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
       };
       syncTheme();
       document.addEventListener('astro:after-swap', syncTheme);
+    </script>
+
+    <!-- Automatic device-language routing (ES for Spanish devices, EN for English & international; SEO-safe) -->
+    <script is:inline>
+      (() => {
+        try {
+          if (
+            navigator.webdriver ||
+            /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|applebot|bingbot|googlebot|duckduckbot|yandex/i.test(
+              navigator.userAgent || ''
+            )
+          ) {
+            return;
+          }
+
+          const saved = localStorage.getItem('aimaratec-lang');
+          if (saved === 'es' || saved === 'en') return;
+
+          if (sessionStorage.getItem('aimaratec-lang-detected')) return;
+          sessionStorage.setItem('aimaratec-lang-detected', '1');
+
+          const langs =
+            Array.isArray(navigator.languages) && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ''];
+          const primary = String(langs[0] || '').trim().toLowerCase();
+          if (!primary) return;
+
+          const currentLang = (document.documentElement.lang || 'es').toLowerCase();
+          const preferred = primary.startsWith('es') ? 'es' : 'en';
+          if (preferred !== currentLang) {
+            const altLink = document.querySelector(
+              `link[rel="alternate"][hreflang="${preferred}"]`
+            );
+            if (altLink && altLink instanceof HTMLLinkElement && altLink.href) {
+              const target = new URL(altLink.href).pathname;
+              if (target && target !== window.location.pathname) {
+                window.location.replace(target + window.location.search + window.location.hash);
+              }
+            }
+          }
+        } catch {
+          // Ignore storage/privacy restrictions
+        }
+      })();
     </script>
 
     <ClientRouter />

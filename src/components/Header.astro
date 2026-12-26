@@ -15,6 +15,7 @@ const enHref = getAlternatePath(current, 'en');
 const links = [
   { label: t.nav.research, href: ROUTE_MAP.research[lang] },
   { label: t.nav.mission, href: ROUTE_MAP.mission[lang] },
+  { label: t.nav.team, href: ROUTE_MAP.team[lang] },
   { label: t.nav.contact, href: ROUTE_MAP.contact[lang] },
 ];
 ---
@@ -61,6 +62,7 @@ const links = [
         <a
           href={esHref}
           hreflang="es"
+          data-lang-choice="es"
           aria-current={lang === 'es' ? 'true' : undefined}
           class:list={[
             'px-2.5 py-1 rounded-[5px] transition-colors',
@@ -74,6 +76,7 @@ const links = [
         <a
           href={enHref}
           hreflang="en"
+          data-lang-choice="en"
           aria-current={lang === 'en' ? 'true' : undefined}
           class:list={[
             'px-2.5 py-1 rounded-[5px] transition-colors',
@@ -146,6 +149,21 @@ const links = [
 
     const ac = new AbortController();
     const { signal } = ac;
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]').forEach((link) => {
+      link.addEventListener(
+        'click',
+        () => {
+          const chosen = link.dataset.langChoice;
+          if (chosen === 'es' || chosen === 'en') {
+            try {
+              localStorage.setItem('aimaratec-lang', chosen);
+            } catch {}
+          }
+        },
+        { signal }
+      );
+    });
 
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener(

@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { COPY, ROUTE_MAP, type Locale } from '../data/i18n';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { COPY, ROUTE_MAP, type Locale } from "../data/i18n";
 
 interface Props {
   lang: Locale;
@@ -11,7 +11,11 @@ const t = COPY[lang];
 const m = t.missionPage;
 ---
 
-<BaseLayout lang={lang} title={`${t.nav.mission} — AimaraTec`} description={m.lead}>
+<BaseLayout
+  lang={lang}
+  title={`${t.nav.mission} — AimaraTec`}
+  description={m.lead}
+>
   <section class="pt-16 sm:pt-24 pb-12 sm:pb-16">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-5">
       <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
@@ -28,46 +32,53 @@ const m = t.missionPage;
 
   <section class="pb-16 sm:pb-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-12">
-      <div class="grid md:grid-cols-3 gap-6">
-        {
-          m.pillars.map((item) => (
-            <article class="surface-card rounded-2xl p-7 sm:p-8 space-y-3.5">
-              <span class="font-mono text-xs text-ink-muted dark:text-light-muted">{item.num}</span>
-              <h2 class="font-tight text-2xl font-medium text-ink dark:text-light-ink leading-snug">
-                {item.title}
-              </h2>
-              <p class="text-sm sm:text-[0.94rem] text-ink-muted dark:text-light-muted leading-relaxed">
-                {item.body}
-              </p>
-            </article>
-          ))
-        }
+      <div class="grid md:grid-cols-3 gap-6" data-reveal>
+        {m.pillars.map((item) => (
+          <article class="surface-card rounded-2xl p-7 sm:p-8 space-y-3.5 dark:border dark:border-light-ink/[0.08]">
+            <span class="font-mono text-xs text-ink-muted dark:text-light-muted">
+              {item.num}
+            </span>
+            <h2 class="font-tight text-2xl font-medium text-ink dark:text-light-ink leading-snug">
+              {item.title}
+            </h2>
+            <p class="text-sm sm:text-[0.94rem] text-ink-muted dark:text-light-muted leading-relaxed">
+              {item.body}
+            </p>
+          </article>
+        ))}
       </div>
 
-      <div class="pt-6 border-t hairline">
+      <div class="pt-6 border-t hairline" data-reveal>
         <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-6">
           {t.standards.eyebrow}
         </p>
         <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {
-            t.standards.items.map((item) => (
-              <div class="space-y-1.5">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">{item.num}</span>
-                  <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
-                    {item.title}
-                  </h3>
-                </div>
-                <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed pl-6">
-                  {item.detail}
-                </p>
+          {t.standards.items.map((item) => (
+            <div class="space-y-1.5">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">
+                  {item.num}
+                </span>
+                <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
+                  {item.title}
+                </h3>
               </div>
-            ))
-          }
+              <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed pl-6">
+                {item.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div class="flex justify-end">
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <a
+          href={ROUTE_MAP.team[lang]}
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium surface-muted text-ink dark:text-light-ink hover:opacity-80 transition-opacity"
+        >
+          <span>{t.nav.team}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
         <a
           href={ROUTE_MAP.contact[lang]}
           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity"

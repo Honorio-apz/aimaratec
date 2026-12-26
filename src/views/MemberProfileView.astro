@@ -1,0 +1,437 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTE_MAP, SITE_META, type Locale } from '../data/i18n';
+import { getMemberPath, TEAM_PROFILES, TEAM_SLUGS, type MemberSlug } from '../data/team';
+
+interface Props {
+  lang: Locale;
+  slug: MemberSlug;
+}
+
+const { lang, slug } = Astro.props;
+const isEs = lang === 'es';
+const member = TEAM_PROFILES[slug];
+const others = TEAM_SLUGS.filter((s) => s !== slug).map((s) => TEAM_PROFILES[s]);
+const pubs = member.publications?.[lang] ?? [];
+
+const sectionNav = [
+  { id: 'formacion', label: isEs ? 'Formación' : 'Education' },
+  { id: 'experiencia', label: isEs ? 'Experiencia' : 'Experience' },
+  ...(pubs.length > 0
+    ? [{ id: 'publicaciones', label: isEs ? 'Publicaciones' : 'Publications' }]
+    : []),
+  { id: 'reconocimientos', label: isEs ? 'Reconocimientos' : 'Honors' },
+  { id: 'proyectos', label: isEs ? 'Proyectos' : 'Projects' },
+];
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: member.fullName,
+  jobTitle: member.role[lang],
+  url: `${SITE_META.url}${getMemberPath(slug, lang)}`,
+  image: `${SITE_META.url}${member.photoPixel}`,
+  worksFor: {
+    '@type': 'ResearchOrganization',
+    name: SITE_META.name,
+    url: SITE_META.url,
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${member.name} — AimaraTec`}
+  description={member.summary[lang]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+  <article class="pt-10 sm:pt-16 pb-20 sm:pb-28">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <!-- Quiet Back Breadcrumb -->
+      <div class="mb-8 sm:mb-10">
+        <a
+          href={ROUTE_MAP.team[lang]}
+          class="inline-flex items-center gap-2 font-mono text-xs text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink transition-colors"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>{isEs ? 'Equipo' : 'Team'}</span>
+        </a>
+      </div>
+
+      <!-- Split Researcher Dossier -->
+      <div class="grid lg:grid-cols-12 gap-12 xl:gap-16 items-start">
+        <!-- Left Sticky Identity Column -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-6 items-start">
+            <div class="w-40 sm:w-44 lg:w-52 aspect-square rounded-2xl overflow-hidden bg-paper-muted shrink-0">
+              <img
+                src={member.photoPixel}
+                alt={member.name}
+                width="640"
+                height="640"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <div class="space-y-2.5 min-w-0">
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+                {member.role[lang]}
+              </p>
+              <h1 class="font-display text-3xl sm:text-4xl font-medium text-ink dark:text-light-ink leading-[1.04]">
+                {member.fullName}
+              </h1>
+              <p class="font-mono text-[0.72rem] text-ink-muted dark:text-light-muted leading-relaxed">
+                {member.credentials[lang]}
+              </p>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="pt-5 border-t hairline space-y-2">
+            <p class="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Idiomas' : 'Languages'}
+            </p>
+            <p class="text-xs font-mono text-ink dark:text-light-ink leading-relaxed">
+              {member.languages[lang].join(' · ')}
+            </p>
+          </div>
+
+          <!-- Focus Areas -->
+          <div class="pt-5 border-t hairline space-y-2.5">
+            <p class="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Áreas de enfoque' : 'Focus areas'}
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              {
+                member.focusAreas[lang].map((area) => (
+                  <span class="px-2.5 py-1 rounded-md surface-muted text-[0.72rem] text-ink-muted dark:text-light-muted leading-snug">
+                    {area}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Quick Section Index (Desktop) -->
+          <nav
+            aria-label={isEs ? 'Secciones del perfil' : 'Profile sections'}
+            class="hidden lg:block pt-5 border-t hairline"
+          >
+            <ul class="space-y-1.5">
+              {
+                sectionNav.map((sec, idx) => (
+                  <li>
+                    <a
+                      href={`#${sec.id}`}
+                      data-profile-nav={sec.id}
+                      class:list={[
+                        'inline-flex items-center gap-2.5 font-mono text-xs transition-colors',
+                        idx === 0
+                          ? 'text-ink dark:text-light-ink font-medium'
+                          : 'text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
+                      ]}
+                    >
+                      <span
+                        data-profile-dot
+                        class:list={[
+                          'w-1.5 h-1.5 transition-opacity',
+                          idx === 0
+                            ? 'bg-ink dark:bg-light-ink opacity-100'
+                            : 'bg-ink dark:bg-light-ink opacity-25',
+                        ]}
+                        aria-hidden="true"
+                      />
+                      <span>{sec.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <!-- Direct Contact CTA -->
+          <div class="pt-2">
+            <a
+              href={ROUTE_MAP.contact[lang]}
+              class="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity"
+            >
+              <span>{isEs ? 'Contactar' : 'Contact'}</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Editorial Content Column -->
+        <div class="lg:col-span-8 space-y-14 sm:space-y-16">
+          <!-- Lead Bio Statement -->
+          <section class="pb-10 border-b hairline">
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted mb-3">
+              {isEs ? 'Semblanza' : 'Overview'}
+            </p>
+            <p class="text-base sm:text-[1.08rem] text-ink/90 dark:text-light-ink/90 leading-[1.72] tracking-[-0.01em]">
+              {member.summary[lang]}
+            </p>
+          </section>
+
+          <!-- Education Timeline -->
+          <section id="formacion" data-profile-section class="scroll-mt-24 space-y-6" data-reveal>
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Formación Académica' : 'Education'}
+            </h2>
+
+            <div class="relative border-l hairline pl-6 sm:pl-7 space-y-7">
+              {
+                member.education[lang].map((ed) => (
+                  <div class="relative space-y-1">
+                    <span
+                      class="absolute -left-[29px] sm:-left-[33px] top-[7px] w-2 h-2 bg-ink dark:bg-light-ink"
+                      aria-hidden="true"
+                    />
+                    <p class="font-mono text-[0.72rem] text-ink-muted dark:text-light-muted">
+                      {ed.period}
+                    </p>
+                    <h3 class="font-tight text-lg font-medium text-ink dark:text-light-ink leading-snug">
+                      {ed.degree}
+                    </h3>
+                    <p class="text-sm text-ink-muted dark:text-light-muted">
+                      {ed.institution}
+                    </p>
+                    {ed.note && (
+                      <p class="text-xs text-ink-muted/85 dark:text-light-muted/85 leading-relaxed pt-1">
+                        {ed.note}
+                      </p>
+                    )}
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- Experience Timeline -->
+          <section id="experiencia" data-profile-section class="scroll-mt-24 space-y-6" data-reveal>
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Experiencia' : 'Experience'}
+            </h2>
+
+            <div class="relative border-l hairline pl-6 sm:pl-7 space-y-8">
+              {
+                member.experience[lang].map((exp) => (
+                  <div class="relative space-y-1.5">
+                    <span
+                      class="absolute -left-[29px] sm:-left-[33px] top-[7px] w-2 h-2 bg-ink/45 dark:bg-light-ink/45"
+                      aria-hidden="true"
+                    />
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 class="font-tight text-lg font-medium text-ink dark:text-light-ink leading-snug">
+                        {exp.role}
+                      </h3>
+                      <span class="font-mono text-[0.72rem] text-ink-muted dark:text-light-muted shrink-0">
+                        {exp.period}
+                      </span>
+                    </div>
+                    <p class="font-mono text-xs text-ink-muted dark:text-light-muted">
+                      {exp.organization}
+                    </p>
+                    <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed pt-0.5">
+                      {exp.detail}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- Selected Publications (when present) -->
+          {
+            pubs.length > 0 && (
+              <section id="publicaciones" data-profile-section class="scroll-mt-24 space-y-5" data-reveal>
+                <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+                  {isEs ? 'Publicaciones Seleccionadas' : 'Selected Publications'}
+                </h2>
+
+                <div class="divide-y hairline border-t hairline">
+                  {pubs.map((pub) => (
+                    <div class="py-4 grid sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
+                      <span class="sm:col-span-2 font-mono text-xs text-ink-muted dark:text-light-muted">
+                        {pub.year}
+                      </span>
+                      <div class="sm:col-span-10 space-y-1">
+                        {pub.doi ? (
+                          <a
+                            href={pub.doi}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink hover:underline underline-offset-4 inline-flex items-baseline gap-1.5"
+                          >
+                            <span>{pub.title}</span>
+                            <span class="font-mono text-xs opacity-60" aria-hidden="true">
+                              &nearr;
+                            </span>
+                          </a>
+                        ) : (
+                          <h3 class="font-tight text-[0.98rem] font-medium text-ink dark:text-light-ink">
+                            {pub.title}
+                          </h3>
+                        )}
+                        <p class="font-mono text-xs text-ink-muted dark:text-light-muted">
+                          {pub.venue}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <!-- Honors & Recognition -->
+          <section id="reconocimientos" data-profile-section class="scroll-mt-24 space-y-5" data-reveal>
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Reconocimientos' : 'Honors & Recognition'}
+            </h2>
+
+            <div class="divide-y hairline border-t hairline">
+              {
+                member.honors[lang].map((h) => (
+                  <div class="py-3.5 grid sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                    <span class="sm:col-span-2 font-mono text-xs text-ink-muted dark:text-light-muted">
+                      {h.year}
+                    </span>
+                    <div class="sm:col-span-10 space-y-0.5">
+                      <p class="text-sm font-medium text-ink dark:text-light-ink">{h.title}</p>
+                      <p class="text-xs text-ink-muted dark:text-light-muted">{h.issuer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- AimaraTec Active Projects -->
+          <section id="proyectos" data-profile-section class="scroll-mt-24 space-y-5" data-reveal>
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Proyectos en AimaraTec' : 'Projects at AimaraTec'}
+            </h2>
+
+            <div class="space-y-3">
+              {
+                member.contributions[lang].map((item) => {
+                  const noteHref = isEs
+                    ? `/investigacion/${item.slug}`
+                    : `/en/research/${item.slug}`;
+                  return (
+                    <a
+                      href={noteHref}
+                      class="group surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border hairline transition-transform duration-200 hover:-translate-y-0.5"
+                    >
+                      <div class="space-y-1">
+                        <div class="flex items-center gap-2.5">
+                          <span class="font-mono text-[0.68rem] uppercase tracking-wider text-ink-muted dark:text-light-muted">
+                            {item.code}
+                          </span>
+                          <span class="font-tight text-base font-medium text-ink dark:text-light-ink group-hover:underline underline-offset-4">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p class="text-xs text-ink-muted dark:text-light-muted leading-relaxed">
+                          {item.roleDetail}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-xs text-ink dark:text-light-ink shrink-0 transition-transform group-hover:translate-x-1"
+                      >
+                        &rarr;
+                      </span>
+                    </a>
+                  );
+                })
+              }
+            </div>
+          </section>
+
+          <!-- Other Team Members Navigation -->
+          <section class="pt-8 border-t hairline space-y-4" data-reveal>
+            <p class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+              {isEs ? 'Otros integrantes' : 'Other members'}
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3">
+              {
+                others.map((other) => (
+                  <a
+                    href={getMemberPath(other.slug, lang)}
+                    class="group flex items-center gap-3 p-2.5 rounded-xl surface-muted hover:opacity-85 transition-opacity"
+                  >
+                    <img
+                      src={other.photoPixel}
+                      alt={other.name}
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      class="w-10 h-10 rounded-lg object-cover bg-paper-muted shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <p class="font-tight text-sm font-medium text-ink dark:text-light-ink truncate group-hover:underline underline-offset-4">
+                        {other.name}
+                      </p>
+                      <p class="font-mono text-[0.65rem] text-ink-muted dark:text-light-muted truncate">
+                        {other.role[lang]}
+                      </p>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    let profileObserver: IntersectionObserver | null = null;
+
+    const initProfileNav = () => {
+      profileObserver?.disconnect();
+      profileObserver = null;
+
+      const sections = document.querySelectorAll<HTMLElement>('[data-profile-section]');
+      const links = document.querySelectorAll<HTMLAnchorElement>('[data-profile-nav]');
+      if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
+
+      const setActive = (id: string) => {
+        links.forEach((link) => {
+          const active = link.dataset.profileNav === id;
+          link.classList.toggle('text-ink', active);
+          link.classList.toggle('dark:text-light-ink', active);
+          link.classList.toggle('font-medium', active);
+          link.classList.toggle('text-ink-muted', !active);
+          link.classList.toggle('dark:text-light-muted', !active);
+          const dot = link.querySelector('[data-profile-dot]');
+          if (dot) {
+            dot.classList.toggle('opacity-100', active);
+            dot.classList.toggle('opacity-25', !active);
+          }
+        });
+      };
+
+      profileObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]?.target.id) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -60% 0px', threshold: 0.05 }
+      );
+
+      sections.forEach((sec) => profileObserver?.observe(sec));
+    };
+
+    initProfileNav();
+    document.addEventListener('astro:page-load', initProfileNav);
+  </script>
+</BaseLayout>

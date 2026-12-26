@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { COPY, ROUTE_MAP, type Locale } from "../data/i18n";
+import { getMemberPath, TEAM_PROFILES, TEAM_SLUGS } from "../data/team";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+const team = t.team;
+const isEs = lang === "es";
+const members = TEAM_SLUGS.map((slug) => TEAM_PROFILES[slug]);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t.nav.team} — AimaraTec`}
+  description={team.lead}
+>
+  <section class="pt-16 sm:pt-24 pb-12 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-5">
+      <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+        {team.eyebrow}
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl font-medium text-ink dark:text-light-ink leading-[1.03] max-w-4xl">
+        {team.title}
+      </h1>
+      <p class="text-lg text-ink-muted dark:text-light-muted max-w-2xl leading-relaxed">
+        {team.lead}
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-16">
+      <!-- Pure Frameless Gallery Grid — Light-Paper Pixel Portraits, Zero Clutter -->
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-9 gap-y-12"
+        data-reveal
+      >
+        {members.map((member) => {
+          const href = getMemberPath(member.slug, lang);
+          return (
+            <a
+              href={href}
+              class="group block focus:outline-none"
+              aria-label={`${member.name} — ${member.role[lang]}`}
+            >
+              <div class="aspect-square w-full rounded-2xl overflow-hidden bg-paper-muted mb-4">
+                <img
+                  src={member.photoPixel}
+                  alt={member.name}
+                  width="640"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <h2 class="font-tight text-lg font-medium text-ink dark:text-light-ink leading-snug group-hover:underline underline-offset-4 decoration-1">
+                  {member.name}
+                </h2>
+                <p class="text-xs sm:text-[0.82rem] text-ink-muted dark:text-light-muted leading-snug">
+                  {member.shortAffiliation[lang]}
+                </p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Quiet Footer Strip -->
+      <div
+        class="pt-8 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        data-reveal
+      >
+        <p class="font-mono text-xs text-ink-muted dark:text-light-muted max-w-xl leading-relaxed">
+          {team.footnote}
+        </p>
+
+        <a
+          href={ROUTE_MAP.contact[lang]}
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-ink text-paper hover:opacity-85 dark:bg-light-ink dark:text-void transition-opacity shrink-0"
+        >
+          <span>
+            {isEs ? "Colaborar con el equipo" : "Collaborate with us"}
+          </span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

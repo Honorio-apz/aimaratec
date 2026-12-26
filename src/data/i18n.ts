@@ -1,8 +1,11 @@
+import { TEAM_SLUGS, type MemberSlug } from './team';
+
 export type Locale = 'es' | 'en';
 
-export const ROUTE_MAP: Record<'home' | 'mission' | 'research' | 'contact', { es: string; en: string }> = {
+export const ROUTE_MAP: Record<'home' | 'mission' | 'team' | 'research' | 'contact', { es: string; en: string }> = {
   home: { es: '/', en: '/en' },
   mission: { es: '/mision', en: '/en/mission' },
+  team: { es: '/equipo', en: '/en/team' },
   research: { es: '/investigacion', en: '/en/research' },
   contact: { es: '/contacto', en: '/en/contact' },
 };
@@ -17,6 +20,12 @@ export function getAlternatePath(pathname: string, targetLocale: Locale): string
   if (clean.startsWith('/en/research/')) {
     const slug = clean.slice('/en/research/'.length);
     return targetLocale === 'es' ? `/investigacion/${slug}` : `/en/research/${slug}`;
+  }
+
+  for (const memberSlug of TEAM_SLUGS as MemberSlug[]) {
+    if (clean === `/${memberSlug}` || clean === `/en/${memberSlug}`) {
+      return targetLocale === 'en' ? `/en/${memberSlug}` : `/${memberSlug}`;
+    }
   }
 
   for (const entry of Object.values(ROUTE_MAP)) {
@@ -50,6 +59,7 @@ export const COPY: Record<
     seo: { title: string; description: string };
     nav: {
       mission: string;
+      team: string;
       research: string;
       contact: string;
       skip: string;
@@ -81,6 +91,12 @@ export const COPY: Record<
     standards: {
       eyebrow: string;
       items: { num: string; title: string; detail: string }[];
+    };
+    team: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      footnote: string;
     };
     papers: {
       eyebrow: string;
@@ -142,6 +158,7 @@ export const COPY: Record<
     },
     nav: {
       mission: 'Visión',
+      team: 'Equipo',
       research: 'Investigación',
       contact: 'Contacto',
       skip: 'Saltar al contenido',
@@ -222,6 +239,12 @@ export const COPY: Record<
         },
       ],
     },
+    team: {
+      eyebrow: 'Equipo',
+      title: 'Ciencia de la computación y lengua viva.',
+      lead: 'Investigadores en inteligencia artificial, lingüistas y traductores certificados hablantes nativos de aymara.',
+      footnote: 'En colaboración directa con hablantes nativos y comunidades del altiplano.',
+    },
     papers: {
       eyebrow: 'Notas Técnicas',
       title: 'Documentación abierta',
@@ -298,6 +321,7 @@ export const COPY: Record<
     },
     nav: {
       mission: 'Vision',
+      team: 'Team',
       research: 'Research',
       contact: 'Contact',
       skip: 'Skip to content',
@@ -377,6 +401,12 @@ export const COPY: Record<
           detail: 'Bilingual documentation, auditable methodology, and open standards built for the global AI community.',
         },
       ],
+    },
+    team: {
+      eyebrow: 'Team',
+      title: 'Computer science meets living language.',
+      lead: 'AI researchers, linguists, and certified translators who are native Aymara speakers.',
+      footnote: 'In direct collaboration with native speakers and communities across the Altiplano.',
     },
     papers: {
       eyebrow: 'Technical Notes',

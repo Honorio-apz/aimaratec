@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { COPY, SITE_META, type Locale } from '../data/i18n';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { COPY, SITE_META, type Locale } from "../data/i18n";
 
 interface Props {
   lang: Locale;
@@ -9,12 +9,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = COPY[lang];
 const c = t.contactPage;
-const isEs = lang === 'es';
+const isEs = lang === "es";
 
-const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
+const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
 ---
 
-<BaseLayout lang={lang} title={`${t.nav.contact} — AimaraTec`} description={c.lead}>
+<BaseLayout
+  lang={lang}
+  title={`${t.nav.contact} — AimaraTec`}
+  description={c.lead}
+>
   <section class="py-16 sm:py-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10">
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -35,24 +39,30 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
           <div class="pt-6 border-t hairline space-y-4 text-sm">
             <div class="flex items-baseline justify-between gap-4">
               <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-                {isEs ? 'Laboratorio' : 'Lab'}
+                {isEs ? "Laboratorio" : "Lab"}
               </span>
-              <span class="text-ink dark:text-light-ink font-medium">{SITE_META.name}</span>
+              <span class="text-ink dark:text-light-ink font-medium">
+                {SITE_META.name}
+              </span>
             </div>
             <div class="flex items-baseline justify-between gap-4">
               <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-                {isEs ? 'Región' : 'Region'}
+                {isEs ? "Región" : "Region"}
               </span>
               <span class="text-ink dark:text-light-ink">
-                {isEs ? 'Altiplano · América Latina' : 'Altiplano · Latin America'}
+                {isEs
+                  ? "Altiplano · América Latina"
+                  : "Altiplano · Latin America"}
               </span>
             </div>
             <div class="flex items-baseline justify-between gap-4">
               <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-                {isEs ? 'Áreas' : 'Focus'}
+                {isEs ? "Áreas" : "Focus"}
               </span>
               <span class="text-ink dark:text-light-ink text-right">
-                {isEs ? 'Corpus · ASR · LLMs & Cultura' : 'Corpus · ASR · LLMs & Culture'}
+                {isEs
+                  ? "Corpus · ASR · LLMs & Cultura"
+                  : "Corpus · ASR · LLMs & Culture"}
               </span>
             </div>
           </div>
@@ -62,26 +72,24 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
         <div class="lg:col-span-7 surface-card rounded-2xl p-7 sm:p-10 dark:border dark:border-light-ink/[0.08]">
           <div class="space-y-2 mb-7">
             <span class="block font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted dark:text-light-muted">
-              {isEs ? 'Motivo de contacto' : 'Inquiry topic'}
+              {isEs ? "Motivo de contacto" : "Inquiry topic"}
             </span>
             <div class="flex flex-wrap gap-2" role="group" data-cat-pills>
-              {
-                c.categories.map((cat, idx) => (
-                  <button
-                    type="button"
-                    data-cat-val={cat}
-                    aria-pressed={idx === 0 ? 'true' : 'false'}
-                    class:list={[
-                      'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer',
-                      idx === 0
-                        ? 'bg-ink text-paper dark:bg-light-ink dark:text-void'
-                        : 'surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink',
-                    ]}
-                  >
-                    {cat}
-                  </button>
-                ))
-              }
+              {c.categories.map((cat, idx) => (
+                <button
+                  type="button"
+                  data-cat-val={cat}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class:list={[
+                    "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer",
+                    idx === 0
+                      ? "bg-ink text-paper dark:bg-light-ink dark:text-void"
+                      : "surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink",
+                  ]}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -96,12 +104,27 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
             data-error-title={c.errorTitle}
             data-error-body={c.errorBody}
           >
-            <input type="hidden" id="cat-hidden" name="category" value={c.categories[0]} />
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <input
+              type="hidden"
+              id="cat-hidden"
+              name="category"
+              value={c.categories[0]}
+            />
+            <input
+              type="text"
+              name="_honey"
+              tabindex="-1"
+              autocomplete="off"
+              class="hidden"
+              aria-hidden="true"
+            />
 
             <div class="grid sm:grid-cols-2 gap-5">
               <div class="space-y-2">
-                <label for="f-name" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                <label
+                  for="f-name"
+                  class="block text-xs font-medium text-ink-muted dark:text-light-muted"
+                >
                   {c.nameLabel}
                 </label>
                 <input
@@ -115,7 +138,10 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
               </div>
 
               <div class="space-y-2">
-                <label for="f-org" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+                <label
+                  for="f-org"
+                  class="block text-xs font-medium text-ink-muted dark:text-light-muted"
+                >
                   {c.orgLabel}
                 </label>
                 <input
@@ -130,7 +156,10 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
             </div>
 
             <div class="space-y-2">
-              <label for="f-email" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+              <label
+                for="f-email"
+                class="block text-xs font-medium text-ink-muted dark:text-light-muted"
+              >
                 {c.emailLabel}
               </label>
               <input
@@ -144,7 +173,10 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
             </div>
 
             <div class="space-y-2">
-              <label for="f-msg" class="block text-xs font-medium text-ink-muted dark:text-light-muted">
+              <label
+                for="f-msg"
+                class="block text-xs font-medium text-ink-muted dark:text-light-muted"
+              >
                 {c.messageLabel}
               </label>
               <textarea
@@ -159,7 +191,9 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 
             <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <p class="font-mono text-[0.68rem] text-ink-muted dark:text-light-muted">
-                {isEs ? 'Respuesta directa a tu correo.' : 'Direct reply to your inbox.'}
+                {isEs
+                  ? "Respuesta directa a tu correo."
+                  : "Direct reply to your inbox."}
               </p>
               <button
                 id="contact-submit-btn"
@@ -187,57 +221,63 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
   const resolveEndpoint = (override: string): string => {
     if (override) return override;
     // Assembled dynamically until replaced by FormSubmit's masked activation token
-    return `https://formsubmit.co/ajax/${['aimaratec', 'gmail.com'].join('@')}`;
+    return `https://formsubmit.co/ajax/${["aimaratec", "gmail.com"].join("@")}`;
   };
 
   const bindContact = () => {
-    const wrap = document.querySelector('[data-cat-pills]');
-    const hidden = document.getElementById('cat-hidden') as HTMLInputElement | null;
-    if (wrap && hidden && wrap.getAttribute('data-bound') !== '1') {
-      wrap.setAttribute('data-bound', '1');
-      const pills = wrap.querySelectorAll<HTMLButtonElement>('[data-cat-val]');
+    const wrap = document.querySelector("[data-cat-pills]");
+    const hidden = document.getElementById(
+      "cat-hidden",
+    ) as HTMLInputElement | null;
+    if (wrap && hidden && wrap.getAttribute("data-bound") !== "1") {
+      wrap.setAttribute("data-bound", "1");
+      const pills = wrap.querySelectorAll<HTMLButtonElement>("[data-cat-val]");
       pills.forEach((p) => {
-        p.addEventListener('click', () => {
-          hidden.value = p.dataset.catVal || '';
+        p.addEventListener("click", () => {
+          hidden.value = p.dataset.catVal || "";
           pills.forEach((el) => {
             const active = el === p;
-            el.setAttribute('aria-pressed', String(active));
+            el.setAttribute("aria-pressed", String(active));
             el.className = active
-              ? 'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void'
-              : 'px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink';
+              ? "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer bg-ink text-paper dark:bg-light-ink dark:text-void"
+              : "px-3.5 py-2 rounded-lg font-mono text-[0.72rem] font-medium transition-colors cursor-pointer surface-muted text-ink-muted dark:text-light-muted hover:text-ink dark:hover:text-light-ink";
           });
         });
       });
     }
 
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
-    const feedback = document.getElementById('form-feedback');
+    const form = document.getElementById(
+      "contact-form",
+    ) as HTMLFormElement | null;
+    const submitBtn = document.getElementById(
+      "contact-submit-btn",
+    ) as HTMLButtonElement | null;
+    const feedback = document.getElementById("form-feedback");
 
-    if (form && submitBtn && feedback && form.dataset.bound !== '1') {
-      form.dataset.bound = '1';
-      form.addEventListener('submit', async (e) => {
+    if (form && submitBtn && feedback && form.dataset.bound !== "1") {
+      form.dataset.bound = "1";
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(form);
-        if (String(fd.get('_honey') || '').trim() !== '') return;
+        if (String(fd.get("_honey") || "").trim() !== "") return;
 
-        const category = String(fd.get('category') || '');
-        const name = String(fd.get('name') || '').trim();
-        const organization = String(fd.get('organization') || '').trim();
-        const email = String(fd.get('email') || '').trim();
-        const message = String(fd.get('message') || '').trim();
+        const category = String(fd.get("category") || "");
+        const name = String(fd.get("name") || "").trim();
+        const organization = String(fd.get("organization") || "").trim();
+        const email = String(fd.get("email") || "").trim();
+        const message = String(fd.get("message") || "").trim();
 
         submitBtn.disabled = true;
-        submitBtn.textContent = form.dataset.sendingLabel || 'Sending...';
-        feedback.classList.add('hidden');
+        submitBtn.textContent = form.dataset.sendingLabel || "Sending...";
+        feedback.classList.add("hidden");
 
         try {
-          const endpoint = resolveEndpoint(form.dataset.endpoint || '');
+          const endpoint = resolveEndpoint(form.dataset.endpoint || "");
           const res = await fetch(endpoint, {
-            method: 'POST',
+            method: "POST",
             headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
+              "Content-Type": "application/json",
+              Accept: "application/json",
             },
             body: JSON.stringify({
               name,
@@ -246,15 +286,15 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
               category,
               message,
               _subject: `[AimaraTec · ${category}] ${organization || name}`,
-              _template: 'table',
-              _captcha: 'false',
+              _template: "table",
+              _captcha: "false",
             }),
           });
 
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
           feedback.className =
-            'rounded-xl bg-paper dark:bg-void border hairline p-4 text-sm text-ink dark:text-light-ink';
+            "rounded-xl bg-paper dark:bg-void border hairline p-4 text-sm text-ink dark:text-light-ink";
           feedback.innerHTML = `
             <p class="font-medium">${form.dataset.successTitle}</p>
             <p class="text-xs text-ink-muted dark:text-light-muted mt-1">${form.dataset.successBody}</p>
@@ -262,19 +302,19 @@ const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
           form.reset();
         } catch {
           feedback.className =
-            'rounded-xl bg-red-500/10 border border-red-500/30 p-4 text-sm text-ink dark:text-light-ink';
+            "rounded-xl bg-red-500/10 border border-red-500/30 p-4 text-sm text-ink dark:text-light-ink";
           feedback.innerHTML = `
             <p class="font-medium">${form.dataset.errorTitle}</p>
             <p class="text-xs text-ink-muted dark:text-light-muted mt-1">${form.dataset.errorBody}</p>
           `;
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = form.dataset.submitLabel || 'Send';
+          submitBtn.textContent = form.dataset.submitLabel || "Send";
         }
       });
     }
   };
 
   bindContact();
-  document.addEventListener('astro:page-load', bindContact);
+  document.addEventListener("astro:page-load", bindContact);
 </script>
