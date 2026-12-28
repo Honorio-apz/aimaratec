@@ -36,6 +36,13 @@ export interface MemberContribution {
   roleDetail: string;
 }
 
+export interface MemberOutreach {
+  title: string;
+  role: string;
+  description: string;
+  links: { label: string; href: string }[];
+}
+
 export interface MemberProfile {
   slug: MemberSlug;
   name: string;
@@ -52,6 +59,7 @@ export interface MemberProfile {
   honors: Record<Locale, MemberHonor[]>;
   focusAreas: Record<Locale, string[]>;
   contributions: Record<Locale, MemberContribution[]>;
+  outreach?: Record<Locale, MemberOutreach[]>;
 }
 
 export const TEAM_SLUGS: MemberSlug[] = ['honorio', 'allison', 'gloria', 'soledad'];
@@ -713,6 +721,32 @@ export const TEAM_PROFILES: Record<MemberSlug, MemberProfile> = {
       en: [
         { code: 'AT-01', slug: 'aymara-field-acoustic-corpus', title: 'In-Situ Field Acoustic Corpus', roleDetail: 'Field interviewing & oral recording' },
         { code: 'AT-03', slug: 'aymara-contextual-llm-translation', title: 'Context-Aware Translation & LLMs', roleDetail: 'Certified translation & pragmatic review' },
+      ],
+    },
+    outreach: {
+      es: [
+        {
+          title: 'Aymara Panqara',
+          role: 'Conductora y líder de comunidad',
+          description:
+            'Programa y comunidad de divulgación sobre tecnología, inteligencia artificial, el proyecto AimaraTec y cómo construir IA con la participación activa del pueblo aymara.',
+          links: [
+            { label: 'YouTube', href: 'https://www.youtube.com/channel/UCz36vriyO9XD-N32Lesvkpg' },
+            { label: 'Facebook', href: 'https://www.facebook.com/AymaraPanqara' },
+          ],
+        },
+      ],
+      en: [
+        {
+          title: 'Aymara Panqara',
+          role: 'Host & community lead',
+          description:
+            'Public program and community exploring technology, artificial intelligence, the AimaraTec project, and how to build AI with active participation from the Aymara people.',
+          links: [
+            { label: 'YouTube', href: 'https://www.youtube.com/channel/UCz36vriyO9XD-N32Lesvkpg' },
+            { label: 'Facebook', href: 'https://www.facebook.com/AymaraPanqara' },
+          ],
+        },
       ],
     },
   },

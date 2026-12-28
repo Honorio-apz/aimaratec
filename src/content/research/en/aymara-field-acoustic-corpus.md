@@ -35,3 +35,7 @@ At AimaraTec, we record audio **directly in the field**, capturing everyday dial
 1. **Acoustic and lived authenticity:** Spontaneous speech recorded in real environments across generations and regional variants.
 2. **Structured cultural metadata:** Situational context, thematic domain, and dialectal tagging while strictly protecting personal privacy.
 3. **Ethical consent and sovereignty:** Participatory engagement with speakers so resulting AI tools return lasting value to their language.
+
+## Participate via AruQillqa
+
+Our live participatory speech platform is open at [**AruQillqa (`voz.aimaratec.org`)**](https://voz.aimaratec.org). Aymara speakers can donate their voice—stories, riddles, oral histories, and traditional knowledge—under clear informed consent, directly strengthening the living digital future of the language.

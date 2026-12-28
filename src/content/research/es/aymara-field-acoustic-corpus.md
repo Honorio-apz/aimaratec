@@ -35,3 +35,7 @@ En AimaraTec recolectamos audio **directamente en campo**, acompañando conversa
 1. **Autenticidad acústica y vivencial:** Registro de habla espontánea en escenarios reales, incorporando variabilidad generacional y regional.
 2. **Metadatos culturales estructurados:** Documentación del contexto situacional, dominio temático y variante dialectal sin exponer datos personales sensibles.
 3. **Soberanía y consentimiento ético:** Trabajo participativo con hablantes y comunidades, asegurando que la tecnología resultante retorne valor real a su lengua.
+
+## Participa a través de AruQillqa
+
+Nuestro portal activo de recolección participativa está en línea en [**AruQillqa (`voz.aimaratec.org`)**](https://voz.aimaratec.org). Cualquier hablante de aymara puede donar su voz —cuentos, adivinanzas, historias familiares y saberes cotidianos— con consentimiento informado y respeto cultural, aportando directamente a la preservación digital de la lengua.

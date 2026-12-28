@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { COPY, ROUTE_MAP, type Locale } from "../data/i18n";
+import { COPY, EXTERNAL_LINKS, ROUTE_MAP, type Locale } from "../data/i18n";
 
 interface Props {
   lang: Locale;
@@ -15,6 +15,8 @@ const { Content } = await render(paper);
 const related = (
   await getCollection("research", ({ data }) => data.lang === lang)
 ).filter((p) => p.data.slugKey !== paper.data.slugKey);
+const isVoiceCorpus = paper.data.slugKey === "aymara-field-acoustic-corpus";
+const isEs = lang === "es";
 ---
 
 <BaseLayout
@@ -95,6 +97,30 @@ const related = (
       <div class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-medium prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-relaxed">
         <Content />
       </div>
+
+      {isVoiceCorpus && (
+        <div class="surface-card rounded-2xl p-6 sm:p-7 border hairline border-l-[3px] border-l-accent flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">
+              AruQillqa &middot; voz.aimaratec.org
+            </p>
+            <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed">
+              {isEs
+                ? "Dona tu voz en aymara (cuentos, adivinanzas, historias y saberes) con consentimiento informado."
+                : "Donate your Aymara voice (stories, riddles, oral histories, and knowledge) with informed consent."}
+            </p>
+          </div>
+          <a
+            href={EXTERNAL_LINKS.voicePortal}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity shrink-0"
+          >
+            <span>{isEs ? "Comparte tu voz" : "Share your voice"}</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+      )}
 
       <div class="rounded-2xl bg-ink text-paper dark:bg-carbon dark:border dark:border-light-ink/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">

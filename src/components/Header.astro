@@ -1,6 +1,6 @@
 ---
 import BrandLockup from './BrandLockup.astro';
-import { COPY, getAlternatePath, ROUTE_MAP, type Locale } from '../data/i18n';
+import { COPY, EXTERNAL_LINKS, getAlternatePath, ROUTE_MAP, type Locale } from '../data/i18n';
 
 interface Props {
   lang: Locale;
@@ -51,6 +51,15 @@ const links = [
           );
         })
       }
+      <a
+        href={EXTERNAL_LINKS.voicePortal}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-[0.84rem] font-medium text-accent hover:opacity-80 transition-opacity"
+      >
+        <span>{t.nav.voicePortal}</span>
+        <span class="font-mono text-[0.72rem]" aria-hidden="true">&nearr;</span>
+      </a>
     </nav>
 
     <!-- Controls: ES/EN + Theme -->
@@ -132,12 +141,21 @@ const links = [
       links.map((item) => (
         <a
           href={item.href}
-          class="block py-3 text-base font-medium text-ink dark:text-light-ink border-b hairline last:border-b-0"
+          class="block py-3 text-base font-medium text-ink dark:text-light-ink border-b hairline"
         >
           {item.label}
         </a>
       ))
     }
+    <a
+      href={EXTERNAL_LINKS.voicePortal}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center justify-between py-3 text-base font-medium text-accent"
+    >
+      <span>{t.nav.voicePortal}</span>
+      <span class="font-mono text-sm" aria-hidden="true">&nearr;</span>
+    </a>
   </div>
 </header>
 

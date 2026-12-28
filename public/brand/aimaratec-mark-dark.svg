@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" shape-rendering="crispEdges">
-  <rect width="64" height="64" fill="#171717"/>
-  <path
-    fill-rule="evenodd"
-    clip-rule="evenodd"
-    d="M23 11H41V17H47V23H53V41H47V47H41V53H23V47H17V41H11V23H17V17H23V11ZM29 29V35H35V29H29Z"
-    fill="#F6F6F6"
-  />
+  <rect width="64" height="64" fill="#0E0E0E"/>
+  <g transform="translate(11, 11) scale(1.2)">
+    <rect x="0" y="11" width="5" height="13" fill="#F6F6F6"/>
+    <rect x="7" y="5" width="5" height="25" fill="#F6F6F6"/>
+    <rect x="14" y="0" width="7" height="12" fill="#F6F6F6"/>
+    <rect x="14" y="14" width="7" height="7" fill="#DC4C42"/>
+    <rect x="14" y="23" width="7" height="12" fill="#F6F6F6"/>
+    <rect x="23" y="5" width="5" height="25" fill="#F6F6F6"/>
+    <rect x="30" y="11" width="5" height="13" fill="#F6F6F6"/>
+  </g>
 </svg>

@@ -43,6 +43,13 @@ export const SITE_META = {
   url: 'https://aimaratec.org',
 };
 
+export const EXTERNAL_LINKS = {
+  voicePortal: 'https://voz.aimaratec.org',
+  youtubeAimaraTec: 'https://www.youtube.com/@AIMARATEC',
+  youtubePanqara: 'https://www.youtube.com/channel/UCz36vriyO9XD-N32Lesvkpg',
+  facebookPanqara: 'https://www.facebook.com/AymaraPanqara',
+} as const;
+
 export interface ActiveProject {
   index: string;
   code: string;
@@ -51,6 +58,10 @@ export interface ActiveProject {
   subtitle: string;
   summary: string;
   pillars: string[];
+  externalCta?: {
+    label: string;
+    href: string;
+  };
 }
 
 export const COPY: Record<
@@ -62,6 +73,7 @@ export const COPY: Record<
       team: string;
       research: string;
       contact: string;
+      voicePortal: string;
       skip: string;
       themeLabel: string;
       menuLabel: string;
@@ -91,6 +103,31 @@ export const COPY: Record<
     standards: {
       eyebrow: string;
       items: { num: string; title: string; detail: string }[];
+    };
+    community: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      voice: {
+        tag: string;
+        title: string;
+        description: string;
+        cta: string;
+      };
+      youtube: {
+        tag: string;
+        title: string;
+        description: string;
+        cta: string;
+      };
+      panqara: {
+        tag: string;
+        title: string;
+        hostPrefix: string;
+        description: string;
+        youtubeLabel: string;
+        facebookLabel: string;
+      };
     };
     team: {
       eyebrow: string;
@@ -161,6 +198,7 @@ export const COPY: Record<
       team: 'Equipo',
       research: 'Investigación',
       contact: 'Contacto',
+      voicePortal: 'Comparte tu voz',
       skip: 'Saltar al contenido',
       themeLabel: 'Cambiar tema claro/oscuro',
       menuLabel: 'Abrir menú',
@@ -189,6 +227,10 @@ export const COPY: Record<
           summary:
             'Registro masivo de audio directamente en comunidades y entornos cotidianos del pueblo aymara. Capturamos prosodia natural, riqueza dialectal, contexto cultural y dimensión vivencial imposible de replicar en estudio.',
           pillars: ['Grabación in situ', 'Contexto vivencial', 'Dialectología viva', 'Consentimiento ético'],
+          externalCta: {
+            label: 'Comparte tu voz',
+            href: EXTERNAL_LINKS.voicePortal,
+          },
         },
         {
           index: '02',
@@ -238,6 +280,34 @@ export const COPY: Record<
           detail: 'Documentación bilingüe, metodología auditable y estándares abiertos para la comunidad global de IA.',
         },
       ],
+    },
+    community: {
+      eyebrow: 'Comunidad y Divulgación',
+      title: 'Construyendo IA junto al pueblo aymara.',
+      lead: 'Participación directa de hablantes, documentación abierta y conversaciones públicas desde el territorio.',
+      voice: {
+        tag: 'Portal en producción · voz.aimaratec.org',
+        title: 'AruQillqa — Dona tu voz',
+        description:
+          'Plataforma activa donde hablantes de aymara comparten cuentos, adivinanzas, historias y saberes cotidianos con consentimiento informado.',
+        cta: 'Comparte tu voz',
+      },
+      youtube: {
+        tag: 'Canal oficial · @AIMARATEC',
+        title: 'AimaraTec en YouTube',
+        description:
+          'Demos técnicas, avances de investigación en reconocimiento de voz y LLMs, y divulgación de ciencia abierta.',
+        cta: 'Ver canal',
+      },
+      panqara: {
+        tag: 'Programa y comunidad',
+        title: 'Aymara Panqara',
+        hostPrefix: 'Liderado por',
+        description:
+          'Espacio de conversaciones sobre tecnología, inteligencia artificial, AimaraTec y la participación activa del pueblo aymara.',
+        youtubeLabel: 'YouTube',
+        facebookLabel: 'Facebook',
+      },
     },
     team: {
       eyebrow: 'Equipo',
@@ -324,6 +394,7 @@ export const COPY: Record<
       team: 'Team',
       research: 'Research',
       contact: 'Contact',
+      voicePortal: 'Share your voice',
       skip: 'Skip to content',
       themeLabel: 'Toggle dark/light theme',
       menuLabel: 'Open menu',
@@ -352,6 +423,10 @@ export const COPY: Record<
           summary:
             'Massive audio collection recorded directly in Aymara communities and everyday environments—preserving natural prosody, living dialectology, and lived cultural context beyond sterile studio data.',
           pillars: ['In-situ recording', 'Lived context', 'Living dialectology', 'Ethical consent'],
+          externalCta: {
+            label: 'Share your voice',
+            href: EXTERNAL_LINKS.voicePortal,
+          },
         },
         {
           index: '02',
@@ -401,6 +476,34 @@ export const COPY: Record<
           detail: 'Bilingual documentation, auditable methodology, and open standards built for the global AI community.',
         },
       ],
+    },
+    community: {
+      eyebrow: 'Community & Outreach',
+      title: 'Building AI together with the Aymara people.',
+      lead: 'Direct speaker participation, open technical updates, and public conversations rooted in our community.',
+      voice: {
+        tag: 'Live portal · voz.aimaratec.org',
+        title: 'AruQillqa — Donate your voice',
+        description:
+          'Production platform where Aymara speakers share stories, riddles, oral histories, and traditional knowledge with informed consent.',
+        cta: 'Share your voice',
+      },
+      youtube: {
+        tag: 'Official channel · @AIMARATEC',
+        title: 'AimaraTec on YouTube',
+        description:
+          'Technical demos, research updates in Aymara ASR and LLMs, and open-science walkthroughs from the lab.',
+        cta: 'Visit channel',
+      },
+      panqara: {
+        tag: 'Program & community',
+        title: 'Aymara Panqara',
+        hostPrefix: 'Led by',
+        description:
+          'Public conversations on technology, artificial intelligence, AimaraTec, and building AI with active Aymara community participation.',
+        youtubeLabel: 'YouTube',
+        facebookLabel: 'Facebook',
+      },
     },
     team: {
       eyebrow: 'Team',

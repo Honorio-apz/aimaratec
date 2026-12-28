@@ -13,6 +13,7 @@ const isEs = lang === 'es';
 const member = TEAM_PROFILES[slug];
 const others = TEAM_SLUGS.filter((s) => s !== slug).map((s) => TEAM_PROFILES[s]);
 const pubs = member.publications?.[lang] ?? [];
+const outreach = member.outreach?.[lang] ?? [];
 
 const sectionNav = [
   { id: 'formacion', label: isEs ? 'Formación' : 'Education' },
@@ -21,6 +22,9 @@ const sectionNav = [
     ? [{ id: 'publicaciones', label: isEs ? 'Publicaciones' : 'Publications' }]
     : []),
   { id: 'reconocimientos', label: isEs ? 'Reconocimientos' : 'Honors' },
+  ...(outreach.length > 0
+    ? [{ id: 'divulgacion', label: isEs ? 'Comunidad' : 'Outreach' }]
+    : []),
   { id: 'proyectos', label: isEs ? 'Proyectos' : 'Projects' },
 ];
 
@@ -307,6 +311,48 @@ const personJsonLd = {
               }
             </div>
           </section>
+
+          <!-- Community & Outreach (when present) -->
+          {
+            outreach.length > 0 && (
+              <section id="divulgacion" data-profile-section class="scroll-mt-24 space-y-5" data-reveal>
+                <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+                  {isEs ? 'Comunidad y Divulgación' : 'Community & Outreach'}
+                </h2>
+
+                <div class="space-y-4">
+                  {outreach.map((item) => (
+                    <div class="surface-card rounded-xl p-6 border hairline border-l-[3px] border-l-accent space-y-3">
+                      <div class="space-y-1">
+                        <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-accent">
+                          {item.role}
+                        </p>
+                        <h3 class="font-tight text-xl font-medium text-ink dark:text-light-ink">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p class="text-sm text-ink-muted dark:text-light-muted leading-relaxed">
+                        {item.description}
+                      </p>
+                      <div class="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs">
+                        {item.links.map((link) => (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg surface-muted text-ink dark:text-light-ink hover:text-accent transition-colors"
+                          >
+                            <span>{link.label}</span>
+                            <span aria-hidden="true">&nearr;</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
 
           <!-- AimaraTec Active Projects -->
           <section id="proyectos" data-profile-section class="scroll-mt-24 space-y-5" data-reveal>
