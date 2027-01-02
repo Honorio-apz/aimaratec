@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { COPY, ROUTE_MAP, type Locale } from "../data/i18n";
+import { COPY, EXTERNAL_LINKS, ROUTE_MAP, type Locale } from "../data/i18n";
 
 interface Props {
   lang: Locale;
@@ -9,6 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = COPY[lang];
 const m = t.missionPage;
+const isEs = lang === "es";
 ---
 
 <BaseLayout
@@ -32,20 +33,40 @@ const m = t.missionPage;
 
   <section class="pb-16 sm:pb-24">
     <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-12">
-      <div class="grid md:grid-cols-3 gap-6" data-reveal>
-        {m.pillars.map((item) => (
-          <article class="surface-card rounded-2xl p-7 sm:p-8 space-y-3.5 dark:border dark:border-light-ink/[0.08]">
-            <span class="font-mono text-xs text-accent">
-              {item.num}
-            </span>
-            <h2 class="font-tight text-2xl font-medium text-ink dark:text-light-ink leading-snug">
-              {item.title}
-            </h2>
-            <p class="text-sm sm:text-[0.94rem] text-ink-muted dark:text-light-muted leading-relaxed">
-              {item.body}
-            </p>
-          </article>
-        ))}
+      <div class="space-y-4">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted dark:text-light-muted">
+          {isEs ? "¿Qué hacemos?" : "What we do"}
+        </p>
+        <div class="grid md:grid-cols-3 gap-6" data-reveal>
+          {m.pillars.map((item) => (
+            <article class="surface-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5 dark:border dark:border-light-ink/[0.08]">
+              <div class="space-y-3.5">
+                <span class="font-mono text-xs text-accent">
+                  {item.num}
+                </span>
+                <h2 class="font-tight text-2xl font-medium text-ink dark:text-light-ink leading-snug">
+                  {item.title}
+                </h2>
+                <p class="text-sm sm:text-[0.94rem] text-ink-muted dark:text-light-muted leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+              {item.num === "01" && (
+                <div class="pt-3 border-t hairline">
+                  <a
+                    href={EXTERNAL_LINKS.voicePortal}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent hover:underline underline-offset-4"
+                  >
+                    <span>AruQillqa &middot; voz.aimaratec.org</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
 
       <div class="pt-6 border-t hairline" data-reveal>
@@ -71,21 +92,33 @@ const m = t.missionPage;
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-end gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
         <a
-          href={ROUTE_MAP.team[lang]}
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium surface-muted text-ink dark:text-light-ink hover:opacity-80 transition-opacity"
+          href={EXTERNAL_LINKS.voicePortal}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity"
         >
-          <span>{t.nav.team}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-        <a
-          href={ROUTE_MAP.contact[lang]}
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium bg-accent text-accent-ink hover:opacity-90 transition-opacity"
-        >
-          <span>{m.cta}</span>
+          <span>{isEs ? "Participa y comparte tu voz" : "Participate & share your voice"}</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={ROUTE_MAP.team[lang]}
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium surface-muted text-ink dark:text-light-ink hover:opacity-80 transition-opacity"
+          >
+            <span>{t.nav.team}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href={ROUTE_MAP.contact[lang]}
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium surface-muted text-ink dark:text-light-ink hover:opacity-80 transition-opacity"
+          >
+            <span>{m.cta}</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>

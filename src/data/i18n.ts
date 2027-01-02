@@ -191,7 +191,7 @@ export const COPY: Record<
     seo: {
       title: 'AimaraTec — De lenguas vivas a inteligencia artificial.',
       description:
-        'Laboratorio independiente de inteligencia artificial en América Latina: recolección masiva de voz aymara en campo, reconocimiento automático de voz (ASR) y traducción contextual con LLMs.',
+        'Iniciativa sin fines de lucro impulsada por hablantes nativos, traductoras certificadas e investigadores: recolección de voz en aymara (AruQillqa), gobernanza de datos y modelos de IA desde nuestra propia voz y cultura.',
     },
     nav: {
       mission: 'Visión',
@@ -204,7 +204,7 @@ export const COPY: Record<
       menuLabel: 'Abrir menú',
     },
     hero: {
-      eyebrow: 'AI Research Lab',
+      eyebrow: 'Iniciativa sin fines de lucro · IA & Lengua Aymara',
       headline: 'De lenguas vivas a ',
       headlineAccent: 'inteligencia artificial.',
       lead: 'Construimos inteligencia artificial desde nuestro territorio: documentamos la voz viva del pueblo en campo y la proyectamos hacia los modelos de habla y lenguaje del mundo.',
@@ -266,18 +266,21 @@ export const COPY: Record<
       items: [
         {
           num: '01',
-          title: 'Soberanía y consentimiento comunitario',
-          detail: 'Cada grabación en campo nace con consentimiento informado, atribución justa y respeto cultural.',
+          title: 'Consentimiento y rendición de cuentas',
+          detail:
+            'Cada recurso recolectado se administra con consentimiento informado, transparencia y poder de decisión de la comunidad aymara.',
         },
         {
           num: '02',
           title: 'Evaluaciones culturales abiertas',
-          detail: 'Benchmarks y protocolos diseñados con hablantes nativos para medir fidelidad contextual en LLMs.',
+          detail:
+            'Benchmarks y protocolos validados con traductoras nativas certificadas para medir fidelidad lingüística y cultural en LLMs.',
         },
         {
           num: '03',
-          title: 'Reproducibilidad científica',
-          detail: 'Documentación bilingüe, metodología auditable y estándares abiertos para la comunidad global de IA.',
+          title: 'Reproducibilidad e independencia',
+          detail:
+            'Documentación bilingüe, metodología auditable e infraestructura propia sin intermediación comercial de terceros.',
         },
       ],
     },
@@ -286,10 +289,10 @@ export const COPY: Record<
       title: 'Construyendo IA junto al pueblo aymara.',
       lead: 'Participación directa de hablantes, documentación abierta y conversaciones públicas desde el territorio.',
       voice: {
-        tag: 'Portal en producción · voz.aimaratec.org',
-        title: 'AruQillqa — Dona tu voz',
+        tag: 'Portal propio · voz.aimaratec.org',
+        title: 'AruQillqa — Comparte tu voz',
         description:
-          'Plataforma activa donde hablantes de aymara comparten cuentos, adivinanzas, historias y saberes cotidianos con consentimiento informado.',
+          'Plataforma propia, controlada íntegramente por AimaraTec sin intermediación de terceros, donde hablantes de aymara comparten relatos y habla real con consentimiento informado.',
         cta: 'Comparte tu voz',
       },
       youtube: {
@@ -331,24 +334,24 @@ export const COPY: Record<
       readingLabel: 'Lectura',
     },
     missionPage: {
-      eyebrow: 'Visión',
-      title: 'Raíz local. Estándar global.',
-      lead: 'AimaraTec impulsa investigación independiente en inteligencia artificial desde América Latina para que las lenguas, voces y realidades del territorio tengan lugar propio en la tecnología mundial.',
+      eyebrow: 'Visión · Iniciativa sin fines de lucro',
+      title: 'Desde nuestra propia voz, cultura y perspectiva.',
+      lead: 'AimaraTec es una iniciativa sin fines de lucro impulsada por hablantes nativos, traductoras certificadas e investigadores comprometidos con el futuro digital de nuestra lengua. Trabajamos para que el pueblo aymara participe activamente en la era de la inteligencia artificial desde su propia voz, cultura y perspectiva, y no desde miradas externas.',
       pillars: [
         {
           num: '01',
-          title: 'Datos desde la realidad vivencial',
-          body: 'La IA que representa a un pueblo comienza en el lugar de los hechos: escuchando y registrando con respeto su lengua viva, su acústica y su contexto cultural.',
+          title: 'Recolección de voz en aymara desde el origen',
+          body: 'Recogemos relatos y habla real en aymara a través de nuestra plataforma propia AruQillqa (voz.aimaratec.org), controlada íntegramente por AimaraTec sin intermediación de terceros.',
         },
         {
           num: '02',
-          title: 'Rigor lingüístico sin concesiones',
-          body: 'El aymara posee una lógica evidencial y morfológica extraordinaria. Nuestros modelos de ASR y LLMs se diseñan para respetar esa estructura, nunca para simplificarla.',
+          title: 'Gobernanza y soberanía de datos',
+          body: 'Creemos que el pueblo aymara debe tener acceso y poder de decisión sobre sus datos. AimaraTec administra los recursos recolectados con transparencia y rendición de cuentas hacia la comunidad.',
         },
         {
           num: '03',
-          title: 'Perspectiva global desde LATAM',
-          body: 'Construimos en América Latina con la misma exigencia científica, reproducibilidad y ambición tecnológica que los principales centros de investigación del mundo.',
+          title: 'Curaduría e investigación en IA',
+          body: 'Junto a traductoras nativas certificadas e investigadores, transcribimos, validamos y creamos recursos para evaluar y mejorar modelos de inteligencia artificial, buscando que comprendan y respeten la riqueza lingüística y cultural del aymara.',
         },
       ],
       cta: 'Establecer una alianza',
@@ -387,7 +390,7 @@ export const COPY: Record<
     seo: {
       title: 'AimaraTec — From living languages to artificial intelligence.',
       description:
-        'Independent AI research lab in Latin America advancing in-situ Aymara field speech collection, Automatic Speech Recognition (ASR), and context-aware LLM translation.',
+        'Non-profit initiative led by native Aymara speakers, certified translators, and researchers—collecting living Aymara speech via AruQillqa, upholding community data sovereignty, and building culturally faithful AI.',
     },
     nav: {
       mission: 'Vision',
@@ -400,7 +403,7 @@ export const COPY: Record<
       menuLabel: 'Open menu',
     },
     hero: {
-      eyebrow: 'AI Research Lab',
+      eyebrow: 'Non-Profit Initiative · AI & Aymara Language',
       headline: 'From living languages to ',
       headlineAccent: 'artificial intelligence.',
       lead: 'We build artificial intelligence from our territory—documenting the living voice of our people in the field and projecting it into the world’s speech and language models.',
@@ -462,18 +465,21 @@ export const COPY: Record<
       items: [
         {
           num: '01',
-          title: 'Community consent & data sovereignty',
-          detail: 'Every field recording is grounded in informed consent, fair attribution, and cultural stewardship.',
+          title: 'Consent & community accountability',
+          detail:
+            'Every collected resource is governed with informed consent, transparency, and decision-making power for the Aymara community.',
         },
         {
           num: '02',
           title: 'Open cultural AI evaluations',
-          detail: 'Benchmarks and validation protocols co-designed with native speakers to test contextual LLM fidelity.',
+          detail:
+            'Benchmarks and validation protocols co-designed with certified native translators to test linguistic and cultural LLM fidelity.',
         },
         {
           num: '03',
-          title: 'Scientific reproducibility',
-          detail: 'Bilingual documentation, auditable methodology, and open standards built for the global AI community.',
+          title: 'Reproducibility & independence',
+          detail:
+            'Bilingual documentation, auditable methodology, and independent infrastructure free from third-party commercial intermediaries.',
         },
       ],
     },
@@ -482,10 +488,10 @@ export const COPY: Record<
       title: 'Building AI together with the Aymara people.',
       lead: 'Direct speaker participation, open technical updates, and public conversations rooted in our community.',
       voice: {
-        tag: 'Live portal · voz.aimaratec.org',
-        title: 'AruQillqa — Donate your voice',
+        tag: 'Independent portal · voz.aimaratec.org',
+        title: 'AruQillqa — Share your voice',
         description:
-          'Production platform where Aymara speakers share stories, riddles, oral histories, and traditional knowledge with informed consent.',
+          'Our own platform, operated entirely by AimaraTec without third-party intermediaries, where Aymara speakers share stories and real speech with informed consent.',
         cta: 'Share your voice',
       },
       youtube: {
@@ -527,24 +533,24 @@ export const COPY: Record<
       readingLabel: 'Read',
     },
     missionPage: {
-      eyebrow: 'Vision',
-      title: 'Local roots. Global standard.',
-      lead: 'AimaraTec advances independent AI research from Latin America so regional languages, voices, and lived knowledge hold their rightful place in global technology.',
+      eyebrow: 'Vision · Non-Profit Initiative',
+      title: 'From our own voice, culture, and perspective.',
+      lead: 'AimaraTec is a non-profit initiative driven by native speakers, certified translators, and researchers committed to the digital future of our language. We work so the Aymara people actively shape the era of artificial intelligence from their own voice, culture, and perspective—not from external viewpoints.',
       pillars: [
         {
           num: '01',
-          title: 'Data grounded in lived reality',
-          body: 'AI that truly represents a people begins on location—listening respectfully and recording living speech, acoustics, and cultural context where life happens.',
+          title: 'Aymara voice collection from the source',
+          body: 'We gather oral narratives and real spoken Aymara through our own platform AruQillqa (voz.aimaratec.org), operated entirely by AimaraTec without third-party intermediaries.',
         },
         {
           num: '02',
-          title: 'Uncompromising linguistic fidelity',
-          body: 'Aymara carries an extraordinary evidential and morphological logic. Our ASR and LLM architectures are built to honor that structure rather than flatten it.',
+          title: 'Data governance & sovereignty',
+          body: 'We believe the Aymara people must hold access and decision-making power over their own data. AimaraTec stewards collected resources with transparency and accountability to the community.',
         },
         {
           num: '03',
-          title: 'Global perspective from Latin America',
-          body: 'We engineer in Latin America with the same scientific rigor, reproducibility, and technological ambition as leading global research institutions.',
+          title: 'Curation & AI research',
+          body: 'Alongside certified native translators and researchers, we transcribe, validate, and build resources to evaluate and improve AI models so they understand and honor the linguistic and cultural richness of Aymara.',
         },
       ],
       cta: 'Build a partnership',

@@ -2,7 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { COPY, getAlternatePath, SITE_META, type Locale } from '../data/i18n';
+import { COPY, EXTERNAL_LINKS, getAlternatePath, SITE_META, type Locale } from '../data/i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -31,9 +31,16 @@ const jsonLd = {
   url: SITE_META.url,
   description,
   areaServed: 'Latin America',
+  sameAs: [
+    EXTERNAL_LINKS.voicePortal,
+    EXTERNAL_LINKS.youtubeAimaraTec,
+    EXTERNAL_LINKS.youtubePanqara,
+    EXTERNAL_LINKS.facebookPanqara,
+  ],
   knowsAbout: [
     'Artificial Intelligence',
     'Aymara Field Speech Corpus',
+    'Community Data Sovereignty',
     'Automatic Speech Recognition (ASR)',
     'Context-Aware Machine Translation',
     'Large Language Models for Low-Resource Languages',
